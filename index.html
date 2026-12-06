@@ -1,16 +1,438 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sédiments — SubstanceSoftwares</title>
+  <meta name="description" content="SubstanceSoftwares is an independent software studio. Software informed by peer-reviewed research and designed to make everyday life simpler.">
+  <meta name="theme-color" content="#122331">
+  <title>SubstanceSoftwares — Independent Software Studio</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NTggNTAxIiBmaWxsPSIjZmFmMmUyIj4KICA8cGF0aCBkPSJNMjk2IDBoMTY1YzU0IDAgOTcgNDMgOTcgOTd2MTg0YzAgNDUtMzYgODEtODEgODFoLTQ5di01MGMwLTU0LTQzLTk3LTk3LTk3aC00OWMtNDYgMC04NC0zNy04NC04NHYtMzNjMC01NCA0NC05OCA5OC05OFoiLz4KICA8cGF0aCBkPSJNOTMgMTQ1aDYxdjQzYzAgNTMgNDMgOTYgOTYgOTZoNTdjNDQgMCA3OSAzNiA3OSA4MHY1NWMwIDQ1LTM2IDgyLTgxIDgySDk2Yy01MyAwLTk2LTQzLTk2LTk2VjIzOGMwLTUxIDQyLTkzIDkzLTkzWiIvPgo8L3N2Zz4K" type="image/svg+xml">
+  <style>
+:root {
+  color-scheme: dark;
+  --night: #122331;
+  --paper: #fbf3e5;
+  --text: #f7f2e9;
+  --muted: #bec9d1;
+  --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--night); color: var(--text); font: 1rem/1.5 var(--sans); }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid #ffc789; outline-offset: 5px; }
+.skip { position: absolute; z-index: 3; top: .6rem; left: .6rem; padding: .6rem 1rem; color: var(--night); background: var(--paper); transform: translateY(-180%); }
+.skip:focus { transform: none; }
+.shell { width: min(100% - clamp(2.5rem, 10vw, 9.5rem), 82rem); margin-inline: auto; }
+.opening, .scene { position: relative; }
+.scene {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  background: linear-gradient(180deg, #10202e 0%, #243e56 54%, #635a62 69%, #cd844d 79%, #172837 87%, #122331 100%);
+}
+.scene canvas { width: 100%; height: 100%; display: block; }
+.header, .hero, .principles { position: relative; }
+.header { display: flex; align-items: center; gap: clamp(1.3rem, 4vw, 4.3rem); min-height: 5.2rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; font-size: clamp(1rem, 2.2vw, 1.65rem); font-weight: 720; letter-spacing: -.055em; white-space: nowrap; line-height: 1.15; }
+.brand img { display: block; object-fit: contain; flex: none; }
+.navigation { display: flex; margin-left: auto; align-items: center; gap: clamp(1.1rem, 3.8vw, 3.15rem); white-space: nowrap; }
+.navigation a, .footer a { transition: color .18s ease; }
+.navigation a:hover, .footer a:hover { color: #ffd5a9; }
+.hero-action { display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; border: 1px solid transparent; border-radius: .95rem; padding: .65rem 1.75rem; font-weight: 650; transition: background-color .18s ease; white-space: nowrap; background: var(--paper); color: #17212a; box-shadow: 0 2px 6px #10192326; }
+.hero-action:hover { background: #ffe4c5; }
+.hero { display: flex; align-items: flex-start; min-height: clamp(31.5rem, 46vw, 39.5rem); padding-top: clamp(3rem, 5vw, 5.5rem); padding-bottom: 5.5rem; }
+.hero-copy { max-width: 46rem; }
+.eyebrow { margin: 0 0 1.1rem; text-transform: uppercase; letter-spacing: .19em; font-weight: 650; font-size: .95rem; }
+h1, .section-title, .statement { font-family: var(--serif); font-weight: 400; }
+h1 { margin: 0; font-size: clamp(3.2rem, 6.05vw, 6.15rem); line-height: 1.01; letter-spacing: -.048em; text-wrap: balance; }
+.intro { max-width: 32rem; margin: 1.5rem 0 1.85rem; font-size: clamp(1.13rem, 2vw, 1.5rem); line-height: 1.5; color: #eeeae6; text-wrap: pretty; }
+.principles { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; margin-block: 0; padding: 1.45rem 0 2.9rem; }
+.principles li { display: flex; align-items: center; gap: 1rem; min-width: 0; }
+.principles li + li { border-left: 1px solid #f4e7d34d; padding-left: clamp(1rem, 3.5vw, 3rem); }
+.principles svg { width: clamp(2rem, 4.1vw, 3.1rem); flex: none; fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.principles h2 { font-size: 1.16rem; line-height: 1.25; margin: 0 0 .35rem; }
+.principles p { font-size: .94rem; line-height: 1.4; margin: 0; color: #e3e3df; }
+.section { padding-block: clamp(3.5rem, 7vw, 7rem); }
+.section-title { margin: 0 0 1.65rem; font-size: clamp(2.5rem, 4.65vw, 4.1rem); line-height: 1.04; letter-spacing: -.04em; }
+.apps { background: #f5eee2; color: #1a2b36; }
+.app-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.app-card { min-height: 13rem; padding: 1.45rem; border: 1px solid #26363027; border-radius: 1rem; background: #fcf7ed; }
+.app-glyph { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: .72rem; color: var(--paper); background: var(--app-color); font-family: var(--serif); font-size: 1.45rem; }
+.blackscreen { --app-color: #273148; }
+.quitlab { --app-color: #0d514b; }
+.sediments { --app-color: #5e3531; }
+.rename { --app-color: #4a4659; }
+.holistics { --app-color: #52522d; }
+.app-card h3 { margin: 1rem 0 .25rem; font-size: 1.1rem; }
+.app-card h3 a, #contact a { text-decoration: underline; text-underline-offset: .2em; }
+.app-card p { margin: 0; color: #4b514c; max-width: 29ch; }
+.philosophy { background: #1b3141; }
+.editorial { display: grid; grid-template-columns: 1fr 1.22fr; gap: clamp(1.4rem, 5vw, 5rem); }
+.statement { margin: 0 0 1.1rem; font-size: clamp(1.6rem, 3vw, 2.7rem); line-height: 1.15; letter-spacing: -.025em; }
+.editorial p:not(.statement) { color: var(--muted); margin: 0; max-width: 62ch; }
+.studio { background: #152633; }
+.studio h2 { margin: 0 0 .65rem; font-size: 1.35rem; }
+.footer { border-top: 1px solid #ffffff25; background: #12202b; }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 5.2rem; }
+.footer .brand { font-size: 1.06rem; }
+.footer-inner > a:last-child { color: var(--muted); font-size: .94rem; }
+@media (max-width: 950px) {
+  .header { gap: 1.3rem; }
+}
+@media (max-width: 700px) {
+  .header { display: block; padding-block: 1.15rem; }
+  .header .brand img { width: 2rem; height: 1.8rem; }
+  .header .brand { font-size: 1.3rem; }
+  .navigation { margin-top: .9rem; margin-left: 0; flex-wrap: wrap; gap: .4rem clamp(1rem, 5vw, 1.7rem); }
+  .navigation a { padding-block: .4rem; font-size: .94rem; }
+  .hero { min-height: 32.5rem; padding-top: 2.65rem; padding-bottom: 7rem; }
+  h1 { font-size: clamp(2.65rem, 8.6vw, 4.25rem); }
+  .intro { max-width: 27rem; margin-block: 1.2rem 1.5rem; }
+  .eyebrow { font-size: .85rem; }
+  .hero-action { min-height: 3.05rem; padding-inline: 1rem; font-size: .94rem; }
+  .principles { grid-template-columns: 1fr; gap: 0; padding: 0 0 1.65rem; }
+  .principles li { padding-block: .85rem; }
+  .principles li + li { border-left: 0; padding-left: 0; border-top: 1px solid #f4e7d3340; }
+  .principles h2 { font-size: 1rem; }
+  .app-grid { grid-template-columns: repeat(2, 1fr); }
+  .editorial { grid-template-columns: 1fr; }
+  .editorial .section-title { margin-bottom: 0; }
+}
+@media (max-width: 440px) {
+  .app-grid { grid-template-columns: 1fr; }
+  .app-card { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0s !important; }
+}
+  </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <main>
-    <p>SubstanceSoftwares</p>
-    <h1>Sédiments</h1>
-    <p>Find out what’s taking up space on your Mac.</p>
-    <p>Browse through your folders, see how much space you could free up, and check the items suggested before moving them to the Bin.</p>
+  <div class="opening" id="home">
+    <div class="scene" aria-hidden="true"><canvas id="landscape"></canvas></div>
+    <header class="header shell" role="banner">
+      <a class="brand" href="#home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NTggNTAxIiBmaWxsPSIjZmFmMmUyIj4KICA8cGF0aCBkPSJNMjk2IDBoMTY1YzU0IDAgOTcgNDMgOTcgOTd2MTg0YzAgNDUtMzYgODEtODEgODFoLTQ5di01MGMwLTU0LTQzLTk3LTk3LTk3aC00OWMtNDYgMC04NC0zNy04NC04NHYtMzNjMC01NCA0NC05OCA5OC05OFoiLz4KICA8cGF0aCBkPSJNOTMgMTQ1aDYxdjQzYzAgNTMgNDMgOTYgOTYgOTZoNTdjNDQgMCA3OSAzNiA3OSA4MHY1NWMwIDQ1LTM2IDgyLTgxIDgySDk2Yy01MyAwLTk2LTQzLTk2LTk2VjIzOGMwLTUxIDQyLTkzIDkzLTkzWiIvPgo8L3N2Zz4K" alt="" width="40" height="36">SubstanceSoftwares</a>
+      <nav class="navigation" aria-label="Primary">
+        <a href="#apps">Apps</a>
+        <a href="#philosophy">Philosophy</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+      <section id="main" class="hero shell" tabindex="-1" aria-labelledby="headline">
+        <div class="hero-copy">
+          <p class="eyebrow">Independent software studio</p>
+          <h1 id="headline">Making reality<br>more intelligible.</h1>
+          <p class="intro">Software informed by published research. Designed for everyday life. Built for curious minds.</p>
+          <a class="hero-action" href="#apps">Find your tool</a>
+        </div>
+      </section>
+
+      <ul class="principles shell" aria-label="Our principles">
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 5h14m-11 0v15L8 39a3 3 0 0 0 3 4h26a3 3 0 0 0 3-4L28 20V5M16 28h16"/></svg>
+          <div><h2>Research-informed</h2><p>Grounded in peer-reviewed publications.</p></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 5 19 10-19 10L5 15 24 5Zm-15 17-4 3 19 10 19-10-4-3M9 32l-4 3 19 10 19-10-4-3"/></svg>
+          <div><h2>Accessible</h2><p>Simple to start, powerful to go further.</p></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 43C10 30 20 24 31 16M11 33C8 13 22 5 43 5c-1 20-12 30-30 28"/></svg>
+          <div><h2>For everyday life</h2><p>Tools that make life a little simpler.</p></div>
+        </li>
+      </ul>
+  </div>
+
+    <section id="apps" class="apps section">
+      <div class="shell">
+        <h2 class="section-title">Our apps</h2>
+        <div class="app-grid">
+          <article class="app-card blackscreen"><span class="app-glyph" aria-hidden="true">◐</span><h3>BlackScreen</h3><p>Protect your focus and set boundaries around distracting apps.</p></article>
+          <article class="app-card quitlab"><span class="app-glyph" aria-hidden="true">Q</span><h3>QuitLab</h3><p>Track smoking habits and make a plan to cut back gradually.</p></article>
+          <article class="app-card sediments"><span class="app-glyph" aria-hidden="true">≋</span><h3><a href="./sediments/">Sédiments</a></h3><p>A SubstanceSoftwares app for Mac.</p></article>
+          <article class="app-card rename"><span class="app-glyph" aria-hidden="true">Aa</span><h3>FileRenameBar</h3><p>Rename files from the Mac menu bar.</p></article>
+          <article class="app-card holistics"><span class="app-glyph" aria-hidden="true">✳</span><h3>Holistics</h3><p>An iOS app for personal health.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="philosophy" class="philosophy section">
+      <div class="shell editorial">
+        <h2 class="section-title">Our philosophy</h2>
+        <div>
+          <p class="statement">Good tools make it easier to understand what’s happening and decide what to do next.</p>
+          <p>We draw on peer-reviewed research and design around what people need to do in daily life. Each tool should be easy to pick up, with enough detail and control to stay useful as you learn.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="studio section">
+      <div class="shell editorial">
+        <section id="about">
+          <h2>About</h2>
+          <p>SubstanceSoftwares is an independent studio building software for health, focus, and everyday work.</p>
+        </section>
+        <section id="contact">
+          <h2>Contact</h2>
+          <p>For help with Sédiments, visit the <a href="./support.html">support page</a>.</p>
+        </section>
+      </div>
+    </div>
   </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <a class="brand" href="#home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NTggNTAxIiBmaWxsPSIjZmFmMmUyIj4KICA8cGF0aCBkPSJNMjk2IDBoMTY1YzU0IDAgOTcgNDMgOTcgOTd2MTg0YzAgNDUtMzYgODEtODEgODFoLTQ5di01MGMwLTU0LTQzLTk3LTk3LTk3aC00OWMtNDYgMC04NC0zNy04NC04NHYtMzNjMC01NCA0NC05OCA5OC05OFoiLz4KICA8cGF0aCBkPSJNOTMgMTQ1aDYxdjQzYzAgNTMgNDMgOTYgOTYgOTZoNTdjNDQgMCA3OSAzNiA3OSA4MHY1NWMwIDQ1LTM2IDgyLTgxIDgySDk2Yy01MyAwLTk2LTQzLTk2LTk2VjIzOGMwLTUxIDQyLTkzIDkzLTkzWiIvPgo8L3N2Zz4K" alt="" width="27" height="24">SubstanceSoftwares</a>
+      <a href="#home">Back to top</a>
+    </div>
+  </footer>
+  <script>
+const canvas = document.getElementById("landscape");
+const context = canvas.getContext("2d");
+const opening = document.querySelector(".opening");
+const hero = document.querySelector(".hero");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+const contourDuration = 1500;
+const contourStagger = 270;
+const revealStartedAt = performance.now();
+let revealComplete = reducedMotion.matches;
+
+const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
+let frameId = 0;
+let lastFrameTime = 0;
+let needsLayout = true;
+let scene;
+let grainPattern;
+
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+const palette = [
+  [0, "#10212e"], [.15, "#152b40"], [.46, "#28455e"],
+  [.59, "#50586b"], [.70, "#8c6866"], [.79, "#d68048"],
+  [.822, "#f5a85b"], [.86, "#73534c"], [1, "#122331"]
+];
+
+function verticalGradient(height, colors) {
+  const gradient = context.createLinearGradient(0, 0, 0, height);
+  colors.forEach(([stop, color]) => gradient.addColorStop(stop, color));
+  return gradient;
+}
+
+function glow(x, y, radius, color) {
+  const flare = context.createRadialGradient(x, y, 0, x, y, radius);
+  flare.addColorStop(0, color);
+  flare.addColorStop(1, "transparent");
+  context.fillStyle = flare;
+  context.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+}
+
+function contourY(x, line) {
+  const sweep = 1 / (1 + Math.exp(-13 * (x - .593)));
+  const center = .758 - .294 * sweep - .012 * Math.sin(x * 9.3);
+  const spread = .085 + .48 * Math.pow(Math.max(0, x - .415) / .585, 1.12);
+  return center + line * spread + line * line * .085 * sweep;
+}
+
+function makeContours(width, height) {
+  return Array.from({ length: 47 }, (_, index) => {
+    const line = (index - 20) / 22;
+    const path = new Path2D();
+    // Extend the strokes past the canvas so the right edge stays filled as they move.
+    const extraTicks = Math.ceil(20 / width * 150);
+    const startX = -extraTicks / 150;
+    let previousY = contourY(startX, line) * height;
+    let length = 0;
+    path.moveTo(startX * width, previousY);
+    for (let tick = -extraTicks + 1; tick <= 150 + extraTicks; tick += 1) {
+      const x = tick / 150;
+      const y = contourY(x, line) * height;
+      path.lineTo(x * width, y);
+      length += Math.hypot(width / 150, y - previousY);
+      previousY = y;
+    }
+    return {
+      path,
+      length,
+      delay: contourStagger * Math.abs(index - 20) / 26,
+      opacity: .56 + .44 * Math.exp(-5.4 * Math.abs(line)),
+      weight: index % 8 === 4 ? 1.05 : .72
+    };
+  });
+}
+
+function drawContours(width, dx, dy, progress, revealTime) {
+  context.save();
+  context.translate(dx * 14, dy * 8 + progress * 18);
+  const ink = context.createLinearGradient(0, 0, width, 0);
+  ink.addColorStop(0, "transparent");
+  ink.addColorStop(.21, "#ffc19518");
+  ink.addColorStop(.48, "#ffcb9562");
+  ink.addColorStop(.655, "#ffd2a478");
+  ink.addColorStop(.8, "#dfb39b55");
+  ink.addColorStop(1, "#d0b6a347");
+  context.strokeStyle = ink;
+  context.lineCap = "round";
+  for (const { path, length, delay, opacity, weight } of scene.contours) {
+    if (revealTime <= delay) continue;
+    if (!revealComplete) {
+      const position = clamp((revealTime - delay) / contourDuration, 0, 1);
+      const drawn = position * position * (3 - 2 * position);
+      context.setLineDash(drawn < 1 ? [drawn * length, length] : []);
+    }
+    context.globalAlpha = opacity * (1 - progress * .38);
+    context.lineWidth = weight;
+    context.stroke(path);
+  }
+  context.restore();
+}
+
+function drawRidge(width, height, bottom, offset, colors) {
+  context.beginPath();
+  context.moveTo(0, bottom);
+  for (let step = 0; step <= 260; step += 1) {
+    const x = step / 260;
+    const hill = Math.exp(-Math.pow((x - .36) / .137, 2)) * .038;
+    const foothill = Math.exp(-Math.pow((x - .71) / .138, 2)) * .034;
+    const texture = .0038 * Math.sin((x + offset) * 23) + .0021 * Math.sin((x - offset) * 56)
+      + .0007 * Math.sin(x * 217 + offset);
+    context.lineTo(x * width, (.827 + offset - hill - foothill + texture) * height);
+  }
+  context.lineTo(width, bottom);
+  context.closePath();
+  context.fillStyle = verticalGradient(height, colors);
+  context.fill();
+}
+
+function makeGrainPattern() {
+  const tile = document.createElement("canvas");
+  tile.width = 180;
+  tile.height = 180;
+  const noise = tile.getContext("2d");
+  const pixels = noise.createImageData(tile.width, tile.height);
+  let seed = 919;
+  for (let index = 0; index < pixels.data.length; index += 4) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    const neutral = seed & 256 ? 255 : 0;
+    pixels.data.set([neutral, neutral, neutral, seed & 11], index);
+  }
+  noise.putImageData(pixels, 0, 0);
+  return context.createPattern(tile, "repeat");
+}
+
+function measureScene() {
+  const width = Math.max(1, opening.clientWidth);
+  const bottom = Math.max(1, opening.clientHeight);
+  const height = hero.offsetTop + hero.offsetHeight + (width > 700 ? 108 : 100);
+  const scale = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(bottom * scale);
+  context.setTransform(scale, 0, 0, scale, 0, 0);
+  scene = { width, bottom, height, contours: makeContours(width, height) };
+}
+
+function paint(progress, revealTime) {
+  const { width, height, bottom } = scene;
+  const dx = pointer.x * (1 - progress);
+  const dy = pointer.y * (1 - progress);
+  context.fillStyle = "#122331";
+  context.fillRect(0, 0, width, bottom);
+  context.fillStyle = verticalGradient(height, palette);
+  context.fillRect(0, 0, width, Math.min(height, bottom));
+
+  glow(width * .32 + dx * 22, height * .817 + dy * 10, Math.max(width * .52, height * .4), "#ffad654a");
+  glow(width * .62 + dx * 34, height * .661 + dy * 16, width * .23, "#ffce803b");
+  glow(width * .14, height * .26, width * .51, "#10213083");
+  drawContours(width, dx, dy, progress, revealTime);
+  drawRidge(width, height, bottom, 0, [[.72, "#684d48"], [.82, "#403a42"], [.91, "#192a36"], [1, "#122331"]]);
+  drawRidge(width, height, bottom, .039, [[.82, "#26303b00"], [.887, "#17293891"], [.965, "#122331"], [1, "#122331"]]);
+
+  if (progress > 0) {
+    context.globalAlpha = progress * .72;
+    context.fillStyle = "#122331";
+    context.fillRect(0, 0, width, bottom);
+    context.globalAlpha = 1;
+  }
+  context.fillStyle = grainPattern;
+  context.fillRect(0, 0, width, bottom);
+}
+
+function scheduleFrame() {
+  if (!frameId) frameId = requestAnimationFrame(renderFrame);
+}
+
+function renderFrame(time) {
+  frameId = 0;
+  const bounds = opening.getBoundingClientRect();
+  const stationary = reducedMotion.matches;
+  if (!needsLayout && !stationary && (bounds.bottom <= 0 || bounds.top >= window.innerHeight)) {
+    lastFrameTime = 0;
+    return;
+  }
+  if (needsLayout) {
+    measureScene();
+    needsLayout = false;
+  }
+
+  const elapsed = lastFrameTime ? Math.min(time - lastFrameTime, 50) : 1000 / 60;
+  const blend = stationary ? 1 : 1 - Math.exp(-elapsed / 120);
+  pointer.x += (pointer.targetX - pointer.x) * blend;
+  pointer.y += (pointer.targetY - pointer.y) * blend;
+  const unsettled = Math.abs(pointer.targetX - pointer.x) + Math.abs(pointer.targetY - pointer.y) > .003;
+  if (!unsettled) {
+    pointer.x = pointer.targetX;
+    pointer.y = pointer.targetY;
+  }
+
+  const distance = Math.max(1, Math.min(scene.bottom, window.innerHeight) * .74);
+  const scroll = stationary ? 0 : clamp(-bounds.top / distance, 0, 1);
+  const progress = scroll * scroll * (3 - 2 * scroll);
+  const revealTime = time - revealStartedAt;
+  if (stationary || revealTime >= contourDuration + contourStagger) revealComplete = true;
+  paint(progress, revealComplete ? Infinity : revealTime);
+
+  lastFrameTime = unsettled ? time : 0;
+  if (unsettled || !revealComplete) scheduleFrame();
+}
+
+function resetPointer() {
+  pointer.targetX = 0;
+  pointer.targetY = 0;
+  scheduleFrame();
+}
+
+if (context) {
+  grainPattern = makeGrainPattern();
+  renderFrame(performance.now());
+
+  opening.addEventListener("pointermove", (event) => {
+    if (reducedMotion.matches || !finePointer.matches || event.pointerType === "touch") return;
+    const bounds = opening.getBoundingClientRect();
+    pointer.targetX = clamp((event.clientX - bounds.left) * 2 / bounds.width - 1, -1, 1);
+    pointer.targetY = clamp((event.clientY - bounds.top) * 2 / bounds.height - 1, -1, 1);
+    scheduleFrame();
+  }, { passive: true });
+  opening.addEventListener("pointerleave", resetPointer);
+  window.addEventListener("blur", resetPointer);
+  window.addEventListener("scroll", () => {
+    if (!reducedMotion.matches) scheduleFrame();
+  }, { passive: true });
+
+  const resize = () => {
+    needsLayout = true;
+    scheduleFrame();
+  };
+  new ResizeObserver(resize).observe(opening);
+  window.addEventListener("resize", resize, { passive: true });
+  reducedMotion.addEventListener("change", resetPointer);
+  finePointer.addEventListener("change", resetPointer);
+}
+  </script>
 </body>
 </html>
