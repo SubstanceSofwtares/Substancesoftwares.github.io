@@ -54,18 +54,7 @@ h1 { margin: 0; font-size: clamp(3.2rem, 6.05vw, 6.15rem); line-height: 1.01; le
 .principles p { font-size: .94rem; line-height: 1.4; margin: 0; color: #e3e3df; }
 .section { padding-block: clamp(3.5rem, 7vw, 7rem); }
 .section-title { margin: 0 0 1.65rem; font-size: clamp(2.5rem, 4.65vw, 4.1rem); line-height: 1.04; letter-spacing: -.04em; }
-.apps { background: #f5eee2; color: #1a2b36; }
-.app-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.app-card { min-height: 13rem; padding: 1.45rem; border: 1px solid #26363027; border-radius: 1rem; background: #fcf7ed; }
-.app-glyph { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: .72rem; color: var(--paper); background: var(--app-color); font-family: var(--serif); font-size: 1.45rem; }
-.blackscreen { --app-color: #273148; }
-.quitlab { --app-color: #0d514b; }
-.sediments { --app-color: #5e3531; }
-.rename { --app-color: #4a4659; }
-.holistics { --app-color: #52522d; }
-.app-card h3 { margin: 1rem 0 .25rem; font-size: 1.1rem; }
-.app-card h3 a, #contact a { text-decoration: underline; text-underline-offset: .2em; }
-.app-card p { margin: 0; color: #4b514c; max-width: 29ch; }
+#contact a { text-decoration: underline; text-underline-offset: .2em; }
 .philosophy { background: #1b3141; }
 .editorial { display: grid; grid-template-columns: 1fr 1.22fr; gap: clamp(1.4rem, 5vw, 5rem); }
 .statement { margin: 0 0 1.1rem; font-size: clamp(1.6rem, 3vw, 2.7rem); line-height: 1.15; letter-spacing: -.025em; }
@@ -94,19 +83,17 @@ h1 { margin: 0; font-size: clamp(3.2rem, 6.05vw, 6.15rem); line-height: 1.01; le
   .principles li { padding-block: .85rem; }
   .principles li + li { border-left: 0; padding-left: 0; border-top: 1px solid #f4e7d3340; }
   .principles h2 { font-size: 1rem; }
-  .app-grid { grid-template-columns: repeat(2, 1fr); }
   .editorial { grid-template-columns: 1fr; }
   .editorial .section-title { margin-bottom: 0; }
-}
-@media (max-width: 440px) {
-  .app-grid { grid-template-columns: 1fr; }
-  .app-card { min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; }
 }
   </style>
+  <link rel="stylesheet" href="assets/studio-motion.css">
+  <link rel="stylesheet" href="assets/app-shelf.css">
+  <script type="module" src="assets/studio-motion.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -150,13 +137,28 @@ h1 { margin: 0; font-size: clamp(3.2rem, 6.05vw, 6.15rem); line-height: 1.01; le
 
     <section id="apps" class="apps section">
       <div class="shell">
-        <h2 class="section-title">Our apps</h2>
+        <div class="apps-heading">
+          <h2 class="section-title">Our apps</h2>
+          <p>Tools for focus, health, and everyday work.</p>
+        </div>
         <div class="app-grid">
-          <article class="app-card blackscreen"><span class="app-glyph" aria-hidden="true">◐</span><h3>BlackScreen</h3><p>Protect your focus and set boundaries around distracting apps.</p></article>
-          <article class="app-card quitlab"><span class="app-glyph" aria-hidden="true">Q</span><h3>QuitLab</h3><p>Track smoking habits and make a plan to cut back gradually.</p></article>
-          <article class="app-card sediments"><span class="app-glyph" aria-hidden="true">≋</span><h3><a href="./sediments/">Sédiments</a></h3><p>A SubstanceSoftwares app for Mac.</p></article>
-          <article class="app-card rename"><span class="app-glyph" aria-hidden="true">Aa</span><h3>FileRenameBar</h3><p>Rename files from the Mac menu bar.</p></article>
-          <article class="app-card holistics"><span class="app-glyph" aria-hidden="true">✳</span><h3>Holistics</h3><p>An iOS app for personal health.</p></article>
+          <article class="app-card sediments-card" data-enter>
+            <a class="sediments-link" href="./sediments/">
+              <div class="sediments-card-copy">
+                <img class="app-tile-icon sediments-shared-icon" src="sediments/assets/icon.png" width="66" height="66" alt="">
+                <h3>Sediments</h3>
+                <p>See what takes up space on your Mac and decide what can go.</p>
+                <span class="sediments-card-action">Explore Sediments</span>
+              </div>
+              <div class="sediments-card-art sediments-shared-art" aria-hidden="true">
+                <img src="sediments/assets/mineral.webp" alt="" width="1400" height="934" loading="lazy">
+              </div>
+            </a>
+          </article>
+          <article class="app-card blackscreen" style="--enter-delay: 50ms" data-enter><img class="app-tile-icon" src="assets/apps/blackscreen.webp" width="48" height="48" alt="" loading="lazy"><h3>BlackScreen</h3><p>Protect your focus and set boundaries around distracting apps.</p></article>
+          <article class="app-card quitlab" style="--enter-delay: 110ms" data-enter><img class="app-tile-icon" src="assets/apps/quitlab.webp" width="48" height="48" alt="" loading="lazy"><h3>QuitLab</h3><p>Track smoking habits and make a plan to cut back gradually.</p></article>
+          <article class="app-card rename" style="--enter-delay: 170ms" data-enter><img class="app-tile-icon" src="assets/apps/filerenamebar.webp" width="48" height="48" alt="" loading="lazy"><h3>FileRenameBar</h3><p>Rename files from the Mac menu bar.</p></article>
+          <article class="app-card holistics" style="--enter-delay: 230ms" data-enter><span class="app-tile-icon app-glyph" aria-hidden="true">✳</span><h3>Holistics</h3><p>An iOS app for personal health.</p></article>
         </div>
       </div>
     </section>

@@ -1,0 +1,129 @@
+.sediments {
+  --night: #122230;
+  --deep: #111e2a;
+  --ink: #172936;
+  --paper: #f3ede1;
+  background: var(--night);
+}
+.sediments .site-header { position: relative; z-index: 1; }
+.product-hero {
+  isolation: isolate;
+  position: relative;
+  padding-block: clamp(2.4rem, 6vw, 6.4rem) clamp(2rem, 5vw, 4rem);
+  background: #122230;
+}
+.hero-mineral, .hero-shade {
+  position: absolute;
+  inset: -5.2rem 0 auto;
+  height: min(70%, 57rem);
+  pointer-events: none;
+  z-index: -1;
+}
+.hero-mineral { overflow: clip; }
+.hero-mineral img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 57%;
+}
+.hero-shade {
+  background: linear-gradient(90deg, #10202de8 1%, #11212cc7 32%, transparent 76%),
+    linear-gradient(180deg, #10202dc7, transparent 24%, transparent 64%, #122230);
+}
+.product-hero .product { gap: 1rem; }
+.product-hero .product img {
+  border-radius: 23%;
+  box-shadow: 0 .4rem 1.45rem #0a101b7a;
+}
+.product-hero .product strong { font-size: 1.25rem; }
+.product-hero h1 {
+  font-size: clamp(2.8rem, 7.6vw, 7rem);
+  max-width: 16ch;
+  margin-block: .29em .24em;
+  text-wrap: initial;
+}
+.product-hero-content > p {
+  color: #ece5dc;
+  max-width: 43ch;
+  margin: 0 0 1.55rem;
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+}
+.product-hero .button { gap: .9rem; }
+.product-preview { margin: clamp(2.5rem, 6.8vw, 6.1rem) 0 0; }
+.preview-shell {
+  position: relative;
+  padding: clamp(.35rem, .8vw, .65rem);
+  overflow: clip;
+  border: 1px solid #c8d6fe55;
+  border-radius: clamp(.7rem, 1.6vw, 1.2rem);
+  background: linear-gradient(135deg, #c0c6e83d, #d2c2d10b 50%, #b4c1f531), #172331;
+  box-shadow: 0 2rem 5rem #070c1485;
+}
+.preview-shell img {
+  width: 100%;
+  height: auto;
+  border-radius: clamp(.4rem, 1vw, .7rem);
+}
+.product-preview figcaption { color: #bec9d7; }
+.feature-intro { margin-bottom: 2rem; }
+.feature-intro h2 { max-width: 19ch; margin-bottom: .28em; }
+.feature-intro p { margin: 0; max-width: 61ch; color: #465361; }
+.sediments .feature-tabs {
+  gap: .35rem;
+  padding-block: .6rem;
+  border-block: 1px solid #17293629;
+  margin-bottom: clamp(1.7rem, 4.65vw, 3.8rem);
+}
+.sediments .feature-tabs a { border-color: transparent; padding-inline: clamp(.65rem, 1.75vw, 1.12rem); }
+.sediments .feature-tabs a[aria-selected="true"] { background: #222f46; }
+.sediments .feature-panel { gap: clamp(1.3rem, 4vw, 4.1rem); }
+.sediments .feature-panel:focus-visible { outline: 2px solid #4f567a; outline-offset: 7px; }
+.feature-copy p { color: #3d4d59; }
+.feature-copy dl {
+  margin: 1.3rem 0 0;
+  padding-inline-start: .9rem;
+  border-inline-start: 2px solid #9a8cb6;
+}
+.feature-copy dt { font-weight: 700; }
+.feature-copy dd { margin: .09rem 0 .7rem; color: #43515d; }
+.feature-copy dd:last-child { margin-bottom: 0; }
+.sediments .panel-visual figcaption { color: #4d5965; }
+.feature-specimen {
+  border-radius: 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: radial-gradient(ellipse at 100% 0, #343951, transparent 66%), #152231;
+  color: var(--paper);
+  box-shadow: 0 .8rem 2rem #141d2f26;
+}
+.feature-specimen h4 { font-size: clamp(1.14rem, 2vw, 1.5rem); margin: 0 0 1rem; }
+.specimen-rows { margin: 0; }
+.specimen-rows > div { padding: .8rem 0; border-top: 1px solid #b2c4e236; }
+.specimen-rows dt { display: flex; justify-content: space-between; gap: .3rem .6rem; flex-wrap: wrap; font-weight: 680; }
+.specimen-rows dd { margin: .2rem 0 0; color: #bec9da; font-size: .9rem; }
+.state { border-radius: 999px; padding: .17em .6em; background: #aec0e324; font-size: .75rem; align-self: start; white-space: nowrap; }
+.ready { color: #b7efd9; background: #5da38d29; }
+.blocked { color: #ffdaae; background: #bb925a32; }
+.neutral { color: #d1d9ff; }
+.ai-specimen { background: radial-gradient(ellipse at 100% 0, #4a3e65, transparent 74%), #192334; }
+.feature-specimen .specimen-label { color: #dbccff; font-size: .85rem; font-weight: 670; }
+.feature-specimen p { color: #d9deeb; }
+.sediments .resources { background: #192b3a; }
+.sediments .resource-grid article { background: #172735; }
+.sediments .resource-grid h3 { font-size: clamp(1.6rem, 3vw, 2.45rem); }
+.sediments .resource-grid a { font-weight: 650; }
+@media (max-width: 770px) {
+  .hero-mineral img { object-position: 64% center; }
+  .hero-shade { background: linear-gradient(90deg, #10202deb, #11212c80 75%), linear-gradient(180deg, #10202d9e, transparent 55%, #122230); }
+  .product-hero .product img { width: 3.35rem; height: 3.35rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-mineral img { animation: mineral-focus 1350ms cubic-bezier(.22, 1, .36, 1) both; }
+  .feature-tabs[role="tablist"] + .feature-panels .feature-panel:not([hidden]) > * {
+    animation: studio-enter 420ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+  .feature-tabs[role="tablist"] + .feature-panels .feature-panel:not([hidden]) > :last-child { animation-delay: 65ms; }
+  @keyframes mineral-focus {
+    from { transform: scale(1.045); }
+    to { transform: scale(1); }
+  }
+}

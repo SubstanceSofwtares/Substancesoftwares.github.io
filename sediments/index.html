@@ -3,85 +3,153 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="See what takes up space on your Mac, review cleanup candidates, and find out what unfamiliar folders are for.">
-  <meta name="theme-color" content="#111a2b">
+  <meta name="description" content="Explore your Mac’s storage, review what you could clean up, and understand unfamiliar folders with optional local AI.">
+  <meta name="theme-color" content="#122230">
   <title>Sediments for Mac — SubstanceSoftwares</title>
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../assets/studio-motion.css">
+  <link rel="stylesheet" href="product.css">
   <script defer src="features.js"></script>
+  <script type="module" src="../assets/studio-motion.js"></script>
 </head>
-<body>
+<body class="sediments">
   <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header frame">
-      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>SubstanceSoftwares</a>
-      <nav aria-label="Sediments">
-        <a href="#fonctionnalites">Features</a>
-        <a href="assistance/">Support</a>
-        <a href="confidentialite/">Privacy</a>
-      </nav>
-    </header>
-    <main id="main">
-      <div class="cover">
-      <section class="hero frame" aria-labelledby="titre">
-        <div class="product"><img src="assets/icon.png" width="48" height="48" alt=""><span><strong>Sediments</strong><small>App for macOS</small></span></div>
-        <h1 id="titre">What’s taking up<br class="wide-break"> space on your Mac?</h1>
-        <p>Find the folders taking up space, estimate what you could free up, and review each item before moving it to the Trash.</p>
-        <a class="button" href="#fonctionnalites">Explore the features</a>
-        <figure class="hero-shot">
-          <img src="assets/overview.webp" width="1520" height="950" alt="Sediments showing disk space, system activity, and scanned folders" fetchpriority="high">
-          <figcaption>Sediments overview on macOS</figcaption>
-        </figure>
-      </section>
+  <header class="site-header frame">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>SubstanceSoftwares</a>
+    <nav aria-label="Sediments">
+      <a href="#fonctionnalites">Features</a>
+      <a href="assistance/">Support</a>
+      <a href="confidentialite/">Privacy</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="product-hero" aria-labelledby="titre">
+      <div class="hero-mineral sediments-shared-art" aria-hidden="true">
+        <img src="assets/mineral.webp" width="1400" height="933" alt="" fetchpriority="high">
       </div>
-      <section class="features section" id="fonctionnalites" aria-labelledby="features-title">
-        <div class="frame">
-          <h2 id="features-title">From scan to cleanup</h2>
-          <div class="feature-tabs" data-feature-tabs aria-label="Sediments features">
-            <a href="#scan" id="tab-scan">Scan</a>
-            <a href="#nettoyage" id="tab-nettoyage">Cleanup</a>
-            <a href="#securite" id="tab-securite">Safety checks</a>
-            <a href="#ia-locale" id="tab-ia-locale">Local AI</a>
-          </div>
-          <div class="feature-panels">
-            <article id="scan" class="feature-panel" data-feature-panel>
-              <div><h3>See where your storage goes.</h3>
-                <p>Compare free, used, and purgeable space. Expand the folder tree to see each folder’s size and how much of its parent it takes up.</p>
-                <p>Add your own folders or browse locations by activity, from software development to video editing. Sediments flags locations it can’t measure because of macOS permissions.</p></div>
-              <figure class="panel-visual"><img src="assets/folders.webp" width="1520" height="950" alt="A custom folder scan in Sediments" loading="lazy"></figure>
-            </article>
-            <article id="nettoyage" class="feature-panel" data-feature-panel>
-              <div><h3>Preview how much space you could free up.</h3>
-                <p>Simulate a cleanup without moving any files. In Cleanup, look through the suggested caches and temporary files and adjust your selection before confirming.</p>
-                <p>The amount of space you recover may differ from the estimate. Snapshots and shared storage blocks can affect the result.</p></div>
-              <figure class="panel-visual"><img src="assets/cleanup.webp" width="1520" height="950" alt="The Sediments Cleanup screen showing suggested items and their sizes" loading="lazy"></figure>
-            </article>
-            <article id="securite" class="feature-panel" data-feature-panel>
-              <div><h3>Choose what goes to the Trash.</h3>
-                <p>Sediments checks your selection and explains why an item is blocked, for example if a folder is protected or currently in use.</p>
-                <p>After you confirm, eligible items go to the Trash. You can put them back from Finder while they’re still there.</p></div>
-              <div class="feature-note"><h4>Before moving items to the Trash</h4>
-                <ol><li>Review the suggested items</li><li>Check the results of the safety checks</li><li>Confirm the items you want to move</li></ol></div>
-            </article>
-            <article id="ia-locale" class="feature-panel" data-feature-panel>
-              <div><h3>Find out what a folder is for.</h3>
-                <p>Found an unfamiliar cache or folder? Ask a local model through Ollama to explain what it’s for and why it might be taking up space.</p>
-                <p>This optional feature requires Ollama and a compatible model. Asking for an explanation leaves your files and the cleanup checks unchanged.</p></div>
-              <div class="feature-note"><h4>Example · DerivedData</h4>
-                <p>Xcode stores build outputs and indexing data in this folder. It can recreate them, though the next build or indexing pass may take longer.</p></div>
-            </article>
-          </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="frame product-hero-content">
+        <div class="product">
+          <img class="sediments-shared-icon" src="assets/icon.png" width="64" height="64" alt="">
+          <span><strong>Sediments</strong><small>Storage utility for macOS</small></span>
         </div>
-      </section>
-      <section class="resources section" aria-labelledby="resources-title">
-        <div class="frame">
-          <h2 id="resources-title">Support and privacy</h2>
-          <div class="resource-grid">
-            <article><h3>Support</h3><p>Get help with folder access, storage figures, and Ollama, or contact the support team.</p><a href="assistance/">Get support</a></article>
-            <article><h3>Privacy</h3><p>See what Sediments reads on your Mac, what access it remembers, and how Ollama explanations and folder-tree exports work.</p><a href="confidentialite/">Read the privacy policy</a></article>
+        <h1 id="titre">See what takes up<br class="wide-break"> space on your Mac.</h1>
+        <p>Explore your storage layer by layer. Find what’s taking up room, review what you can reclaim, and understand unfamiliar folders before you act.</p>
+        <a class="button" href="#fonctionnalites">Explore the features <span aria-hidden="true">↓</span></a>
+        <figure class="product-preview" data-enter>
+          <div class="preview-shell">
+            <img src="assets/overview.webp" width="1520" height="950" alt="The Sediments Overview, with startup disk storage, live system measurements, and an expandable folder tree">
           </div>
+          <figcaption>Sediments on macOS · Overview</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="features section" id="fonctionnalites" aria-labelledby="features-title">
+      <div class="frame">
+        <header class="feature-intro" data-enter>
+          <h2 id="features-title">From the first scan to the last decision.</h2>
+          <p>Start with the whole disk, then follow the folders that matter to your work. When you’re ready to make space, review the impact and check which items can move to the Trash.</p>
+        </header>
+        <div class="feature-tabs" data-feature-tabs aria-label="Sediments features">
+          <a href="#scan" id="tab-scan">Scan</a>
+          <a href="#workspaces" id="tab-workspaces">Workspaces</a>
+          <a href="#nettoyage" id="tab-nettoyage">Cleanup</a>
+          <a href="#securite" id="tab-securite">Safety checks</a>
+          <a href="#applications" id="tab-applications">Applications</a>
+          <a href="#ia-locale" id="tab-ia-locale">Local AI</a>
         </div>
-      </section>
-    </main>
-    <footer><div class="frame foot"><a href="../">SubstanceSoftwares</a><nav aria-label="Support and privacy links"><a href="assistance/">Support</a><a href="confidentialite/">Privacy</a></nav></div></footer>
+        <div class="feature-panels">
+          <article id="scan" class="feature-panel" data-feature-panel>
+            <div class="feature-copy">
+              <h3>Follow the space, folder by folder.</h3>
+              <p>See free, used, and purgeable space on your startup disk. Expand the directory tree to compare each folder’s size and share of its parent, or add a folder you want to measure.</p>
+              <dl><dt>See what was measured</dt><dd>Scan Details shows when macOS permissions limited access, so you can distinguish the measured folders from the full disk totals.</dd>
+              <dt>Watch your Mac as you work</dt><dd>The Overview tracks recent CPU, memory, GPU, and free disk space readings.</dd></dl>
+            </div>
+            <figure class="panel-visual"><img src="assets/folders.webp" width="1520" height="950" alt="Sediments displaying a scanned folder with sizes and shares of the parent folder" loading="lazy"><figcaption>Folder scan · Sediments for Mac</figcaption></figure>
+          </article>
+          <article id="workspaces" class="feature-panel" data-feature-panel>
+            <div class="feature-copy">
+              <h3>Find storage by the work you do.</h3>
+              <p>Browse locations grouped by workflow. See Xcode builds and package caches, video renders and previews, instrument libraries and audio samples, or offline notes and PDFs.</p>
+              <dl><dt>Find installed AI models</dt><dd>AI Assistants looks for local model files and their sizes, including locations used by Ollama, LM Studio, and Hugging Face.</dd>
+              <dt>Explore your own locations</dt><dd>Check caches, temporary files, system locations, or folders you add yourself.</dd></dl>
+            </div>
+            <figure class="panel-visual"><img src="assets/workspaces.webp" width="1520" height="950" alt="Sediments showing common developer storage locations and their measured sizes" loading="lazy"><figcaption>Development locations · Sediments for Mac</figcaption></figure>
+          </article>
+          <article id="nettoyage" class="feature-panel" data-feature-panel>
+            <div class="feature-copy">
+              <h3>Know what you could reclaim.</h3>
+              <p>Simulate freeing space, or review verified, rebuildable caches in Cleanup. Filter by workflow and last modified date to see where space has accumulated and choose what to include.</p>
+              <p>See the projected free space before confirming. The estimate is for after you empty the Trash, and actual savings can vary with snapshots and shared storage blocks.</p>
+            </div>
+            <figure class="panel-visual"><img src="assets/cleanup.webp" width="1520" height="950" alt="Sediments Cleanup showing grouped candidates and their sizes" loading="lazy"><figcaption>Cleanup · Sediments for Mac</figcaption></figure>
+          </article>
+          <article id="securite" class="feature-panel" data-feature-panel>
+            <div class="feature-copy">
+              <h3>See exactly why an item is blocked.</h3>
+              <p>Sediments checks your selection before moving anything to the Trash. It shows which items are ready and flags issues such as a running app, a protected macOS area, or sensitive files.</p>
+              <p>You confirm which eligible items move. In Finder, use <strong>Put Back</strong> while they’re still in the Trash.</p>
+            </div>
+            <figure class="panel-visual">
+              <div class="feature-specimen" aria-label="Example safety review">
+                <h4>Checking before moving to Trash</h4>
+                <dl class="specimen-rows">
+                  <div><dt>Rebuildable cache <span class="state ready">Ready</span></dt><dd>Eligible after safety checks</dd></div>
+                  <div><dt>Active build cache <span class="state blocked">Blocked</span></dt><dd>The associated app is still open.</dd></div>
+                  <div><dt>Project folder <span class="state blocked">Blocked</span></dt><dd>This location contains personal files.</dd></div>
+                </dl>
+              </div>
+              <figcaption>Illustrated example · Safety review</figcaption>
+            </figure>
+          </article>
+          <article id="applications" class="feature-panel" data-feature-panel>
+            <div class="feature-copy">
+              <h3>Make room by reviewing unused apps.</h3>
+              <p>Sort apps by size or when you last opened them. Filter for apps rarely or never opened, then review the app and associated files, such as preferences, containers, and caches, before uninstalling.</p>
+              <p>The last uninstall can be undone while its files are still in the Trash.</p>
+            </div>
+            <figure class="panel-visual">
+              <div class="feature-specimen" aria-label="Example app inventory">
+                <h4>Applications &amp; Uninstaller</h4>
+                <dl class="specimen-rows">
+                  <div><dt>Video editor <span class="state neutral">2.4 GB</span></dt><dd>Last opened more than six months ago</dd></div>
+                  <div><dt>Audio utility <span class="state neutral">840 MB</span></dt><dd>Never opened</dd></div>
+                  <div><dt>Review before uninstalling</dt><dd>App bundle, associated caches, and preferences</dd></div>
+                </dl>
+              </div>
+              <figcaption>Illustrated example · App inventory</figcaption>
+            </figure>
+          </article>
+          <article id="ia-locale" class="feature-panel" data-feature-panel>
+            <div class="feature-copy">
+              <h3>Find out what a folder is for.</h3>
+              <p>Ask <strong>Explain with AI</strong> to get context on an unfamiliar folder, why it may be large, and what to consider before removing it.</p>
+              <p>This optional feature requires Ollama and a compatible model. The explanation runs on your Mac using folder metadata. Cleanup eligibility is decided by Sediments’ own safety checks.</p>
+            </div>
+            <figure class="panel-visual">
+              <div class="feature-specimen ai-specimen">
+                <p class="specimen-label">Local AI · Ollama</p>
+                <h4>What is DerivedData?</h4>
+                <p>Xcode stores build outputs and indexing data here. Xcode can recreate this data, which may make the next build or indexing pass slower.</p>
+              </div>
+              <figcaption>Illustrated example · Folder explanation</figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="resources section" aria-labelledby="resources-title">
+      <div class="frame" data-enter>
+        <h2 id="resources-title">Support and privacy</h2>
+        <div class="resource-grid">
+          <article><h3>Support</h3><p>Get help with folder access, storage figures, restoring files, and Ollama.</p><a href="assistance/">Get support <span aria-hidden="true">↗</span></a></article>
+          <article><h3>Privacy</h3><p>See what Sediments reads on your Mac, what access it remembers, and how local AI and folder-tree exports work.</p><a href="confidentialite/">Read the privacy policy <span aria-hidden="true">↗</span></a></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="frame foot"><a href="../#apps">← All SubstanceSoftwares apps</a><nav aria-label="Support and privacy links"><a href="assistance/">Support</a><a href="confidentialite/">Privacy</a></nav></div></footer>
 </body>
 </html>
