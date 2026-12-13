@@ -4,7 +4,9 @@ Scope (assumed, to confirm): `/dmgpress/` product page and its card in the home 
 Route: IMPROVE. Stack: static HTML/CSS/JS on GitHub Pages (Jekyll default build; `_docs/` and `_lab/` are not published).
 
 ## Current phase
-P1 — armature (`_lab/dmgpress/0-armature.html`) and 3 directions built, waiting for **Gate 1**.
+P2 — motion board built, waiting for **Gate 2**. (P1 done: Gate 1 = A, approved by Auguste 2026-12-13.)
+
+Previous: P1 — armature (`_lab/dmgpress/0-armature.html`) and 3 directions built, waiting for **Gate 1**.
 
 | Dir | File | Idea | Strength | Risk |
 |---|---|---|---|---|
@@ -20,6 +22,7 @@ Recommendation: **A**, with C's spotlight technique reused for the screenshot st
 | 2026-12-13 | v1 page + home card merged (PR #1) | Auguste | Approved, live |
 | 2026-12-13 | Redesign scope = DMG Press page + card | Claude | Provisional |
 | 2026-12-13 | No framework, no new dependency; motion in vanilla CSS/JS | Claude | Provisional |
+| 2026-12-13 | Direction A · Atelier | Auguste | Approved (Gate 1) |
 | 2026-12-13 | Docs/prototypes in `_docs/`, `_lab/` (not served) | Claude | Provisional |
 
 ## Open questions

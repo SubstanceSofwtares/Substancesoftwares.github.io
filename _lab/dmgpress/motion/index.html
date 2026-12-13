@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMG Press motion board</title>
+<meta name="claude:search" content="Motion discovery board for the DMG Press product page. Live tiles to try scroll, pointer, staging, micro-interaction and section-transition effects on a cream paper page with yellow accents, with a switch to preview the reduced-motion fallback.">
+<style>
+:root{color-scheme:light;--paper:#faf0e5;--card:#fffaf3;--ink:#0b0d0e;--soft:#454b4f;--sun:#f5bb3d;--graphite:#282d30;--sand:#dccab3;--line:#0b0d0e1f;--serif:"New York",Georgia,"Times New Roman",serif;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper) url(assets/paper.webp) 0 0/420px;color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+.w{width:min(100% - 2rem,74rem);margin-inline:auto}
+.top{position:sticky;top:0;z-index:20;background:#faf0e5ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .w{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;justify-content:space-between;min-height:3.6rem}
+.top b{font-family:var(--serif);font-size:1.2rem}
+.top label{display:inline-flex;gap:.55rem;align-items:center;min-height:44px;font-weight:600;cursor:pointer}
+.top input{width:1.15rem;height:1.15rem;accent-color:var(--graphite)}
+.intro{padding:2.5rem 0 1rem}.intro h1{font:700 clamp(2.2rem,5vw,3.6rem)/1.02 var(--serif);letter-spacing:-.04em;margin:0 0 .5rem}.intro p{max-width:62ch;color:var(--soft);margin:0}
+.tile{margin:2.5rem auto;border:1px solid var(--line);border-radius:1.4rem;background:#fff6;overflow:clip}
+.tile>header{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:baseline;padding:1.1rem 1.4rem;border-bottom:1px solid var(--line);background:var(--card)}
+.tile>header b{font-size:.95rem;background:var(--graphite);color:#fff;border-radius:.4rem;padding:.05rem .45rem}
+.tile>header h2{margin:0;font:700 1.45rem var(--serif);letter-spacing:-.02em}
+.tile>header p{margin:0;color:var(--soft);flex-basis:100%;font-size:.94rem}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.4rem 1.5rem;margin:0;padding:1rem 1.4rem;border-top:1px solid var(--line);background:var(--card);font-size:.88rem}
+.spec dt{font-weight:700}.spec dd{margin:0 0 .4rem;color:var(--soft)}
+.stage{position:relative;padding:clamp(1rem,4vw,3rem)}
+.hint{font-size:.85rem;color:var(--soft);margin:0 0 1rem}
+
+/* M1 press scrub */
+.press{height:320vh;position:relative}
+.press-pin{position:sticky;top:3.6rem;height:calc(100vh - 3.6rem);display:grid;grid-template-rows:1fr auto;align-items:center;overflow:hidden}
+.press-scene{position:relative;width:min(100%,52rem);aspect-ratio:16/8;margin:0 auto}
+.press-scene img{position:absolute;height:auto;will-change:transform,opacity}
+.p-stack{width:44%;left:2%;top:12%;filter:drop-shadow(0 1.4rem 1.2rem #5a3e1a2a)}
+.p-disk{width:34%;right:4%;top:4%;filter:drop-shadow(0 1.4rem 1.4rem #5a3e1a30)}
+.p-seal{position:absolute;width:10.2%;right:4.4%;top:2.5%;will-change:transform,opacity}
+.p-arrow{position:absolute;left:46%;top:44%;width:10%;color:var(--ink)}
+.p-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;list-style:none;margin:0 auto 1.6rem;padding:0;width:min(100%,52rem)}
+.p-steps li{display:flex;gap:.6rem;align-items:center;font-weight:650;opacity:.38;transition:opacity .3s,transform .3s var(--ease)}
+.p-steps li span{display:grid;place-items:center;flex:none;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--sand);transition:background .3s}
+.p-steps li.on{opacity:1}.p-steps li.on span{background:var(--sun)}
+.press-cap{text-align:center;color:var(--soft);font-size:.9rem;margin:0 0 .4rem}
+
+/* M2 window staging */
+.m2{perspective:1600px;padding-bottom:4rem}
+.m2-glow{position:absolute;inset:20% 10% 0;background:radial-gradient(closest-side,#f5bb3d66,transparent);filter:blur(30px);opacity:var(--g,0);pointer-events:none}
+.m2-win{position:relative;max-width:60rem;margin:0 auto;padding:.5rem;border-radius:1.2rem;background:#fffc;border:1px solid #fff;box-shadow:0 2.5rem 5rem #5a3e1a33;transform:rotateX(var(--rx,16deg)) scale(var(--sc,.94));transform-origin:50% 100%;will-change:transform}
+.m2-win img{display:block;width:100%;height:auto;border-radius:.8rem}
+.m2-spot{position:absolute;inset:.5rem;border-radius:.8rem;pointer-events:none;background:radial-gradient(18rem circle at var(--mx,50%) var(--my,40%),#ffffff55,transparent 60%);opacity:0;transition:opacity .3s}
+.m2-win:hover .m2-spot{opacity:1}
+
+/* M3 pointer parallax */
+.m3{min-height:30rem;display:grid;place-items:center;isolation:isolate;overflow:hidden;text-align:center}
+.m3 .layer{position:absolute;pointer-events:none;transition:transform .5s var(--ease);will-change:transform}
+.m3 .c1{top:0;right:0;width:min(40%,22rem)}.m3 .c2{bottom:0;left:0;width:min(42%,24rem);transform:scaleX(-1)}
+.m3 .hero-art{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;width:min(100%,40rem);margin-top:1.5rem}
+.m3 .hero-art img{width:100%;height:auto;transition:transform .5s var(--ease)}
+.m3 h3{font:700 clamp(2rem,5vw,3.8rem)/1 var(--serif);letter-spacing:-.045em;margin:0}
+
+/* M4 micro */
+.m4{display:grid;gap:2rem}
+.row{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.cta{display:inline-flex;gap:.8rem;align-items:center;min-height:3.3rem;padding:.75rem 1.6rem;border:0;border-radius:99rem;background:var(--sun);color:var(--ink);font:700 1rem var(--sans);cursor:pointer;box-shadow:0 .45rem 1.2rem #c88a1a33;transition:transform .2s var(--ease),box-shadow .2s,background .2s}
+.cta i{font-style:normal;display:inline-block;transition:transform .35s var(--ease)}
+.cta:hover{background:#f8c95f;box-shadow:0 .7rem 1.6rem #c88a1a40}.cta:hover i{transform:translateX(.3rem)}
+.cta:active{transform:scale(.97)}
+.cta:focus-visible,.tabs button:focus-visible,.card:focus-visible{outline:3px solid var(--graphite);outline-offset:3px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1.2rem;padding:1.2rem;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.card strong{display:block;font:700 3rem/1 var(--serif);color:var(--sand);transition:color .35s}
+.card:hover,.card:focus-visible{transform:translateY(-.3rem);box-shadow:0 1rem 2rem #5a3e1a1f;border-color:#0b0d0e33}.card:hover strong,.card:focus-visible strong{color:var(--sun)}
+.tabs{position:relative;display:flex;flex-wrap:wrap;gap:.25rem;padding:.35rem;border-radius:99rem;background:var(--card);border:1px solid var(--line);width:max-content;max-width:100%}
+.tabs button{position:relative;z-index:1;min-height:44px;padding:.4rem 1rem;border:0;background:none;font:650 .95rem var(--sans);color:var(--ink);cursor:pointer;border-radius:99rem}
+.tabs .pill{position:absolute;z-index:0;top:.35rem;height:calc(100% - .7rem);border-radius:99rem;background:var(--sun);transition:left .35s var(--ease),width .35s var(--ease)}
+
+/* M5 section transition */
+.m5{position:relative;min-height:26rem;overflow:hidden;display:grid;align-content:center;padding:3rem clamp(1rem,5vw,4rem)}
+.m5 .ct{position:absolute;top:0;right:0;width:min(38%,20rem);transform:translate(30%,-30%);opacity:0;transition:transform .9s var(--ease),opacity .6s}
+.m5 .cb{position:absolute;bottom:0;left:0;width:min(40%,22rem);transform:scaleX(-1) translate(30%,30%);opacity:0;transition:transform .9s var(--ease) .1s,opacity .6s .1s}
+.m5 h3{font:700 clamp(1.9rem,4vw,3.2rem)/1.02 var(--serif);letter-spacing:-.04em;margin:0 0 .6rem;max-width:16ch}
+.m5 p{max-width:44ch;color:var(--soft);margin:0}
+.m5 .rise{opacity:0;transform:translateY(1rem);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.m5.in .ct{transform:none;opacity:1}.m5.in .cb{transform:scaleX(-1);opacity:1}.m5.in .rise{opacity:1;transform:none}.m5.in p.rise{transition-delay:.12s}
+.replay{margin-top:1.2rem;min-height:44px;padding:.4rem 1rem;border:1px solid #0b0d0e33;border-radius:99rem;background:none;font:600 .9rem var(--sans);cursor:pointer;width:max-content}
+
+.skip-note{padding:1.4rem;border:1px dashed #0b0d0e40;border-radius:1rem;color:var(--soft);margin:2.5rem auto}
+footer{padding:3rem 0 5rem;color:var(--soft);font-size:.9rem}
+
+/* reduced motion (system or simulated) */
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition-duration:0s!important;animation:none!important}}
+.rm *,.rm *::before,.rm *::after{transition-duration:0s!important}
+.rm .press{height:auto}.rm .press-pin{position:static;height:auto;padding:2rem 0}
+.rm .m2-win{transform:none}.rm .m2-glow{opacity:.6}
+.rm .m5 .ct,.rm .m5 .cb,.rm .m5 .rise{opacity:1;transform:none}.rm .m5 .cb{transform:scaleX(-1)}
+@media(max-width:640px){.p-steps{grid-template-columns:1fr 1fr}.press-scene{aspect-ratio:16/10}}
+</style></head><body>
+<div class="top"><div class="w"><b>DMG Press · motion board</b><label><input type="checkbox" id="rm"> Preview reduced motion</label></div></div>
+<main class="w">
+<section class="intro"><h1>Try each effect, then pick the ones to keep.</h1><p>Direction A, Atelier. Every tile is live code using the real app artwork and screenshots. Scroll, move the pointer, tab with the keyboard. Tick “Preview reduced motion” to see each fallback.</p></section>
+
+<article class="tile" id="m1"><header><b>M1</b><h2>The press, scrubbed by scroll</h2><p>Scroll board. The app stack slides into the disk while the four steps light up; the seal stamps at the end. Scrolling back reverses it.</p></header>
+<div class="press"><div class="press-pin"><div class="press-scene" aria-hidden="true">
+<img class="p-stack" src="assets/stack.webp" width="716" height="582" alt="">
+<svg class="p-arrow" viewBox="0 0 64 24"><path d="M2 12h56M46 3l12 9-12 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<img class="p-disk" src="assets/disk-plain.webp" width="569" height="580" alt="">
+<svg class="p-seal" viewBox="0 0 100 100"><path fill="#2a2d2f" d="M50 2l8.6 7.4 11.2-2 4.2 10.6 10.6 4.2-2 11.2L90.6 50l-7.4 8.6 2 11.2-10.6 4.2-4.2 10.6-11.2-2L50 98l-8.6-7.4-11.2 2-4.2-10.6-10.6-4.2 2-11.2L9.4 50l7.4-8.6-2-11.2 10.6-4.2 4.2-10.6 11.2 2z"/><path d="M31 52l12 12 26-27" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+<div><p class="press-cap" id="press-cap">Scroll to press</p>
+<ol class="p-steps"><li><span>1</span>Application</li><li><span>2</span>Composition</li><li><span>3</span>Signing</li><li><span>4</span>Notarization</li></ol></div></div></div>
+<dl class="spec"><div><dt>Trigger</dt><dd>Section pinned (CSS sticky) over 3.2 viewport heights; progress = scroll position. No scroll hijacking.</dd></div><div><dt>Timing and easing</dt><dd>Linear to scroll, eased per segment (smoothstep); seal stamp in the last 10%.</dd></div><div><dt>Mobile, touch, keyboard</dt><dd>Same on touch scroll; keyboard scroll and Page Down drive it. Steps are real text.</dd></div><div><dt>Reduced motion and fallback</dt><dd>No pinning: static final state, all four steps listed. Without JS: final state.</dd></div></dl></article>
+
+<article class="tile" id="m2"><header><b>M2</b><h2>Window staging</h2><p>Showcase board. The real home screen starts tilted and flattens as it reaches the middle of the screen, over a warm light. On hover, a soft highlight follows the pointer.</p></header>
+<div class="stage m2"><div class="m2-glow"></div><div class="m2-win" id="m2win"><img src="assets/home.webp" width="1800" height="1060" alt="DMG Press home screen"><div class="m2-spot"></div></div></div>
+<dl class="spec"><div><dt>Trigger</dt><dd>Element position in viewport (rAF while visible, paused offscreen).</dd></div><div><dt>Amplitude</dt><dd>rotateX 16° → 0°, scale .94 → 1, glow 0 → .9.</dd></div><div><dt>Touch, keyboard</dt><dd>Highlight only for a fine pointer. Nothing to focus.</dd></div><div><dt>Fallback</dt><dd>Flat window with static glow.</dd></div></dl></article>
+
+<article class="tile" id="m3"><header><b>M3</b><h2>Pointer depth on the hero</h2><p>Pointer board. Corners, stack and disk drift at different depths as the pointer moves, at most 14 px. It eases back when the pointer leaves.</p></header>
+<div class="stage m3" id="m3stage">
+<img class="layer c1" data-d="14" src="assets/corner-top.webp" alt="">
+<img class="layer c2" data-d="-10" src="assets/corner-bottom.webp" alt="">
+<div style="position:relative"><h3>Press your app<br>into a .dmg.</h3>
+<div class="hero-art" aria-hidden="true"><img data-d="8" src="assets/stack.webp" alt=""><svg width="56" viewBox="0 0 64 24"><path d="M2 12h56M46 3l12 9-12 9" fill="none" stroke="#0b0d0e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><img data-d="-6" src="assets/disk.webp" alt=""></div></div></div>
+<dl class="spec"><div><dt>Trigger</dt><dd>pointermove on the hero, fine pointers only, one rAF per frame.</dd></div><div><dt>Amplitude</dt><dd>±14 px max, eased 500 ms.</dd></div><div><dt>Touch, keyboard</dt><dd>No effect (static composition).</dd></div><div><dt>Fallback</dt><dd>Static.</dd></div></dl></article>
+
+<article class="tile" id="m4"><header><b>M4</b><h2>Micro-interactions</h2><p>Micro board. Primary button (arrow nudge, press), step cards (lift and numeral turns yellow), feature tabs (sliding yellow pill). Try them with Tab and Enter too.</p></header>
+<div class="stage m4">
+<div class="row"><button class="cta" type="button">See how it works <i aria-hidden="true">→</i></button></div>
+<div class="cards"><div class="card" tabindex="0"><strong>1</strong>Application</div><div class="card" tabindex="0"><strong>2</strong>Composition</div><div class="card" tabindex="0"><strong>3</strong>Signing</div><div class="card" tabindex="0"><strong>4</strong>Notarization</div></div>
+<div class="tabs" role="tablist" id="tabs"><span class="pill" aria-hidden="true"></span><button role="tab" aria-selected="true">Build</button><button role="tab" aria-selected="false">Composition</button><button role="tab" aria-selected="false">Mac setup</button><button role="tab" aria-selected="false">Notarization</button></div>
+</div>
+<dl class="spec"><div><dt>Timing</dt><dd>200–350 ms, ease-out (0.22, 1, 0.36, 1).</dd></div><div><dt>Targets</dt><dd>All ≥ 44 px; focus ring 3 px graphite.</dd></div><div><dt>Fallback</dt><dd>Instant state changes, same colours.</dd></div></dl></article>
+
+<article class="tile" id="m5"><header><b>M5</b><h2>Section entrance</h2><p>Transition board. When a section enters, its geometric corners slide in from the edges and the heading rises. It plays once per section.</p></header>
+<div class="m5" id="m5box"><img class="ct" src="assets/corner-top.webp" alt=""><img class="cb" src="assets/corner-bottom.webp" alt="">
+<h3 class="rise">Four steps, one file you can share.</h3><p class="rise">Corners frame each chapter like the app's own screens.</p><button class="replay" type="button" id="replay">Replay</button></div>
+<dl class="spec"><div><dt>Trigger</dt><dd>IntersectionObserver at 25% visible, once.</dd></div><div><dt>Timing</dt><dd>Corners 900 ms, text 600 ms + 120 ms stagger.</dd></div><div><dt>Fallback</dt><dd>Everything in place from the start.</dd></div></dl></article>
+
+<p class="skip-note"><strong>Skipped: generative art board.</strong> The page already has its own texture (the app's paper grain and corners). Particles or procedural shapes would compete with the real artwork and blur the brand, for a real cost in CPU.</p>
+</main>
+<footer class="w">Prototype for review. Uses real DMG Press artwork and screenshots; team details blurred. The disk without its seal (used in M1) is a reconstruction of the app artwork, and the seal is redrawn in SVG.</footer>
+<script>
+{
+const root=document.documentElement, mq=matchMedia('(prefers-reduced-motion: reduce)'), rmBox=document.getElementById('rm');
+const reduced=()=>mq.matches||rmBox.checked;
+rmBox.addEventListener('change',()=>{root.classList.toggle('rm',rmBox.checked);tick()});
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), seg=(p,a,b)=>{const t=clamp((p-a)/(b-a),0,1);return t*t*(3-2*t)};
+
+// M1
+const press=document.querySelector('.press'), stack=document.querySelector('.p-stack'), disk=document.querySelector('.p-disk'), seal=document.querySelector('.p-seal'), arrow=document.querySelector('.p-arrow'), steps=[...document.querySelectorAll('.p-steps li')], cap=document.getElementById('press-cap');
+const capText=['Scroll to press','Application imported','Composition set','Signed with Developer ID','Notarized, ready to share'];
+function m1(){
+  let p=1;
+  if(!reduced()){const r=press.getBoundingClientRect(), total=r.height-innerHeight; p=clamp(-r.top/Math.max(1,total),0,1)}
+  const move=seg(p,.08,.78), shrink=seg(p,.55,.85);
+  stack.style.transform=`translate(${move*95}%, ${move*-6}%) scale(${1-shrink*.75})`;
+  stack.style.opacity=String(1-seg(p,.72,.86));
+  arrow.style.opacity=String(1-seg(p,.06,.22));
+  disk.style.transform=`scale(${1+seg(p,.78,.88)*.06-seg(p,.88,.95)*.06})`;
+  const s=seg(p,.88,.97); seal.style.opacity=String(s); seal.style.transform=`scale(${1.8-.8*s}) rotate(${(1-s)*-25}deg)`;
+  const n=p<.05?0:p<.3?1:p<.58?2:p<.88?3:4; steps.forEach((li,i)=>li.classList.toggle('on',i<n)); cap.textContent=capText[Math.min(n,4)];
+}
+// M2
+const win=document.getElementById('m2win'), glow=document.querySelector('.m2-glow');
+function m2(){
+  let t=1; if(!reduced()){const r=win.getBoundingClientRect(); t=clamp((innerHeight-r.top)/(innerHeight*.75),0,1)}
+  const e=t*t*(3-2*t); win.style.setProperty('--rx',`${16*(1-e)}deg`); win.style.setProperty('--sc',String(.94+.06*e)); glow.style.setProperty('--g',String(.9*e));
+}
+const fine=matchMedia('(hover:hover) and (pointer:fine)');
+win.addEventListener('pointermove',ev=>{if(!fine.matches)return;const r=win.getBoundingClientRect();win.style.setProperty('--mx',`${ev.clientX-r.left}px`);win.style.setProperty('--my',`${ev.clientY-r.top}px`)},{passive:true});
+// M3
+const st=document.getElementById('m3stage'), layers=[...st.querySelectorAll('[data-d]')]; let px=0,py=0,pf=0;
+st.addEventListener('pointermove',ev=>{if(reduced()||!fine.matches)return;const r=st.getBoundingClientRect();px=(ev.clientX-r.left)/r.width*2-1;py=(ev.clientY-r.top)/r.height*2-1;if(!pf)pf=requestAnimationFrame(m3)},{passive:true});
+st.addEventListener('pointerleave',()=>{px=py=0;if(!pf)pf=requestAnimationFrame(m3)});
+function m3(){pf=0;layers.forEach(l=>{const d=+l.dataset.d, base=l.classList.contains('c2')?' scaleX(-1)':'';l.style.transform=`translate(${px*d}px, ${py*d}px)${base}`})}
+// M4 tabs
+const tabs=document.getElementById('tabs'), pill=tabs.querySelector('.pill'), btns=[...tabs.querySelectorAll('button')];
+function place(b){pill.style.left=b.offsetLeft+'px';pill.style.width=b.offsetWidth+'px'}
+btns.forEach((b,i)=>{b.addEventListener('click',()=>{btns.forEach(x=>{x.setAttribute('aria-selected',String(x===b));x.tabIndex=x===b?0:-1});place(b)});
+ b.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();const n=btns[(i+k+btns.length)%btns.length];n.click();n.focus()});b.tabIndex=i?-1:0});
+place(btns[0]); new ResizeObserver(()=>place(btns.find(b=>b.getAttribute('aria-selected')==='true'))).observe(tabs);
+// M5
+const box=document.getElementById('m5box');
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){box.classList.add('in');io.unobserve(box)}},{threshold:.25}); io.observe(box);
+document.getElementById('replay').addEventListener('click',()=>{box.classList.remove('in');void box.offsetWidth;requestAnimationFrame(()=>box.classList.add('in'))});
+// scroll loop: only while M1/M2 visible
+let raf=0; const vis=new Set();
+const vio=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?vis.add(e.target):vis.delete(e.target);tick()},{rootMargin:'100px'});
+vio.observe(press); vio.observe(win);
+function tick(){if(!raf)raf=requestAnimationFrame(()=>{raf=0; if(vis.has(press)||reduced())m1(); if(vis.has(win)||reduced())m2()})}
+addEventListener('scroll',tick,{passive:true}); addEventListener('resize',tick); mq.addEventListener('change',tick); m1(); m2();
+}
+</script>
+</body></html>
