@@ -12,16 +12,29 @@ if (motion.matches && "IntersectionObserver" in window) {
   document.querySelectorAll("[data-enter]").forEach((item) => observer.observe(item));
 }
 
-const card = document.querySelector(".sediments-card");
-if (card && motion.matches && window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches) {
-  card.addEventListener("pointermove", (event) => {
-    if (event.pointerType === "touch") return;
-    const rect = card.getBoundingClientRect();
-    card.style.setProperty("--light-x", `${event.clientX - rect.left}px`);
-    card.style.setProperty("--light-y", `${event.clientY - rect.top}px`);
+const productLink = document.querySelector(".sediments-link");
+const page = document.documentElement;
+
+if (productLink) {
+  productLink.addEventListener("click", (event) => {
+    if (!motion.matches || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    if (page.classList.contains("studio-leaving")) {
+      event.preventDefault();
+      return;
+    }
+    try {
+      sessionStorage.setItem("studio-sediments-arrival", String(Date.now()));
+    } catch {
+      return;
+    }
+
+    event.preventDefault();
+    page.classList.add("studio-leaving");
+    window.setTimeout(() => window.location.assign(productLink.href), 200);
+    window.setTimeout(() => page.classList.remove("studio-leaving"), 1600);
   });
-  card.addEventListener("pointerleave", () => {
-    card.style.removeProperty("--light-x");
-    card.style.removeProperty("--light-y");
-  });
+
+  window.addEventListener("pageshow", () => page.classList.remove("studio-leaving"));
 }

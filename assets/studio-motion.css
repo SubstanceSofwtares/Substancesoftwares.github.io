@@ -1,22 +1,41 @@
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-
-  ::view-transition-group(root),
-  ::view-transition-group(sediments-icon) {
-    animation-duration: 380ms;
-    animation-timing-function: cubic-bezier(.25, .75, .3, 1);
+  html.studio-leaving::after,
+  html.studio-arriving::after {
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+    background: #122230;
   }
-  ::view-transition-group(sediments-icon) { z-index: 1; }
-  ::view-transition-old(root) { animation: none; }
-  ::view-transition-new(root) {
-    animation: studio-page-fade 340ms ease-out both;
-    mix-blend-mode: normal;
+  html.studio-leaving::after { animation: studio-cover 200ms ease-in both; }
+  html.studio-arriving::after { animation: studio-uncover 390ms ease-out both; }
+  .studio-leaving .sediments-link {
+    animation: studio-card-press 200ms cubic-bezier(.25, .75, .3, 1) both;
   }
-  .sediments-shared-icon { view-transition-name: sediments-icon; }
-
-  @keyframes studio-page-fade {
+  .studio-arriving .product-intro,
+  .studio-arriving .product-preview {
+    animation: studio-arrive 570ms cubic-bezier(.2, .75, .25, 1) both;
+  }
+  .studio-arriving .product-preview {
+    --arrival-x: clamp(14px, 3vw, 40px);
+    --arrival-y: 10px;
+    animation-delay: 55ms;
+  }
+  @keyframes studio-cover {
     from { opacity: 0; }
-    to { opacity: 1; }
+    to { opacity: .94; }
+  }
+  @keyframes studio-uncover {
+    from { opacity: .94; }
+    to { opacity: 0; visibility: hidden; }
+  }
+  @keyframes studio-card-press {
+    to { transform: scale(.987); }
+  }
+  @keyframes studio-arrive {
+    from { opacity: .35; translate: var(--arrival-x, 0) var(--arrival-y, 16px); }
+    to { opacity: 1; translate: 0 0; }
   }
 
   .motion-entered {

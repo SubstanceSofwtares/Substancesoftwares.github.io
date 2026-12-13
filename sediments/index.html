@@ -6,12 +6,25 @@
   <meta name="description" content="Explore your Mac’s storage, review what you could clean up, and understand unfamiliar folders with optional local AI.">
   <meta name="theme-color" content="#122230">
   <title>Sediments for Mac — SubstanceSoftwares</title>
+  <script>
+    try {
+      const key = "studio-sediments-arrival";
+      const clickedAt = Number(sessionStorage.getItem(key));
+      sessionStorage.removeItem(key);
+      if (Date.now() - clickedAt < 10000 &&
+          matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+        document.documentElement.classList.add("studio-arriving");
+      }
+    } catch {
+      // The product page can load normally when storage is disabled.
+    }
+  </script>
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="../assets/studio-motion.css?v=20261212">
+  <link rel="stylesheet" href="../assets/studio-motion.css?v=20261213">
   <link rel="stylesheet" href="product.css?v=20261212">
   <script defer src="features.js"></script>
-  <script type="module" src="../assets/studio-motion.js"></script>
+  <script type="module" src="../assets/studio-motion.js?v=20261213"></script>
 </head>
 <body class="sediments">
   <a class="skip" href="#main">Skip to content</a>
@@ -32,7 +45,7 @@
       <div class="frame product-hero-content">
         <div class="product-intro">
           <div class="product">
-            <img class="sediments-shared-icon" src="assets/icon.png" width="56" height="56" alt="">
+            <img src="assets/icon.png" width="56" height="56" alt="">
             <span><strong>Sediments</strong><small>Storage utility for macOS</small></span>
           </div>
           <h1 id="titre">See what takes up space on your Mac.</h1>

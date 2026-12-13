@@ -51,17 +51,6 @@
 }
 .sediments-link:hover { box-shadow: 0 1.1rem 2.6rem #2a2a5035; }
 .sediments-link:focus-visible { outline: 3px solid #525b8c; outline-offset: 4px; }
-.sediments-link::after {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  content: "";
-  pointer-events: none;
-  background: radial-gradient(20rem circle at var(--light-x, 73%) var(--light-y, 45%), #d8c6ff29, transparent);
-  opacity: 0;
-  transition: opacity .27s ease;
-}
-.sediments-link:is(:hover, :focus-visible)::after { opacity: 1; }
 .sediments-card-copy { display: grid; align-content: center; justify-items: start; padding: clamp(1.35rem, 4vw, 3.2rem); position: relative; z-index: 1; }
 .sediments-card-copy .app-tile-icon { width: 4.1rem; height: 4.1rem; margin: 0 0 .7rem -.34rem; }
 .sediments-card h3 { margin: 0 0 .35rem; font: 400 clamp(2.25rem, 4.1vw, 3.35rem)/1.01 var(--serif); letter-spacing: -.05em; }
