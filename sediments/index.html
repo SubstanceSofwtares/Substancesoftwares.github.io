@@ -22,8 +22,8 @@
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../assets/studio-motion.css?v=20261213">
-  <link rel="stylesheet" href="product.css?v=20261212">
-  <script defer src="features.js"></script>
+  <link rel="stylesheet" href="product.css?v=20261213-demos">
+  <script defer src="features.js?v=20261213-demos"></script>
   <script type="module" src="../assets/studio-motion.js?v=20261213"></script>
 </head>
 <body class="sediments">
@@ -64,7 +64,7 @@
       <div class="frame">
         <header class="feature-intro" data-enter>
           <h2 id="features-title">From the first scan to the last decision.</h2>
-          <p>Start with the whole disk, then follow the folders that matter to your work. When you’re ready to make space, review the impact and check which items can move to the Trash.</p>
+          <p>Try one task in each tab, from opening a folder to checking a cleanup selection. Every demo uses sample data.</p>
         </header>
         <div class="feature-tabs" data-feature-tabs aria-label="Sediments features">
           <a href="#scan" id="tab-scan">Scan</a>
@@ -77,82 +77,144 @@
         <div class="feature-panels">
           <article id="scan" class="feature-panel" data-feature-panel>
             <div class="feature-copy">
-              <h3>Follow the space, folder by folder.</h3>
-              <p>See free, used, and purgeable space on your startup disk. Expand the directory tree to compare each folder’s size and share of its parent, or add a folder you want to measure.</p>
-              <dl><dt>See what was measured</dt><dd>Scan Details shows when macOS permissions limited access, so you can distinguish the measured folders from the full disk totals.</dd>
-              <dt>Watch your Mac as you work</dt><dd>The Overview tracks recent CPU, memory, GPU, and free disk space readings.</dd></dl>
+              <h3>See what’s inside a folder.</h3>
+              <p>Check your disk space, then open a folder to see which items take up the most room. You can scan a folder you add yourself.</p>
+              <p>Scan Details shows when macOS limits access. Overview also tracks recent CPU, memory, GPU, and free disk space readings.</p>
             </div>
-            <figure class="panel-visual"><img src="assets/folders.webp" width="1520" height="950" alt="Sediments displaying a scanned folder with sizes and shares of the parent folder" loading="lazy"><figcaption>Folder scan · Sediments for Mac</figcaption></figure>
+            <figure class="panel-visual">
+              <div class="feature-specimen">
+                <h4>Directory tree</h4>
+                <details class="demo-disclosure">
+                  <summary><span>Open Movies</span><span class="state neutral">4 GB</span></summary>
+                  <dl class="specimen-rows demo-rows demo-values">
+                    <div><dt>Video projects</dt><dd class="state neutral">3 GB · 75%</dd></div>
+                    <div><dt>Exports</dt><dd class="state neutral">1 GB · 25%</dd></div>
+                  </dl>
+                  <p class="demo-note">The percentages show each folder’s share of Movies.</p>
+                </details>
+              </div>
+              <figcaption>Interactive demo · Folder scan</figcaption>
+            </figure>
           </article>
           <article id="workspaces" class="feature-panel" data-feature-panel>
             <div class="feature-copy">
               <h3>Find storage by the work you do.</h3>
-              <p>Browse locations grouped by workflow. See Xcode builds and package caches, video renders and previews, instrument libraries and audio samples, or offline notes and PDFs.</p>
-              <dl><dt>Find installed AI models</dt><dd>AI Assistants looks for local model files and their sizes, including locations used by Ollama, LM Studio, and Hugging Face.</dd>
-              <dt>Explore your own locations</dt><dd>Check caches, temporary files, system locations, or folders you add yourself.</dd></dl>
+              <p>Choose a workspace to see where familiar tools store data, from Xcode builds to offline notes or video projects.</p>
+              <p>You can also find local AI models, caches, system locations, and folders you add yourself.</p>
             </div>
-            <figure class="panel-visual"><img src="assets/workspaces.webp" width="1520" height="950" alt="Sediments showing common developer storage locations and their measured sizes" loading="lazy"><figcaption>Development locations · Sediments for Mac</figcaption></figure>
+            <figure class="panel-visual">
+              <div class="feature-specimen">
+                <h4>Storage by workspace</h4>
+                <details class="demo-disclosure" name="sample-workspaces" open>
+                  <summary>Office &amp; Notes</summary>
+                  <dl class="specimen-rows demo-rows demo-values">
+                    <div><dt>Offline notes</dt><dd class="state neutral">2 GB</dd></div>
+                    <div><dt>PDF library</dt><dd class="state neutral">1 GB</dd></div>
+                  </dl>
+                </details>
+                <details class="demo-disclosure" name="sample-workspaces">
+                  <summary>Development</summary>
+                  <dl class="specimen-rows demo-rows demo-values">
+                    <div><dt>Xcode builds</dt><dd class="state neutral">4 GB</dd></div>
+                    <div><dt>Simulator data</dt><dd class="state neutral">2 GB</dd></div>
+                  </dl>
+                </details>
+              </div>
+              <figcaption>Interactive demo · Workspaces</figcaption>
+            </figure>
           </article>
           <article id="nettoyage" class="feature-panel" data-feature-panel>
             <div class="feature-copy">
-              <h3>Know what you could reclaim.</h3>
-              <p>Simulate freeing space, or review verified, rebuildable caches in Cleanup. Filter by workflow and last modified date to see where space has accumulated and choose what to include.</p>
-              <p>See the projected free space before confirming. The estimate is for after you empty the Trash, and actual savings can vary with snapshots and shared storage blocks.</p>
+              <h3>Estimate what you could free up.</h3>
+              <p>Choose caches that apps can recreate and see how much space they represent. Sediments lets you narrow the list by workflow or last modified date.</p>
+              <p>The estimate applies after emptying the Trash. Actual savings can vary with snapshots and shared storage blocks.</p>
             </div>
-            <figure class="panel-visual"><img src="assets/cleanup.webp" width="1520" height="950" alt="Sediments Cleanup showing grouped candidates and their sizes" loading="lazy"><figcaption>Cleanup · Sediments for Mac</figcaption></figure>
+            <figure class="panel-visual">
+              <div class="feature-specimen">
+                <h4>Cleanup estimate</h4>
+                <fieldset class="demo-selection" data-cleanup-demo hidden>
+                  <legend>Select caches to estimate</legend>
+                  <label><input type="checkbox" value="800"><span>Build cache</span><span class="state neutral">800 MB</span></label>
+                  <label><input type="checkbox" value="1600"><span>Video previews</span><span class="state neutral">1.6 GB</span></label>
+                  <output class="demo-estimate" role="status">Estimated after emptying the Trash: 0 MB.</output>
+                </fieldset>
+                <noscript><p class="demo-note">An 800 MB build cache and 1.6 GB of video previews give a combined estimate of 2.4 GB after emptying the Trash.</p></noscript>
+              </div>
+              <figcaption>Demo · Cleanup estimate</figcaption>
+            </figure>
           </article>
           <article id="securite" class="feature-panel" data-feature-panel>
             <div class="feature-copy">
-              <h3>See exactly why an item is blocked.</h3>
-              <p>Sediments checks your selection before moving anything to the Trash. It shows which items are ready and flags issues such as a running app, a protected macOS area, or sensitive files.</p>
+              <h3>See why an item is blocked.</h3>
+              <p>Sediments checks your selection before moving anything to the Trash. It tells you which folders can move and why others are protected.</p>
               <p>You confirm which eligible items move. In Finder, use <strong>Put Back</strong> while they’re still in the Trash.</p>
             </div>
             <figure class="panel-visual">
-              <div class="feature-specimen" aria-label="Example safety review">
-                <h4>Checking before moving to Trash</h4>
-                <dl class="specimen-rows">
-                  <div><dt>Rebuildable cache <span class="state ready">Ready</span></dt><dd>Eligible after safety checks</dd></div>
-                  <div><dt>Active build cache <span class="state blocked">Blocked</span></dt><dd>The associated app is still open.</dd></div>
-                  <div><dt>Project folder <span class="state blocked">Blocked</span></dt><dd>This location contains personal files.</dd></div>
-                </dl>
+              <div class="feature-specimen">
+                <h4>Safety review</h4>
+                <p class="demo-note">Selected: a build cache and a project folder.</p>
+                <details class="demo-disclosure">
+                  <summary>Check selection</summary>
+                  <dl class="specimen-rows demo-rows">
+                    <div><dt>Build cache <span class="state ready">Ready</span></dt><dd>The app can recreate this cache.</dd></div>
+                    <div><dt>Project folder <span class="state blocked">Blocked</span></dt><dd>This folder contains personal files.</dd></div>
+                  </dl>
+                </details>
               </div>
-              <figcaption>Illustrated example · Safety review</figcaption>
+              <figcaption>Interactive demo · Check before moving to Trash</figcaption>
             </figure>
           </article>
           <article id="applications" class="feature-panel" data-feature-panel>
             <div class="feature-copy">
-              <h3>Make room by reviewing unused apps.</h3>
-              <p>Sort apps by size or when you last opened them. Filter for apps rarely or never opened, then review the app and associated files, such as preferences, containers, and caches, before uninstalling.</p>
+              <h3>Review apps you rarely open.</h3>
+              <p>Sort apps by size or when you last opened them. Review related files, such as preferences, containers and caches, before uninstalling.</p>
               <p>The last uninstall can be undone while its files are still in the Trash.</p>
             </div>
             <figure class="panel-visual">
-              <div class="feature-specimen" aria-label="Example app inventory">
+              <div class="feature-specimen">
                 <h4>Applications &amp; Uninstaller</h4>
                 <dl class="specimen-rows">
                   <div><dt>Video editor <span class="state neutral">2.4 GB</span></dt><dd>Last opened more than six months ago</dd></div>
-                  <div><dt>Audio utility <span class="state neutral">840 MB</span></dt><dd>Never opened</dd></div>
-                  <div><dt>Review before uninstalling</dt><dd>App bundle, associated caches, and preferences</dd></div>
                 </dl>
+                <details class="demo-disclosure">
+                  <summary>Review app files</summary>
+                  <dl class="specimen-rows demo-rows demo-values">
+                    <div><dt>Application</dt><dd class="state neutral">2 GB</dd></div>
+                    <div><dt>Related files</dt><dd class="state neutral">400 MB</dd><dd>Caches, containers, and preferences</dd></div>
+                  </dl>
+                </details>
               </div>
-              <figcaption>Illustrated example · App inventory</figcaption>
+              <figcaption>Interactive demo · Review before uninstalling</figcaption>
             </figure>
           </article>
           <article id="ia-locale" class="feature-panel" data-feature-panel>
             <div class="feature-copy">
               <h3>Find out what a folder is for.</h3>
-              <p>Ask <strong>Explain with AI</strong> to get context on an unfamiliar folder, why it may be large, and what to consider before removing it.</p>
-              <p>This optional feature requires Ollama and a compatible model. The explanation runs on your Mac using folder metadata. Cleanup eligibility is decided by Sediments’ own safety checks.</p>
+              <p>Ask <strong>Explain with AI</strong> to understand what a folder contains and what to consider before removing it.</p>
+              <p>The optional feature runs on your Mac with Ollama and a compatible model. Cleanup eligibility comes from the safety checks.</p>
             </div>
             <figure class="panel-visual">
               <div class="feature-specimen ai-specimen">
-                <p class="specimen-label">Local AI · Ollama</p>
-                <h4>What is DerivedData?</h4>
-                <p>Xcode stores build outputs and indexing data here. Xcode can recreate this data, which may make the next build or indexing pass slower.</p>
+                <h4>DerivedData</h4>
+                <p class="demo-note">Example folder from Xcode</p>
+                <details class="demo-disclosure">
+                  <summary>Explain with AI</summary>
+                  <p class="demo-answer">Xcode stores build outputs and indexing data here. Xcode can recreate these files, but the next build may take longer.</p>
+                </details>
               </div>
-              <figcaption>Illustrated example · Folder explanation</figcaption>
+              <figcaption>Interactive demo · Sample explanation</figcaption>
             </figure>
           </article>
         </div>
+
+        <details class="feature-gallery">
+          <summary>See Sediments on macOS</summary>
+          <div class="gallery-grid">
+            <figure class="panel-visual"><img src="assets/folders.webp" width="1520" height="950" alt="Sediments showing how to compare folder sizes and their shares of a parent folder" loading="lazy" decoding="async"><figcaption><a href="assets/folders.webp">Folder scan · Full size</a></figcaption></figure>
+            <figure class="panel-visual"><img src="assets/workspaces.webp" width="1520" height="950" alt="Sediments comparing the sizes of Xcode builds, simulator files, and caches" loading="lazy" decoding="async"><figcaption><a href="assets/workspaces.webp">Development workspace · Full size</a></figcaption></figure>
+            <figure class="panel-visual"><img src="assets/cleanup.webp" width="1520" height="950" alt="Sediments Cleanup showing grouped candidates and their sizes" loading="lazy" decoding="async"><figcaption><a href="assets/cleanup.webp">Cleanup · Full size</a></figcaption></figure>
+          </div>
+        </details>
       </div>
     </section>
     <section class="resources section" aria-labelledby="resources-title">

@@ -31,6 +31,11 @@ if (tablist) {
       history.replaceState(null, "", tab.hash);
     });
     tab.addEventListener("keydown", (event) => {
+      if (event.key === " ") {
+        event.preventDefault();
+        tab.click();
+        return;
+      }
       const targets = {
         ArrowRight: (index + 1) % tabs.length,
         ArrowLeft: (index - 1 + tabs.length) % tabs.length,
@@ -47,4 +52,22 @@ if (tablist) {
   window.addEventListener("hashchange", () => {
     if (tabs.some((tab) => tab.hash === location.hash)) select(indexForHash());
   });
+}
+
+const cleanupDemo = document.querySelector("[data-cleanup-demo]");
+if (cleanupDemo) {
+  const options = [...cleanupDemo.querySelectorAll('input[type="checkbox"]')];
+  const estimate = cleanupDemo.querySelector("output");
+  const format = new Intl.NumberFormat("en", { maximumFractionDigits: 1 });
+
+  function updateEstimate() {
+    const total = options.reduce((sum, option) => sum + (option.checked ? Number(option.value) : 0), 0);
+    const size = total < 1000 ? `${format.format(total)} MB` : `${format.format(total / 1000)} GB`;
+    estimate.value = `Estimated after emptying the Trash: ${size}.`;
+  }
+
+  updateEstimate();
+  cleanupDemo.hidden = false;
+  cleanupDemo.addEventListener("change", updateEstimate);
+  window.addEventListener("pageshow", updateEstimate);
 }

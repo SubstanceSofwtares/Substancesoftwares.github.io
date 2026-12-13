@@ -84,16 +84,9 @@
 .sediments .feature-panel { gap: clamp(1.3rem, 4vw, 4.1rem); }
 .sediments .feature-panel:focus-visible { outline: 2px solid #4f567a; outline-offset: 7px; }
 .feature-copy p { color: #3d4d59; }
-.feature-copy dl {
-  margin: 1.3rem 0 0;
-  padding-inline-start: .9rem;
-  border-inline-start: 2px solid #9a8cb6;
-}
-.feature-copy dt { font-weight: 700; }
-.feature-copy dd { margin: .09rem 0 .7rem; color: #43515d; }
-.feature-copy dd:last-child { margin-bottom: 0; }
 .sediments .panel-visual figcaption { color: #4d5965; }
 .feature-specimen {
+  color-scheme: dark;
   border-radius: 1rem;
   padding: clamp(1rem, 3vw, 2rem);
   background: radial-gradient(ellipse at 100% 0, #343951, transparent 66%), #152231;
@@ -110,8 +103,86 @@
 .blocked { color: #ffdaae; background: #bb925a32; }
 .neutral { color: #d1d9ff; }
 .ai-specimen { background: radial-gradient(ellipse at 100% 0, #4a3e65, transparent 74%), #192334; }
-.feature-specimen .specimen-label { color: #dbccff; font-size: .85rem; font-weight: 670; }
 .feature-specimen p { color: #d9deeb; }
+.feature-specimen > .demo-note { margin-bottom: .85rem; }
+.demo-note, .demo-answer { font-size: .9375rem; }
+.demo-disclosure { border-top: 1px solid #b2c4e236; }
+.demo-disclosure > summary,
+.feature-gallery > summary {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 2.75rem;
+  list-style: none;
+  font-weight: 680;
+  cursor: pointer;
+}
+.demo-disclosure > summary { padding: .55rem .35rem; color: #d7ddff; }
+.demo-disclosure > summary:hover { background: #d7ddff13; }
+.demo-disclosure > summary:focus-visible,
+.feature-gallery > summary:focus-visible { outline-offset: 2px; }
+.demo-disclosure > summary::-webkit-details-marker,
+.feature-gallery > summary::-webkit-details-marker { display: none; }
+.demo-disclosure > summary::before,
+.feature-gallery > summary::before {
+  flex: none;
+  width: .48rem;
+  height: .48rem;
+  margin-inline: .12rem .28rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  content: "";
+}
+.demo-disclosure[open] > summary::before,
+.feature-gallery[open] > summary::before { transform: translateY(-.1rem) rotate(45deg); }
+.demo-disclosure > summary .state { margin-inline-start: auto; margin-block: auto; }
+.demo-rows, .demo-disclosure > :is(p, .demo-note) { margin-inline: 1.55rem .35rem; }
+.demo-disclosure > p { padding-bottom: .6rem; }
+.demo-values > div { display: flex; justify-content: space-between; gap: .3rem .6rem; flex-wrap: wrap; }
+.demo-values dd.state { margin: 0; color: #d1d9ff; font-size: .75rem; align-self: center; }
+.demo-values dd:not(.state) { flex-basis: 100%; }
+.demo-selection { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.demo-selection legend { padding: 0 0 .45rem; color: #d9deeb; font-size: .9375rem; }
+.demo-selection label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .55rem;
+  min-height: 2.75rem;
+  padding: .5rem .3rem;
+  border-top: 1px solid #b2c4e236;
+  cursor: pointer;
+}
+.demo-selection label:hover { background: #d7ddff13; }
+.demo-selection label:has(input:focus-visible) { outline: 2px solid #d7ddff; outline-offset: -2px; }
+.demo-selection input {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: #b6c4ff;
+}
+.demo-selection .state { align-self: center; }
+.demo-estimate {
+  display: block;
+  margin-top: .75rem;
+  padding: .65rem .75rem;
+  border: 1px solid #b2c4e24d;
+  border-radius: .5rem;
+  color: #b7efd9;
+  font-weight: 650;
+}
+.feature-gallery { margin-top: clamp(2.4rem, 5vw, 4rem); border-block: 1px solid #17293629; }
+.feature-gallery > summary { padding: .55rem .25rem; }
+.feature-gallery > summary:hover { text-decoration: underline; text-underline-offset: .22em; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  padding-block: .5rem 1.25rem;
+}
+.gallery-grid img { box-shadow: none; }
+.gallery-grid a { display: inline-flex; align-items: center; min-height: 1.5rem; }
 .sediments .resources { background: #192b3a; }
 .sediments .resource-grid article { background: #172735; }
 .sediments .resource-grid h3 { font-size: clamp(1.6rem, 3vw, 2.45rem); }
