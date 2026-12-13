@@ -6,55 +6,82 @@
   <meta name="description" content="DMG Press turns your Mac app into a customised, signed and notarized disk image, from importing the app or building your Xcode project to the final .dmg.">
   <meta name="theme-color" content="#faf0e5">
   <title>DMG Press for Mac — SubstanceSoftwares</title>
+  <link rel="canonical" href="https://substancesofwtares.github.io/Substancesoftwares.github.io/dmgpress/">
+  <meta property="og:title" content="DMG Press for Mac">
+  <meta property="og:description" content="Create a clean, signed and notarized .dmg in one guided workspace.">
+  <meta property="og:image" content="https://substancesofwtares.github.io/Substancesoftwares.github.io/assets/apps/dmgpress-art.webp">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=20261213">
-  <link rel="stylesheet" href="../assets/studio-motion.css?v=20261213">
+  <link rel="preload" as="image" href="assets/disk.webp" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=20261213-atelier">
   <script defer src="features.js?v=20261213"></script>
-  <script type="module" src="../assets/studio-motion.js?v=20261213"></script>
+  <script type="module" src="motion.js?v=20261213-atelier"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header frame">
-      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>SubstanceSoftwares</a>
-      <nav aria-label="DMG Press">
-        <a href="#features">Features</a>
-        <a href="#requirements">Requirements</a>
-        <a href="../#apps">All apps</a>
-      </nav>
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>SubstanceSoftwares</a>
+    <nav aria-label="DMG Press">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#requirements">Requirements</a>
+      <a href="../#apps">All apps</a>
+    </nav>
   </header>
   <main id="main">
-    <section class="product-hero" aria-labelledby="title">
-      <img class="corner corner-top" src="assets/corner-top.webp" width="570" height="415" alt="">
-      <div class="frame">
-        <div class="product-hero-content">
-          <div class="product-intro">
-            <div class="product">
-              <img src="assets/icon.png" width="56" height="56" alt="">
-              <span><strong>DMG Press</strong><small>Disk image builder for macOS</small></span>
-            </div>
-            <h1 id="title">Create a clean, signed and notarized .dmg.</h1>
-            <p>Bring in your app or let DMG Press build it from your Xcode project. Arrange the installer window, then sign and notarize the disk image in one guided workspace.</p>
-            <a class="button" href="#features">See how it works <span aria-hidden="true">↓</span></a>
-          </div>
-          <figure class="product-preview">
-            <div class="preview-shell">
-              <img src="assets/home.webp" width="1800" height="1060" alt="The DMG Press home screen: an app turning into a disk image, the four steps Application, Composition, Signing and Notarization, and buttons to import a .app or build from an Xcode project" fetchpriority="high">
-            </div>
-            <figcaption>DMG Press on macOS · Create a package</figcaption>
-          </figure>
-        </div>
-        <ol class="steps" aria-label="From app to disk image">
-          <li><strong>Application</strong><span>Import a .app or build it from Xcode.</span></li>
-          <li><strong>Composition</strong><span>Set the window, icons and background.</span></li>
-          <li><strong>Signing</strong><span>Sign with your Developer ID certificate.</span></li>
-          <li><strong>Notarization</strong><span>Submit to Apple and get a ready-to-share file.</span></li>
-        </ol>
+    <section class="hero" aria-labelledby="title" data-depth>
+      <img class="hero-corner hero-corner-top" data-d="14" src="assets/corner-top.webp" width="570" height="415" alt="">
+      <img class="hero-corner hero-corner-side" data-d="-10" src="assets/corner-bottom.webp" width="716" height="387" alt="">
+      <div class="frame hero-copy">
+        <p class="product"><img src="assets/icon.png" width="36" height="36" alt="">DMG Press for macOS</p>
+        <h1 id="title">Press your app into a .dmg.</h1>
+        <p class="lede">Import or build your app, arrange the installer window, then sign and notarize it. One guided workspace, from your Xcode project to a file you can share.</p>
+        <a class="cta" href="#how">See how it works <i aria-hidden="true">↓</i></a>
+      </div>
+      <div class="frame hero-art" aria-hidden="true">
+        <img data-d="8" src="assets/stack.webp" width="716" height="582" alt="">
+        <svg viewBox="0 0 64 24"><path d="M2 12h56M46 3l12 9-12 9"/></svg>
+        <img data-d="-6" src="assets/disk.webp" width="569" height="580" alt="" fetchpriority="high">
       </div>
     </section>
 
-  <section class="features section" id="features" aria-labelledby="features-title">
+    <section class="showcase" aria-label="DMG Press on macOS">
+      <div class="showcase-glow" aria-hidden="true"></div>
+      <figure class="frame window-figure">
+        <div class="window" data-stage>
+          <img src="assets/home.webp" width="1800" height="1060" alt="The DMG Press home screen: an app turning into a disk image, the four steps Application, Composition, Signing and Notarization, and buttons to import a .app or build from an Xcode project" loading="lazy" decoding="async">
+          <span class="window-spot" aria-hidden="true"></span>
+        </div>
+        <figcaption>DMG Press on macOS · Create a package · Team details blurred</figcaption>
+      </figure>
+    </section>
+
+    <section class="press" id="how" aria-labelledby="how-title" data-press>
+      <div class="press-pin">
+        <div class="frame press-head">
+          <p class="kicker">The press</p>
+          <h2 id="how-title">Four steps, one file you can share.</h2>
+        </div>
+        <div class="frame press-body">
+          <div class="press-scene" aria-hidden="true">
+            <img class="p-stack" src="assets/stack.webp" width="716" height="582" alt="" loading="lazy">
+            <svg class="p-arrow" viewBox="0 0 64 24"><path d="M2 12h56M46 3l12 9-12 9"/></svg>
+            <img class="p-disk" src="assets/disk-plain.webp" width="569" height="580" alt="" loading="lazy">
+            <svg class="p-seal" viewBox="0 0 100 100"><path d="M50 2l8.6 7.4 11.2-2 4.2 10.6 10.6 4.2-2 11.2L90.6 50l-7.4 8.6 2 11.2-10.6 4.2-4.2 10.6-11.2-2L50 98l-8.6-7.4-11.2 2-4.2-10.6-10.6-4.2 2-11.2L9.4 50l7.4-8.6-2-11.2 10.6-4.2 4.2-10.6 11.2 2z"/><path class="tick" d="M31 52l12 12 26-27"/></svg>
+          </div>
+          <ol class="press-steps">
+            <li><span class="n">1</span><b>Application</b><span class="d">Import a .app, or let DMG Press build it from your Xcode project.</span></li>
+            <li><span class="n">2</span><b>Composition</b><span class="d">Name the volume, size the window, place the icons, pick a background.</span></li>
+            <li><span class="n">3</span><b>Signing</b><span class="d">Your Developer ID certificate and Hardened Runtime, detected for you.</span></li>
+            <li><span class="n">4</span><b>Notarization</b><span class="d">Submitted to Apple, so it opens without warnings on other Macs.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+  <section class="features section chapter" id="features" aria-labelledby="features-title" data-chapter>
+    <img class="chapter-corner" src="assets/corner-top.webp" width="570" height="415" alt="" loading="lazy">
     <div class="frame">
-      <header class="feature-intro" data-enter>
+      <header class="feature-intro rise">
         <h2 id="features-title">From your project to the final file.</h2>
         <p>DMG Press handles the Apple tools for you and explains each step in plain language.</p>
       </header>
@@ -142,18 +169,20 @@
     </div>
   </section>
 
-  <section class="section" id="requirements" aria-labelledby="requirements-title">
-    <div class="frame" data-enter>
-      <h2 id="requirements-title">What you need</h2>
-      <ul class="facts">
-        <li><h3>macOS 15 or later</h3><p>DMG Press runs on macOS Sequoia and later.</p></li>
-        <li><h3>Xcode</h3><p>Required to build from a project. DMG Press uses it in the background.</p></li>
-        <li><h3>Apple Developer Program</h3><p>Needed for a Developer ID certificate and notarization.</p></li>
-      </ul>
-    </div>
-  </section>
+
+    <section class="section chapter requirements" id="requirements" aria-labelledby="requirements-title" data-chapter>
+      <img class="chapter-corner" src="assets/corner-bottom.webp" width="716" height="387" alt="" loading="lazy">
+      <div class="frame">
+        <h2 id="requirements-title" class="rise">What you need</h2>
+        <ul class="facts rise">
+          <li><h3>macOS 15 or later</h3><p>DMG Press runs on macOS Sequoia and later.</p></li>
+          <li><h3>Xcode</h3><p>Required to build from a project. DMG Press uses it in the background.</p></li>
+          <li><h3>Apple Developer Program</h3><p>Needed for a Developer ID certificate and notarization.</p></li>
+        </ul>
+      </div>
+    </section>
   </main>
 
-  <footer><div class="frame foot"><a href="../#apps">← All SubstanceSoftwares apps</a><nav aria-label="Footer"><a href="#features">Features</a><a href="#requirements">Requirements</a></nav></div></footer>
+  <footer><div class="frame foot"><a href="../#apps">← All SubstanceSoftwares apps</a><nav aria-label="Footer"><a href="#how">How it works</a><a href="#features">Features</a><a href="#requirements">Requirements</a></nav></div></footer>
 </body>
 </html>

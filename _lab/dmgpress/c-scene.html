@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Direction C — Scène</title>
+<style>
+:root{--night:#14181b;--deep:#0e1113;--text:#f6efe4;--muted:#b9b3a9;--sun:#f5bb3d;--serif:Georgia,"Times New Roman",serif;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--deep);color:var(--text);font:1rem/1.55 var(--sans)}a{color:inherit}
+.w{width:min(100% - 2.5rem,76rem);margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;min-height:5rem;position:relative;z-index:2}
+.brand{display:flex;gap:.6rem;align-items:center;font-weight:720;letter-spacing:-.03em;text-decoration:none}.brand i{width:1.6rem;height:1.45rem;background:#f6efe4;-webkit-mask:url(../../dmgpress/assets/studio.svg) center/contain no-repeat;mask:url(../../dmgpress/assets/studio.svg) center/contain no-repeat}
+nav{display:flex;gap:1.6rem}nav a{text-decoration:none;color:var(--muted)}
+.stage{position:relative;isolation:isolate;overflow:clip;padding-bottom:6rem;background:radial-gradient(60rem 34rem at 50% 78%,#f5bb3d40,transparent 70%),radial-gradient(40rem 26rem at 80% 10%,#3a4a5a55,transparent 70%),linear-gradient(#171c20,var(--deep))}
+.stage:after{content:"";position:absolute;inset:auto 0 0;height:40%;z-index:-1;background:repeating-linear-gradient(90deg,#ffffff07 0 1px,transparent 1px 5.5rem);mask:linear-gradient(transparent,#000)}
+.intro{text-align:center;padding-top:3.5rem}
+.id{display:inline-flex;gap:.6rem;align-items:center;color:var(--muted);font-weight:600}.id img{width:2.4rem;border-radius:.6rem;box-shadow:0 0 2rem #f5bb3d55}
+h1{font:400 clamp(3rem,7.4vw,6.8rem)/.98 var(--serif);letter-spacing:-.05em;margin:1.2rem auto .35em;max-width:13ch}
+h1 span{color:var(--sun)}
+.lede{color:#ddd5ca;font-size:clamp(1.05rem,1.5vw,1.3rem);max-width:38ch;margin:0 auto 2rem}
+.cta{display:inline-flex;gap:.8rem;align-items:center;min-height:3.3rem;padding:.75rem 1.6rem;border-radius:.9rem;background:var(--text);color:#15191c;font-weight:700;text-decoration:none}
+.cta.alt{background:transparent;color:var(--text);border:1px solid #f6efe455}
+.ctas{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+.device{margin:4.5rem auto 0;max-width:66rem;perspective:1600px}
+.device div{transform:rotateX(14deg);transform-origin:50% 100%;padding:.5rem;border-radius:1.3rem;background:linear-gradient(160deg,#ffffff30,#ffffff08);border:1px solid #ffffff2a;box-shadow:0 3rem 6rem #000a,0 0 8rem #f5bb3d26}
+.device img{display:block;width:100%;height:auto;border-radius:.85rem}
+.line{padding:6rem 0}
+.line h2{font:400 clamp(2.2rem,4.6vw,4.2rem)/1.02 var(--serif);letter-spacing:-.04em;margin:0 0 3rem;max-width:15ch}
+.track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.track:before{content:"";position:absolute;top:1.4rem;left:1.4rem;right:1.4rem;height:2px;background:linear-gradient(90deg,#f5bb3d,#f5bb3d55 70%,#f5bb3d)}
+.track div{position:relative}.track b{display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:50%;background:var(--night);border:2px solid var(--sun);color:var(--sun);margin-bottom:1.3rem}
+.track div:last-child b{background:var(--sun);color:#15191c;box-shadow:0 0 2rem #f5bb3d88}
+.track h3{font:400 1.7rem var(--serif);margin:0 0 .3rem;letter-spacing:-.03em}.track p{margin:0;color:var(--muted);font-size:.95rem}
+.split{display:grid;grid-template-columns:.85fr 1.15fr;gap:4rem;align-items:center;padding:2rem 0 7rem}
+.split p{color:var(--muted);font-size:1.08rem;max-width:42ch}.split h2{font:400 clamp(2rem,3.6vw,3.3rem)/1.02 var(--serif);letter-spacing:-.04em;margin:0 0 1rem}
+.split figure{margin:0;padding:1.6rem;border-radius:1.6rem;background:radial-gradient(circle at 70% 30%,#f5bb3d33,transparent 60%),#1b2024;border:1px solid #ffffff14}
+.split img{display:block;width:100%;height:auto;border-radius:.9rem;box-shadow:0 1.5rem 3rem #0009}
+@media(max-width:820px){.track{grid-template-columns:1fr 1fr;row-gap:2.5rem}.track:before{display:none}.split{grid-template-columns:1fr}nav{display:none}.device div{transform:none}}
+@media(max-width:480px){.track{grid-template-columns:1fr}}
+</style></head><body>
+<div class="stage"><header class="w"><a class="brand" href="#"><i></i>SubstanceSoftwares</a><nav><a href="#">How it works</a><a href="#">Features</a><a href="#">Requirements</a></nav></header>
+<section class="intro w"><span class="id"><img src="../../dmgpress/assets/icon.png" alt="">DMG Press · for macOS</span>
+<h1>Ship your Mac app, <span>signed and sealed.</span></h1>
+<p class="lede">From your Xcode project to a notarized disk image, in one guided workspace.</p>
+<div class="ctas"><a class="cta" href="#">See how it works ↓</a><a class="cta alt" href="#">Requirements</a></div>
+<div class="device"><div><img src="../../dmgpress/assets/home.webp" alt="DMG Press home screen"></div></div></section></div>
+<main>
+<section class="line w"><h2>Four steps between your build and their Mac.</h2>
+<div class="track"><div><b>1</b><h3>Application</h3><p>Import a .app or build it from Xcode.</p></div><div><b>2</b><h3>Composition</h3><p>Window, icons and background.</p></div><div><b>3</b><h3>Signing</h3><p>Developer ID and Hardened Runtime.</p></div><div><b>4</b><h3>Notarization</h3><p>Checked by Apple, ready to share.</p></div></div></section>
+<section class="split w"><div><h2>No Xcode menus to learn.</h2><p>Drop a project. DMG Press picks the scheme, finds your team, archives and exports the app.</p></div><figure><img src="../../dmgpress/assets/build.webp" alt="Build sheet"></figure></section>
+</main></body></html>

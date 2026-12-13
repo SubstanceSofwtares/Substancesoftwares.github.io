@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Direction A — Atelier</title>
+<style>
+:root{--paper:#faf0e5;--ink:#0b0d0e;--soft:#454b4f;--sun:#f5bb3d;--graphite:#282d30;--sand:#dccab3;--serif:"New York",Georgia,"Times New Roman",serif;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper) url(../../dmgpress/assets/paper.webp) 0 0/420px;color:var(--ink);font:1rem/1.55 var(--sans)}
+a{color:inherit}.w{width:min(100% - 2.5rem,76rem);margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;min-height:5rem;position:relative;z-index:2}
+.brand{display:flex;gap:.6rem;align-items:center;font-weight:720;letter-spacing:-.03em;text-decoration:none}.brand i{width:1.6rem;height:1.45rem;background:url(../../dmgpress/assets/studio.svg) center/contain no-repeat}
+nav{display:flex;gap:1.6rem}nav a{text-decoration:none;color:var(--soft)}
+.hero{position:relative;text-align:center;padding:3rem 0 0;isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:-1;top:0;right:0;width:min(26vw,22rem);aspect-ratio:570/415;background:url(../../dmgpress/assets/corner-top.webp) right top/contain no-repeat}
+.hero:after{content:"";position:absolute;z-index:-1;top:14rem;left:0;width:min(30vw,26rem);aspect-ratio:716/387;background:url(../../dmgpress/assets/corner-bottom.webp) left top/contain no-repeat;transform:scaleX(-1)}
+.id{display:inline-flex;gap:.6rem;align-items:center;font-weight:650;padding:.35rem .9rem .35rem .4rem;border-radius:99rem;background:#fff9;border:1px solid #0001}.id img{width:2rem;border-radius:.5rem}
+h1{font:700 clamp(3rem,8vw,7.4rem)/.95 var(--serif);letter-spacing:-.05em;margin:1.4rem auto .3em;max-width:12ch}
+.lede{font-size:clamp(1.1rem,1.6vw,1.35rem);color:var(--soft);max-width:36ch;margin:0 auto 2rem}
+.cta{display:inline-flex;gap:.8rem;align-items:center;min-height:3.4rem;padding:.8rem 1.7rem;border-radius:99rem;background:var(--sun);font-weight:700;text-decoration:none;box-shadow:0 .5rem 1.4rem #c88a1a33}
+.cta.ghost{background:transparent;box-shadow:none;border:1.5px solid #0b0d0e33}
+.ctas{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+.press{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;max-width:56rem;margin:3.5rem auto 0;gap:1rem}
+.press img{width:100%;height:auto;filter:drop-shadow(0 1.6rem 1.6rem #5a3e1a26)}.press svg{width:clamp(3rem,7vw,6rem)}
+.window{margin:4rem auto 0;max-width:68rem;padding:.6rem;border-radius:1.4rem;background:#fffc;box-shadow:0 2.5rem 5rem #5a3e1a33;border:1px solid #fff}
+.window img{width:100%;height:auto;border-radius:.9rem;display:block}
+.cap{color:var(--soft);font-size:.88rem;margin-top:.8rem}
+.steps{padding:7rem 0 5rem}
+.kicker{font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem;color:#8a6a2a}
+h2{font:700 clamp(2.3rem,5vw,4.6rem)/1 var(--serif);letter-spacing:-.045em;margin:.4rem 0 2.5rem;max-width:16ch}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:s}
+ol li{background:#fffaf3;border:1px solid #0b0d0e14;border-radius:1.4rem;padding:1.5rem;min-height:15rem;display:flex;flex-direction:column;position:relative;overflow:hidden}
+ol li:before{counter-increment:s;content:counter(s);font:700 5rem/1 var(--serif);color:var(--sand);letter-spacing:-.05em}
+ol li:nth-child(4){background:var(--graphite);color:#fff}ol li:nth-child(4):before{color:var(--sun)}ol li:nth-child(4) span{color:#d9d4cc}
+ol b{font-size:1.25rem;margin-top:auto}ol span{color:var(--soft);font-size:.95rem}
+.feature{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:center;padding:3rem 0 7rem}
+.feature p{color:var(--soft);font-size:1.08rem;max-width:42ch}.feature img{width:100%;height:auto;border-radius:1.1rem;box-shadow:0 1.6rem 3.5rem #5a3e1a2e}
+@media(max-width:820px){ol{grid-template-columns:1fr 1fr}.feature{grid-template-columns:1fr}nav{display:none}.hero:after{display:none}}
+@media(max-width:480px){ol{grid-template-columns:1fr}ol li{min-height:0}}
+</style></head><body>
+<header class="w"><a class="brand" href="#"><i></i>SubstanceSoftwares</a><nav><a href="#">How it works</a><a href="#">Features</a><a href="#">Requirements</a></nav></header>
+<main>
+<section class="hero w">
+ <span class="id"><img src="../../dmgpress/assets/icon.png" alt="">DMG Press for macOS</span>
+ <h1>Press your app into a .dmg.</h1>
+ <p class="lede">Import or build your app, arrange the installer window, then sign and notarize it. One guided workspace.</p>
+ <div class="ctas"><a class="cta" href="#">See how it works <span aria-hidden="true">↓</span></a></div>
+ <div class="press" aria-hidden="true"><img src="../../dmgpress/assets/stack.webp" alt=""><svg viewBox="0 0 64 24"><path d="M2 12h56M46 3l12 9-12 9" fill="none" stroke="#0b0d0e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="../../dmgpress/assets/disk.webp" alt=""></div>
+ <figure class="window" style="margin-bottom:0"><img src="../../dmgpress/assets/home.webp" alt="DMG Press home screen"></figure>
+ <p class="cap">DMG Press on macOS · Create a package</p>
+</section>
+<section class="steps w"><span class="kicker">The press</span><h2>Four steps, one file you can share.</h2>
+<ol><li><b>Application</b><span>Import a .app, or let DMG Press build it from your Xcode project.</span></li><li><b>Composition</b><span>Name the volume, size the window, place the icons, pick a background.</span></li><li><b>Signing</b><span>Developer ID certificate and Hardened Runtime, detected for you.</span></li><li><b>Notarization</b><span>Submitted to Apple, so it opens without warnings on other Macs.</span></li></ol></section>
+<section class="feature w"><div><span class="kicker">Build</span><h2 style="font-size:clamp(2rem,3.6vw,3.2rem)">No Xcode menus to learn.</h2><p>Drop a project. DMG Press picks the scheme, finds your team, archives and exports the app.</p></div><img src="../../dmgpress/assets/build.webp" alt="Build sheet"></section>
+</main></body></html>
