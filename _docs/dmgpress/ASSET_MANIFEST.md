@@ -13,8 +13,10 @@ Class B unless noted. All derived from the app repo (SubstanceSofwtares/DMGPress
 | dmgpress/assets/notary.webp | 1400×974 | 75 KB | screenshot 19.43.17 | Live |
 | dmgpress/assets/corner-top.webp | 570×415 | 23 KB | CreateTopCorner | Live |
 | dmgpress/assets/paper.webp | 627² | 1 KB | CreatePaperTexture | Live |
-| dmgpress/assets/stack.webp | 716×582 α | — | CreateAppStack | Lab |
-| dmgpress/assets/disk.webp | 569×580 α | — | CreateDiskVolume | Lab |
-| dmgpress/assets/corner-bottom.webp | 716×387 α | — | CreateBottomCorner | Lab |
+| dmgpress/assets/stack.webp | 716×582 α | 87 KB | CreateAppStack | Candidate |
+| dmgpress/assets/disk.webp | 569×580 α | 41 KB | CreateDiskVolume | Candidate |
+| dmgpress/assets/disk-plain.webp | 569×580 α | ~40 KB | CreateDiskVolume, seal removed (mirror reconstruction) | Candidate |
+| seal (inline SVG in index.html) | vector | <1 KB | redrawn | Candidate |
+| dmgpress/assets/corner-bottom.webp | 716×387 α | 22 KB | CreateBottomCorner | Candidate |
 
 Missing (cannot be produced from current inputs): screenshot of the Composition/appearance editor, signing and notarization progress, final mounted DMG window.
