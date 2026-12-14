@@ -145,9 +145,10 @@ export function setupPackaging() {
     if (rect.height > viewport || visibleHeight < rect.height * .85 || elapsed >= duration) return;
     intentListeners.abort();
     const viewportInset = Math.min(12, (viewport - rect.height) / 2);
-    const adjustment = rect.bottom > viewport - viewportInset
-      ? rect.bottom - viewport + viewportInset
-      : Math.min(0, rect.top - viewportInset);
+    const minCenter = rect.height / 2 + viewportInset;
+    // Leave room above the film for the section title when the viewport allows it.
+    const targetCenter = Math.min(viewport - minCenter, Math.max(minCenter, viewport * .59));
+    const adjustment = rect.top + rect.height / 2 - targetCenter;
     if (adjustment) window.scrollBy({top: adjustment, behavior: "instant"});
     releaseHold = holdScroll(duration - elapsed);
   }
