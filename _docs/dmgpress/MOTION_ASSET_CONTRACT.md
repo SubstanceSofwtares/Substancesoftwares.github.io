@@ -1,3 +1,9 @@
+## Automatic packaging film
+
+The production scene plays once for 4.8 seconds when at least 55% of its stage is visible. It runs in normal document flow, pauses outside the viewport or in a hidden tab, resumes from the same frame and holds the completed disk. There are no playback controls or progress widgets in the production scene. Reduced motion and disabled JavaScript show the static installer and disk. The previous scroll and player designs below are historical. The exploration board remains a lab artifact.
+
+---
+
 ## Review changes — scroll onboarding
 
 The packaging title is followed by “Keep scrolling to assemble the installer” and a two-pulse arrow while the native desktop scroll timeline is available and below 12%. The cue is hidden without layout movement, clears on manual interaction, and returns when the visitor scrolls back to the opening while scroll still drives the scene. The cue is absent in short, compact, reduced-motion and JS-off layouts. The installer uses a generic CSS app icon and the labels `test.app` and `test.dmg`.
