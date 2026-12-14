@@ -1,3 +1,11 @@
+## Packaging film — product details and brief scroll hold
+
+The illustration now distinguishes automatic Xcode build from manual .app import. It names the volume, visibly widens the installer window, places both icons and transitions from paper to Amber. Signing shows detection of the Developer ID Application certificate and the Hardened Runtime check. The example uses test.app throughout.
+
+A downward wheel, keyboard or touch gesture can hold the page once when at least 85% of the stage is visible and the stage fits vertically. The film remains time-driven. The hold lasts only for the remaining playback time, with a timed failsafe. Upward scrolling, Escape, Tab, a fragment change, leaving visibility and reduced motion release the hold. Navigation links can skip directly to other sections. The section requires no playback controls.
+
+---
+
 ## Automatic packaging film
 
 The production scene plays once for 4.8 seconds when at least 55% of its stage is visible. It runs in normal document flow, pauses outside the viewport or in a hidden tab, resumes from the same frame and holds the completed disk. There are no playback controls or progress widgets in the production scene. Reduced motion and disabled JavaScript show the static installer and disk. The previous scroll and player designs below are historical. The exploration board remains a lab artifact.
