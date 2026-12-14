@@ -1,5 +1,5 @@
 import { easeBetween } from "./press-scene.js?v=20261214-packaging";
-import { setupPackaging } from "./package-motion.js?v=20261214-player";
+import { setupPackaging } from "./package-motion.js?v=20261214-player-build-paths";
 
 // DMG Press page motion (Motion & Asset Contract M1–M5). Progressive enhancement:
 // the page is complete without this file; every effect is skipped under reduced motion.
