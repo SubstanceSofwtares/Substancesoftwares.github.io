@@ -1,9 +1,9 @@
 import { easeBetween } from "./press-scene.js?v=20261214-packaging";
 
 const phases = ["Application", "Installer layout", "Signing", "Notarization"];
-const stills = [.08, .51, .77, 1];
-const duration = 4800;
-const chapterTimes = [0, 1150, 2940, 4070, duration];
+const stills = [.08, .57, .81, 1];
+const duration = 6200;
+const chapterTimes = [0, 1500, 3800, 5250, duration];
 const chapterFrames = [0, .18, .66, .87, 1];
 
 function filmProgress(elapsed) {
@@ -119,13 +119,16 @@ export function setupPackaging() {
   const stage = section.querySelector(".package-stage");
   const phaseLabel = stage.querySelector(".package-phase");
   const volume = stage.querySelector(".package-titlebar span:last-child");
-  const steps = [...section.querySelectorAll(".press-steps li")];
+  const steps = [...section.querySelectorAll(".press-step")];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let visible = false;
   let elapsed = 0;
   let frame = 0;
   let lastTime;
   let active = -1;
+  let currentProgress = .51;
+  let selected = false;
+  let seek;
   const intentListeners = new AbortController();
   const intentOptions = { signal: intentListeners.signal, passive: true };
   let lastScrollY = window.scrollY;
@@ -147,7 +150,7 @@ export function setupPackaging() {
     const viewportInset = Math.min(12, (viewport - rect.height) / 2);
     const minCenter = rect.height / 2 + viewportInset;
     // Leave room above the film for the section title when the viewport allows it.
-    const targetCenter = Math.min(viewport - minCenter, Math.max(minCenter, viewport * .59));
+    const targetCenter = Math.min(viewport - minCenter, Math.max(minCenter, viewport * .54));
     const adjustment = rect.top + rect.height / 2 - targetCenter;
     if (adjustment) window.scrollBy({top: adjustment, behavior: "instant"});
     releaseHold = holdScroll(duration - elapsed);
@@ -172,50 +175,87 @@ export function setupPackaging() {
     }
   }, intentOptions);
 
+  function setActive(phase) {
+    if (phase === active) return;
+    if (active >= 0) {
+      steps[active].closest("li").classList.remove("on");
+      steps[active].removeAttribute("aria-current");
+    }
+    active = phase;
+    if (phase < 0) return;
+    steps[phase].closest("li").classList.add("on");
+    steps[phase].setAttribute("aria-current", "step");
+  }
+
   function render(progress) {
+    currentProgress = progress;
+    section.classList.add("is-animated");
     const phase = paintPackage(stage, progress);
     const volumeName = progress < .43 ? "Untitled" : "test";
     if (volume.textContent !== volumeName) volume.textContent = volumeName;
-    if (phase === active) return;
-    if (active >= 0) steps[active].classList.remove("on");
-    steps[phase].classList.add("on");
-    phaseLabel.textContent = phases[phase];
-    active = phase;
+    if (phase !== active) phaseLabel.textContent = phases[phase];
+    setActive(phase);
   }
 
   function tick(now) {
-    if (lastTime !== undefined) elapsed = Math.min(duration, elapsed + (now - lastTime));
+    const delta = lastTime === undefined ? 0 : now - lastTime;
     lastTime = now;
-    section.classList.add("is-animated");
-    render(filmProgress(elapsed));
-    frame = elapsed < duration ? requestAnimationFrame(tick) : 0;
-    if (elapsed === duration) {
-      releaseHold?.();
-      intentListeners.abort();
-      observer.disconnect();
-      reduced.removeEventListener("change", sync);
-      document.removeEventListener("visibilitychange", sync);
+    if (seek) {
+      seek.elapsed = Math.min(seek.duration, seek.elapsed + delta);
+      const mix = easeBetween(seek.elapsed, 0, seek.duration);
+      const complete = seek.elapsed === seek.duration;
+      render(complete ? seek.to : seek.from + (seek.to - seek.from) * mix);
+      if (complete) seek = undefined;
+    } else {
+      elapsed = Math.min(duration, elapsed + delta);
+      render(filmProgress(elapsed));
+      if (elapsed === duration) {
+        releaseHold?.();
+        intentListeners.abort();
+      }
     }
+    frame = seek || (!selected && elapsed < duration) ? requestAnimationFrame(tick) : 0;
   }
 
   function sync() {
     if (visible && !document.hidden && !reduced.matches) {
-      if (!frame) frame = requestAnimationFrame(tick);
+      if (!frame && (seek || (!selected && elapsed < duration))) frame = requestAnimationFrame(tick);
       return;
     }
     releaseHold?.();
     cancelAnimationFrame(frame);
     frame = 0;
     lastTime = undefined;
-    if (reduced.matches && active >= 0) {
+    if (!reduced.matches) return;
+    if (seek) {
+      render(seek.to);
+      seek = undefined;
+    } else if (!selected && active >= 0 && elapsed < duration) {
       stage.removeAttribute("style");
       section.classList.remove("is-animated");
-      steps[active].classList.remove("on");
+      setActive(-1);
       phaseLabel.textContent = phases[1];
       volume.textContent = "test";
-      active = -1;
+      currentProgress = .51;
     }
   }
+
+  steps.forEach((step, index) => {
+    step.disabled = false;
+    step.addEventListener("click", () => {
+      selected = true;
+      releaseHold?.();
+      intentListeners.abort();
+      lastTime = undefined;
+      const to = stills[index];
+      seek = {from: currentProgress, to, elapsed: 0, duration: 380 + 320 * Math.abs(to - currentProgress)};
+      const {top, bottom} = stage.getBoundingClientRect();
+      if (top < 0 || bottom > innerHeight) {
+        stage.scrollIntoView({block: "center", behavior: reduced.matches ? "instant" : "smooth"});
+      }
+      sync();
+    });
+  });
 
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.intersectionRatio >= .55;
