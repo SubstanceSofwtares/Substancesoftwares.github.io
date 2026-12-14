@@ -1,3 +1,9 @@
+## Film detail and scroll-hold verification
+
+Chromium/Playwright verified the hold and release at the notch, Escape, touch-emulated hold at 390px, the static reduced-motion path, and the direct Automatic build link. Verified that the film visibly showed the two build options, the test volume and composition details, and the Developer ID Application and Hardened Runtime labels. Verified that the section includes no playback buttons or slider.
+
+---
+
 ## Automatic packaging film
 
 Chromium/Playwright verified automatic playback through notarization at 1440, 768 and 320 px, offscreen pause and resume on desktop, no replay on re-entry, and static rendering with reduced motion at 1440 and 320 px. No button or input remains in the packaging section. The normal document flow and four written steps remain available.
