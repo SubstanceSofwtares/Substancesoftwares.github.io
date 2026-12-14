@@ -1,3 +1,61 @@
+## Packaging workbench — motion update
+
+Verified the production markup and modules in Chromium using Playwright with local files served by request interception. At 1440 × 940, native scrolling stepped through Composition, Signing and Notarization, the light sweep appeared on the disk, and reverse scrolling restored the app stage. Tested slider Home/End, play/pause, live reduced-motion switching, all nine lab tiles and selection output, emulated touch at 320px and 768px, no horizontal overflow, and the static fallback with JavaScript disabled. The interaction test reported no unexpected runtime errors. Safari, Firefox and physical devices were not tested.
+
+Reviewed browser captures of the exploded window, assembled window and sealed disk. The workbench uses the existing image assets. Previous Stage 03 metric samples predate this creative motion iteration.
+
+---
+
+## Stage 03 — production verification, 2026-12-14
+
+Chromium/Playwright on a temporary loopback HTTP server. The URL used the repository subpath to match GitHub Pages routing. Timings are local lab samples from one fresh Chromium context per viewport, without CPU or network throttling. Bytes are response bodies observed within the initial loading window, before download interactions.
+
+| Viewport and pixel ratio | Selected hero | Initial bytes | LCP | CLS |
+| --- | --- | ---: | ---: | ---: |
+| 320 CSS px, 1× | home-480.webp | 171,354 | 356 ms | 0 |
+| 768 CSS px, 1× | home-900.webp | 186,648 | 308 ms | 0 |
+| 1440 CSS px, 1× | home-900.webp | 262,986 | 408 ms | 0 |
+| 720 CSS px, 2× | home.webp | 251,350 | 252 ms | 0 |
+
+- All PNG and WebP files decoded successfully. The three installer PNGs downloaded successfully in all four viewport scenarios. They were absent from the initial requests.
+- The hero link opened the full-resolution image. The direct Notarization fragment selected its tab. The Composition link worked by emulated touch and pointer, and the browser returned to the unfragmented page on Back. No horizontal overflow or unexpected HTTP or JS errors in the main sweep.
+- Blocking the hero image and press scene module together preserved access to the page content and Composition tab. The press defaulted to its static view.
+- The separate motion suite passed again after production changes, covering reverse scrolling, short viewports, keyboard, reduced motion and disabled JavaScript.
+- The page sets no cookies and the tested page made no external requests. One H1, a description and canonical metadata were present.
+- The 720 CSS px / 2× spot check exercises reflow at high pixel density. Browser zoom controls, Safari/Firefox, physical touch devices, screen readers, native macOS PNG import, INP and field Web Vitals were not measured in this run.
+
+Ready for human release review. For a local full-site preview, run `python3 -m http.server 3000 --bind 127.0.0.1` from the repository root and visit `/dmgpress/`. No build command or new dependency is required. Review the existing design and motion contracts and publish only after authorization.
+
+---
+
+## Stage 02 motion update — 2026-12-14
+
+Chromium/Playwright rendered the candidate and the lab comparison from local files. Verified press activation at 1440 × 900, forward and reverse scrubbing, signing highlight, final seal, and clearing the seal when scrolling back. Confirmed the static layout at 320px and 768px wide and at 1440 × 480, with no horizontal overflow. Verified live reduced-motion switching, all three lab scrubbers, keyboard background crossfades, and working background selection with JavaScript disabled. No unexpected browser errors in the motion run. Safari and physical touch devices remain unverified.
+
+---
+
+# QA — local candidate, 2026-12-14
+
+Chromium via Playwright against the local static page.
+
+| Check | Result |
+| --- | --- |
+| 320, 768 and 1440 CSS px | No horizontal overflow. Hero capture decodes. |
+| 720 CSS px at 2× | Reflow spot check, direct Composition fragment and static workflow. |
+| Hero → Composition | Correct tab visible and scrolled into view from each tested width. |
+| Keyboard | Feature Home/End selection, focusable native radios and arrow selection. |
+| Backgrounds | Graphite and Amber previews change; all three PNG downloads complete with the expected name. |
+| Scroll and viewport resize | Seal appears at the end and clears on reverse scroll. Press pin releases on height-only resize to 480px. |
+| Reduced motion and JS disabled | Motion class clears after preference change; no pin and all feature descriptions visible with JS disabled. |
+| Hero image failure | Main heading and controls remain available and the capture retains its alt text. |
+| Runtime | No unexpected HTTP or JS errors across the width sweep. |
+
+Reviewed the desktop, mobile and Composition captures. Browser zoom controls, Safari/Firefox, physical touch devices, VoiceOver, field Web Vitals and actual PNG import into the native macOS app were outside this run.
+
+Reproduce the local page from the repository root with `python3 -m http.server 3000 --bind 127.0.0.1`, then open `/dmgpress/` in that local environment. Release scope is the `dmgpress/` directory and its existing internal documentation. For rollback after a future merge, revert the release commit.
+
+---
+
 # QA report — DMG Press
 
 ## Redesign (Direction A + M1–M5), branch claude/dmgpress-redesign — status: Candidate

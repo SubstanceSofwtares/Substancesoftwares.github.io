@@ -50,6 +50,11 @@ if (tablist) {
   });
   select(indexForHash());
   window.addEventListener("hashchange", () => {
-    if (tabs.some((tab) => tab.hash === location.hash)) select(indexForHash());
+    const index = tabs.findIndex((tab) => tab.hash === location.hash);
+    if (index < 0) return;
+    const wasHidden = panels[index].hidden;
+    select(index);
+    // A native fragment jump can't position a panel that was hidden.
+    if (wasHidden) panels[index].scrollIntoView();
   });
 }

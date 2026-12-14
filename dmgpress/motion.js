@@ -1,10 +1,12 @@
+import { easeBetween } from "./press-scene.js?v=20261214-packaging";
+import { setupPackaging } from "./package-motion.js?v=20261214-packaging";
+
 // DMG Press page motion (Motion & Asset Contract M1–M5). Progressive enhancement:
 // the page is complete without this file; every effect is skipped under reduced motion.
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
 const root = document.documentElement;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const segment = (p, a, b) => { const t = clamp((p - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
 // Scroll-driven scenes share one rAF and only run while visible.
 const scenes = new Map();
@@ -16,37 +18,13 @@ const visibility = new IntersectionObserver((entries) => {
 }, { rootMargin: "120px 0px" });
 function requestTick() { if (!frame) frame = requestAnimationFrame(tick); }
 function tick() { frame = 0; for (const [el, update] of scenes) if (visible.has(el)) update(); }
-function addScene(el, update) { scenes.set(el, update); visibility.observe(el); }
-
-function setupPress() { // M1
-  const press = document.querySelector("[data-press]");
-  if (!press) return () => {};
-  const q = (s) => press.querySelector(s);
-  const stack = q(".p-stack"), arrow = q(".p-arrow"), disk = q(".p-disk"), seal = q(".p-seal");
-  const steps = [...press.querySelectorAll(".press-steps li")];
-  press.classList.add("is-live");
-  // Only pin when the whole scene fits the viewport; otherwise keep the static layout.
-  if (press.querySelector(".press-pin").offsetHeight > innerHeight) { press.classList.remove("is-live"); return () => {}; }
-  const update = () => {
-    const r = press.getBoundingClientRect();
-    const p = clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1);
-    const move = segment(p, .1, .78), shrink = segment(p, .55, .85);
-    stack.style.transform = `translate(${move * 88}%, ${move * -8}%) scale(${1 - shrink * .75})`;
-    stack.style.opacity = String(1 - segment(p, .72, .86));
-    arrow.style.opacity = String(1 - segment(p, .06, .22));
-    disk.style.transform = `scale(${1 + segment(p, .78, .88) * .06 - segment(p, .88, .95) * .06})`;
-    const s = segment(p, .88, .97);
-    seal.style.opacity = String(s);
-    seal.style.transform = `scale(${1.8 - .8 * s}) rotate(${(1 - s) * -25}deg)`;
-    const lit = p < .04 ? 1 : p < .3 ? 1 : p < .58 ? 2 : p < .88 ? 3 : 4;
-    steps.forEach((li, i) => li.classList.toggle("on", i < lit));
-  };
-  addScene(press, update);
-  update();
+function addScene(el, update) {
+  scenes.set(el, update);
+  visibility.observe(el);
   return () => {
-    scenes.delete(press); visibility.unobserve(press); press.classList.remove("is-live");
-    [stack, arrow, disk, seal].forEach((el) => { el.style.transform = ""; el.style.opacity = ""; });
-    steps.forEach((li) => li.classList.remove("on"));
+    scenes.delete(el);
+    visible.delete(el);
+    visibility.unobserve(el);
   };
 }
 
@@ -56,10 +34,10 @@ function setupStage() { // M2
   const glow = document.querySelector(".showcase-glow");
   const update = () => {
     const r = win.getBoundingClientRect();
-    const t = segment(clamp((innerHeight - r.top) / (innerHeight * .8), 0, 1), 0, 1);
-    win.style.setProperty("--rx", `${14 * (1 - t)}deg`);
-    win.style.setProperty("--sc", String(.95 + .05 * t));
-    glow?.style.setProperty("--glow", String(.25 + .65 * t));
+    const t = easeBetween(clamp((innerHeight - r.top) / (innerHeight * .8), 0, 1), 0, 1);
+    win.style.setProperty("--rx", `${7 * (1 - t)}deg`);
+    win.style.setProperty("--sc", String(.98 + .02 * t));
+    glow?.style.setProperty("--glow", String(.55 + .35 * t));
   };
   const spot = (e) => {
     if (!finePointer.matches) return;
@@ -68,11 +46,12 @@ function setupStage() { // M2
     win.style.setProperty("--my", `${e.clientY - r.top}px`);
   };
   win.addEventListener("pointermove", spot, { passive: true });
-  addScene(win, update);
+  const removeScene = addScene(win, update);
   update();
   return () => {
-    scenes.delete(win); visibility.unobserve(win); win.removeEventListener("pointermove", spot);
-    ["--rx", "--sc"].forEach((p) => win.style.removeProperty(p)); glow?.style.removeProperty("--glow");
+    removeScene();
+    win.removeEventListener("pointermove", spot);
+    ["--rx", "--sc", "--mx", "--my"].forEach((p) => win.style.removeProperty(p)); glow?.style.removeProperty("--glow");
   };
 }
 
@@ -132,7 +111,7 @@ function setupTabPill() { // M4 (sliding pill behind the selected feature tab)
 let teardown = [];
 function start() {
   if (reduced.matches) return;
-  teardown = [setupChapters(), setupPress(), setupStage(), setupDepth(), setupTabPill()];
+  teardown = [setupChapters(), setupStage(), setupDepth(), setupTabPill()];
 }
 function stop() { teardown.forEach((fn) => fn()); teardown = []; }
 
@@ -144,9 +123,13 @@ addEventListener("resize", () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => {
     const size = `${innerWidth}x${innerHeight}`;
-    if (size !== lastSize && Math.abs(innerWidth - Number(lastSize.split("x")[0])) > 0) { lastSize = size; stop(); start(); requestTick(); }
-    else lastSize = size;
+    if (size === lastSize) return;
+    lastSize = size;
+    stop();
+    start();
+    requestTick();
   }, 250);
 }, { passive: true });
 reduced.addEventListener("change", () => { stop(); start(); requestTick(); });
+setupPackaging(addScene);
 start();

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMG Press · Étude du mouvement</title>
+<link rel="stylesheet" href="../../../dmgpress/style.css">
+<style>
+body { padding: clamp(1rem, 4vw, 4rem); }
+main { max-width: 90rem; margin: auto; }
+h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1; }
+h2 { font-size: 1.8rem; }
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.demo { border: 1px solid var(--line); background: var(--card); padding: 1.2rem; border-radius: 1rem; }
+.demo p { min-height: 3.2em; }
+.demo label { display: grid; gap: .3rem; }
+.demo input { width: 100%; accent-color: #825416; }
+.demo output { font-weight: 700; }
+.press-scene { position: relative; aspect-ratio: 16 / 10; }
+.press-scene > * { position: absolute; }
+.p-stack { width: 50%; left: 0; top: 18%; height: auto; filter: drop-shadow(0 1.3rem 1.1rem #5a3e1a2a); transform: translate(var(--stack-x, 0), var(--stack-y, 0)) scale(var(--stack-scale, 1)); opacity: var(--stack-opacity, 1); }
+.p-arrow { left: 49%; top: 45%; width: 11%; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: var(--arrow-opacity, 1); }
+.p-disk { width: 38%; right: 2%; top: 8%; filter: drop-shadow(0 1.4rem 1.3rem #5a3e1a30); transform: translateX(var(--disk-x, 0%)) scale(var(--disk-scale, 1)); opacity: var(--disk-opacity, 1); }
+.p-disk img { width: 100%; height: auto; }
+.p-disk::after { position: absolute; inset: 0; content: ""; mask: url("assets/disk-plain.webp") center / contain no-repeat; background: linear-gradient(115deg, transparent 37%, #ffe6a9 48%, #fff 50%, #ffe6a9 52%, transparent 63%); background-position: var(--sign-x, -85%) 0; background-size: 235% 100%; opacity: var(--sign-opacity, 0); }
+.p-seal { width: 11.5%; right: 2.4%; top: 6.4%; transform: translateX(var(--seal-x, 0%)) rotate(var(--seal-rotation, 0deg)) scale(var(--seal-scale, 1)); opacity: var(--seal-opacity, 1); }
+.p-progress { display: none; inset: auto 2% 2% 0; height: 3px; border-radius: 3px; background: var(--line); overflow: clip; }
+.p-progress::before { content: ""; display: block; height: 100%; background: #825416; transform: scaleX(var(--press-progress, 0)); transform-origin: left; }
+.p-seal path { fill: #2a2d2f; }
+.p-seal .tick { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+
+.p-progress { display: block; }
+</style>
+<main>
+<h1>DMG Press · Étude du mouvement</h1>
+<p>Déplacez le curseur d’une variante pour comparer les quatre étapes avec les assets de la page.</p>
+<div class="board">
+<article class="demo" data-demo="original">
+  <h2>Compression continue</h2><p>Le mouvement du premier Atelier, avec un sceau à l’arrivée.</p>
+  <div class="scene-slot"></div>
+
+  <label>Avancement <input type="range" min="0" max="100" value="0"></label>
+  <output>Application</output>
+</article>
+<article class="demo" data-demo="staged">
+  <h2>Gestes synchronisés</h2><p>La pile entre, se compacte, puis le reflet de signature précède le sceau. Variante intégrée.</p>
+  <div class="scene-slot"></div>
+
+  <label>Avancement <input type="range" min="0" max="100" value="0"></label>
+  <output>Application</output>
+</article>
+<article class="demo" data-demo="stepped">
+  <h2>Arrêts sur image</h2><p>La même chorégraphie, découpée en quatre positions.</p>
+  <div class="scene-slot"></div>
+
+  <label>Avancement <input type="range" min="0" max="100" value="0"></label>
+  <output>Application</output>
+</article>
+</div>
+</main>
+<template id="scene-template">
+<div class="press-scene" aria-hidden="true">
+            <img class="p-stack" src="../../../dmgpress/assets/stack-400.webp" srcset="../../../dmgpress/assets/stack-400.webp 400w, ../../../dmgpress/assets/stack.webp 716w" sizes="210px" width="716" height="582" alt="" loading="lazy">
+            <svg class="p-arrow" viewBox="0 0 64 24"><path d="M2 12h56M46 3l12 9-12 9"/></svg>
+            <div class="p-disk">
+              <img src="../../../dmgpress/assets/disk-plain.webp" width="569" height="580" alt="" loading="lazy">
+            </div>
+            <svg class="p-seal" viewBox="0 0 100 100"><path d="M50 2l8.6 7.4 11.2-2 4.2 10.6 10.6 4.2-2 11.2L90.6 50l-7.4 8.6 2 11.2-10.6 4.2-4.2 10.6-11.2-2L50 98l-8.6-7.4-11.2 2-4.2-10.6-10.6-4.2 2-11.2L9.4 50l7.4-8.6-2-11.2 10.6-4.2 4.2-10.6 11.2 2z"/><path class="tick" d="M31 52l12 12 26-27"/></svg>
+            <span class="p-progress"></span>
+          </div>
+</template>
+<script type="module">
+import { easeBetween, paintPress } from "../../../dmgpress/press-scene.js";
+
+const stages = ["Application", "Composition", "Signature", "Notarisation"];
+for (const demo of document.querySelectorAll("[data-demo]")) {
+  const input = demo.querySelector("input");
+  const scene = document.getElementById("scene-template").content.firstElementChild.cloneNode(true);
+  demo.querySelector(".scene-slot").replaceWith(scene);
+  const output = demo.querySelector("output");
+
+  function update() {
+    const progress = input.valueAsNumber / 100;
+    let active;
+    if (demo.dataset.demo === "original") {
+      const travel = easeBetween(progress, .1, .78);
+      const shrink = easeBetween(progress, .55, .85);
+      const stamp = easeBetween(progress, .88, .97);
+      scene.style.setProperty("--stack-x", `${travel * 88}%`);
+      scene.style.setProperty("--stack-y", `${travel * -8}%`);
+      scene.style.setProperty("--stack-scale", 1 - shrink * .75);
+      scene.style.setProperty("--stack-opacity", 1 - easeBetween(progress, .72, .86));
+      scene.style.setProperty("--arrow-opacity", 1 - easeBetween(progress, .06, .22));
+      scene.style.setProperty("--seal-opacity", stamp);
+      scene.style.setProperty("--seal-scale", 1.8 - stamp * .8);
+      scene.style.setProperty("--press-progress", progress);
+      active = progress < .3 ? 0 : progress < .58 ? 1 : progress < .88 ? 2 : 3;
+    } else {
+      const stops = [.2, .5, .76, .98];
+      active = paintPress(scene, demo.dataset.demo === "stepped" ? stops[Math.min(3, Math.floor(progress * 4))] : progress);
+    }
+    output.value = stages[active];
+  }
+
+  input.addEventListener("input", update);
+  update();
+}
+</script>
+</html>
