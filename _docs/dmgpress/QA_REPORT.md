@@ -1,3 +1,9 @@
+## Packaging player polish
+
+The integrated player was checked in Chromium on desktop and at 320px and 768px. The test verifies the replay icon state at the end, the visible percentage, keyboard focus, slider Home/End, play/pause, touch-emulated operation and the next-stage control under reduced motion. The existing JS-off fallback still renders without controls.
+
+---
+
 ## PR review changes — build paths and scroll prompt
 
 Chromium verified the hero Automatic build action, the link from the automatic panel to the separate Manual export panel, and the packaging anchor. The scroll prompt appeared at the opening stage, cleared during assembly, reappeared on reverse scroll and stayed hidden at 320px and 768px and with reduced motion. The example uses test.app and test.dmg. The rest of the packaging acceptance suite passed again.
