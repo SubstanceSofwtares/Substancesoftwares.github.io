@@ -1,0 +1,112 @@
+.sediments {
+  --motion-duration: 220ms;
+  --motion-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+.sediments [hidden] { display: none !important; }
+.reader-heading .breadcrumb { gap: .55rem; }
+.reader-heading .sediments-route-mark { border-radius: .35rem; }
+
+.layer-stage { position: relative; display: grid; width: 100%; place-items: center; }
+.layer-stage .layer-poster,
+.layer-stage :is(.layer-canvas, .layer-composite) { width: min(86%, 29rem); aspect-ratio: 1; }
+.layer-stage :is(.layer-canvas, .layer-composite) { position: absolute; inset: 0; margin: auto; }
+.layer-stage:is(.has-3d, .has-layers) .layer-poster { opacity: 0; }
+.layer-stage .layer-composite img { position: absolute; left: 13.020833%; width: 74.088542%; height: auto; }
+
+.layer-demo { width: min(100%, 22rem); margin-top: -.5rem; }
+.layer-demo > summary {
+  width: fit-content;
+  min-height: 2rem;
+  margin-inline: auto;
+  padding: .3rem .6rem;
+  color: var(--ice);
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 650;
+}
+.layer-demo > summary:hover { text-decoration: underline; }
+.layer-demo p { margin: .55rem 0 0; font-size: .85rem; text-align: center; }
+.layer-controls { margin-top: .55rem; }
+.layer-presets { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
+.layer-slider { display: grid; gap: .3rem; padding: .65rem .5rem 0; color: var(--paper); font-size: .85rem; }
+.layer-slider input { width: 100%; min-height: 1.65rem; margin: 0; accent-color: var(--ice); }
+.layer-status { color: #e4e6ed; }
+
+.layer-presets button,
+.safety-controls button {
+  min-height: 2.25rem;
+  padding: .35rem .7rem;
+  border: 1px solid #8799ba;
+  border-radius: .35rem;
+  background: #182b3f;
+  color: #f3ede1;
+  cursor: pointer;
+  font: inherit;
+  font-size: .8rem;
+}
+.layer-presets button:hover,
+.safety-controls button:hover { background: #304466; }
+.layer-presets button[aria-pressed="true"],
+.safety-controls button[aria-pressed="true"] { background: var(--ice); color: #172936; }
+.sediments :is(.layer-demo, .safety-controls) :is(button,input):focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 3px;
+}
+
+.cleanup-compare,
+.cleanup-path { grid-column: 1 / -1; }
+.cleanup-compare { border-top: 1px solid var(--line-light); }
+.cleanup-compare > summary { min-height: 2.75rem; padding-block: .6rem; cursor: pointer; font-weight: 650; }
+.compare-states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1rem; }
+.compare-states > div { padding: .75rem; border-inline-start: 2px solid #657695; background: var(--sheet); }
+.compare-states h3 { margin: 0 0 .35rem; font: 700 1rem/1.35 var(--sans); }
+.compare-states p { margin: 0; color: var(--soft-ink); }
+
+.cleanup-path {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--soft-ink);
+  font-size: .84rem;
+}
+.cleanup-path li { position: relative; padding-top: .45rem; border-top: 2px solid #8e969e; }
+.cleanup-path li[aria-current="step"] { border-color: #514280; color: var(--ink); font-weight: 700; }
+.safety-controls { padding: .65rem .8rem; border-top: 1px solid var(--demo-border); }
+.safety-controls > div { display: flex; flex-wrap: wrap; gap: .45rem; }
+.safety-controls [role="status"] { padding-inline-start: .45rem; border-inline-start: 2px solid transparent; min-height: 3.25em; margin: .55rem 0 0; color: var(--demo-text); font-size: .88rem; }
+
+.safety-controls[data-safety-outcome="cache"] [role="status"] { border-color: #b7efd9; }
+.safety-controls[data-safety-outcome="folder"] [role="status"] { border-color: #ffdaae; }
+
+@media (max-width: 770px) {
+  .layer-stage .layer-poster,
+  .layer-stage :is(.layer-canvas, .layer-composite) { width: min(70%, 17rem); }
+}
+@media (max-width: 420px) {
+  .compare-states { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .sediments-route-mark { view-transition-name: sediments-route; }
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(sediments-route) {
+    animation-duration: var(--motion-duration, 220ms);
+    animation-timing-function: var(--motion-ease, ease-out);
+  }
+  .cleanup-compare[open] .compare-states,
+  .ai-specimen details[open] .demo-answer {
+    animation: sediment-detail-in var(--motion-duration) var(--motion-ease) both;
+  }
+  .cleanup-path li,
+  .safety-controls [role="status"] { transition: border-color var(--motion-duration) var(--motion-ease); }
+  @keyframes sediment-detail-in {
+    from { opacity: .5; translate: 0 .25rem; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}

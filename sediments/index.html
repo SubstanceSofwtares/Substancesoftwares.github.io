@@ -22,9 +22,10 @@
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../assets/studio-motion.css?v=20261213">
-  <link rel="stylesheet" href="product.css?v=20261213-demo-ui">
-  <script defer src="features.js?v=20261213-demos"></script>
-  <script type="module" src="../assets/studio-motion.js?v=20261213"></script>
+  <link rel="stylesheet" href="product.css?v=20261213-static">
+  <script defer src="features.js?v=20261213-static"></script>
+  <link rel="stylesheet" href="motion.css?v=2">
+  <script type="module" src="motion.js?v=2"></script>
 </head>
 <body class="sediments">
   <a class="skip" href="#main">Skip to content</a>
@@ -36,45 +37,169 @@
       <a href="confidentialite/">Privacy</a>
     </nav>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="product-hero" aria-labelledby="titre">
-      <div class="hero-mineral" aria-hidden="true">
-        <img src="assets/mineral.webp" width="1400" height="933" alt="">
-      </div>
-      <div class="hero-shade" aria-hidden="true"></div>
       <div class="frame product-hero-content">
         <div class="product-intro">
           <div class="product">
-            <img src="assets/icon.png" width="56" height="56" alt="">
+            <img class="sediments-route-mark" src="assets/icon.png" width="48" height="48" alt="">
             <span><strong>Sediments</strong><small>Storage utility for macOS</small></span>
           </div>
-          <h1 id="titre">See what takes up space on your Mac.</h1>
-          <p>Explore your storage layer by layer. Find what’s taking up room, review what you can reclaim, and understand unfamiliar folders before you act.</p>
-          <a class="button" href="#fonctionnalites">Explore the features <span aria-hidden="true">↓</span></a>
+          <h1 id="titre">Clear out unneeded files on your Mac.</h1>
+          <p>Find caches your apps can recreate and confirm what moves to Trash. Sediments blocks protected items and can explain unfamiliar folders with optional local AI.</p>
+          <p class="product-assurance">Free to use · Runs on your Mac</p>
+          <a class="button" href="#fonctionnalites" data-start-demo>Try the web demo <span aria-hidden="true">↓</span></a>
         </div>
-        <figure class="product-preview">
-          <div class="preview-shell">
-            <img src="assets/overview.webp" width="1520" height="950" alt="The Sediments Overview, with startup disk storage, live system measurements, and an expandable folder tree" fetchpriority="high">
+        <figure class="product-preview" id="produit">
+          <div class="layer-stage" data-layer-stage>
+            <img class="layer-poster"
+              src="assets/sediment-discs-528.webp"
+              srcset="assets/sediment-discs-528.webp 528w, assets/sediment-discs-1056.webp 1056w"
+              sizes="(max-width: 770px) 272px, (max-width: 1348px) 36vw, 29rem"
+              width="528" height="528"
+              alt="Three blue and lavender stone disks stacked like layers of stored data"
+              fetchpriority="high">
+            <canvas class="layer-canvas" hidden aria-hidden="true"></canvas>
+            <div class="layer-composite" hidden aria-hidden="true"></div>
           </div>
-          <figcaption>Sediments on macOS · Overview</figcaption>
+          <details class="layer-demo" data-layer-demo>
+            <summary>Explore the layers</summary>
+            <p class="layer-static-link"><a href="assets/sediments-m09-open.webp">See the separated layers</a></p>
+            <div class="layer-controls" data-layer-controls hidden>
+              <div class="layer-presets">
+                <button type="button" aria-pressed="true" data-layer-pose="0">Stacked</button>
+                <button type="button" aria-pressed="false" data-layer-pose="100">Separated</button>
+              </div>
+              <label class="layer-slider" hidden>Layer spacing
+                <input type="range" min="0" max="100" value="0" aria-valuetext="Stacked">
+              </label>
+              <p class="layer-status" role="status">Illustration · Sample layers</p>
+            </div>
+          </details>
         </figure>
       </div>
     </section>
-    <section class="features section" id="fonctionnalites" aria-labelledby="features-title">
+    <section class="cleanup-example" id="exemple" aria-labelledby="example-title">
+      <div class="frame example-layout">
+        <div class="example-intro">
+          <h2 id="example-title">What can go to Trash?</h2>
+          <p>Illustrative example · Sample data</p>
+        </div>
+        <dl class="example-items">
+          <div>
+            <dt>Build cache</dt>
+            <dd><strong class="example-status eligible">Eligible for Trash</strong><p>The app can recreate it. Sediments asks you to confirm.</p></dd>
+          </div>
+          <div>
+            <dt>Project folder</dt>
+            <dd><strong class="example-status protected">Blocked</strong><p>This folder contains personal files.</p></dd>
+          </div>
+        </dl>
+        <details class="cleanup-compare">
+          <summary>Compare before and after confirmation</summary>
+          <div class="compare-states">
+            <div><h3>Before</h3><p>The build cache is eligible. The project folder is protected.</p></div>
+            <div><h3>After confirmation</h3><p>In this example, the cache moves to Trash. The project folder stays in place.</p></div>
+          </div>
+        </details>
+        <ol class="cleanup-path" aria-label="Cleanup steps" data-cleanup-path>
+          <li>Caches build up</li>
+          <li>Sediments checks</li>
+          <li>You confirm</li>
+        </ol>
+      </div>
+    </section>
+    <section class="features section" id="fonctionnalites" tabindex="-1" aria-labelledby="features-title">
       <div class="frame">
-        <header class="feature-intro" data-enter>
-          <h2 id="features-title">From the first scan to the last decision.</h2>
-          <p>Try one task in each tab, from opening a folder to checking a cleanup selection. Every demo uses sample data.</p>
+        <header class="feature-intro">
+          <h2 id="features-title">Try Sediments features</h2>
+          <p>Each demo uses sample data. Start with Cleanup to estimate how much space you could free, or open Safety checks to see how a protected folder is handled.</p>
         </header>
         <div class="feature-tabs" data-feature-tabs aria-label="Sediments features">
-          <a href="#scan" id="tab-scan">Scan</a>
-          <a href="#workspaces" id="tab-workspaces">Workspaces</a>
           <a href="#nettoyage" id="tab-nettoyage">Cleanup</a>
           <a href="#securite" id="tab-securite">Safety checks</a>
-          <a href="#applications" id="tab-applications">Applications</a>
           <a href="#ia-locale" id="tab-ia-locale">Local AI</a>
+          <a href="#scan" id="tab-scan">Scan</a>
+          <a href="#workspaces" id="tab-workspaces">Workspaces</a>
+          <a href="#applications" id="tab-applications">Applications</a>
         </div>
         <div class="feature-panels">
+          <article id="nettoyage" class="feature-panel" data-feature-panel>
+            <div class="feature-copy">
+              <h3>Estimate what you could free up.</h3>
+              <p>Choose caches that apps can recreate and see how much space they represent. Sediments lets you narrow the list by workflow or last modified date.</p>
+              <p>The estimate applies after emptying the Trash. Actual savings can vary with snapshots and shared storage blocks.</p>
+            </div>
+            <figure class="panel-visual">
+              <div class="feature-specimen cleanup-specimen">
+                <div class="demo-titlebar" aria-hidden="true"><span class="demo-window-controls"></span>Sédiment</div>
+                <div class="demo-window-body">
+                  <h4>Core Sampling &amp; Cleanup</h4>
+                  <fieldset class="demo-selection" data-cleanup-demo hidden>
+                    <legend>Select caches to estimate</legend>
+                    <label><input type="checkbox" value="800"><span>Build cache</span><span class="state neutral">800 MB</span></label>
+                    <label><input type="checkbox" value="1600"><span>Video previews</span><span class="state neutral">1.6 GB</span></label>
+                    <output class="demo-estimate" role="status">Estimated after emptying the Trash: 0 MB.</output>
+                  </fieldset>
+                  <p class="demo-note cleanup-fallback">Selecting an 800 MB build cache and 1.6 GB of video previews gives an estimated 2.4 GB after emptying the Trash.</p>
+                </div>
+              </div>
+              <figcaption>Demo · Cleanup estimate</figcaption>
+            </figure>
+          </article>
+          <article id="securite" class="feature-panel" data-feature-panel>
+            <div class="feature-copy">
+              <h3>See why an item is blocked.</h3>
+              <p>Sediments checks your selection before moving anything to the Trash. It tells you which folders can move and why others are protected.</p>
+              <p>You confirm which eligible items move. In Finder, use <strong>Put Back</strong> while they’re still in the Trash.</p>
+            </div>
+            <figure class="panel-visual">
+              <div class="feature-specimen safety-specimen">
+                <div class="demo-titlebar" aria-hidden="true"><span class="demo-window-controls"></span>Sédiment</div>
+                <div class="demo-window-body">
+                  <h4>Checking before moving to Trash</h4>
+                  <p class="demo-note">Selected: a build cache and a project folder.</p>
+                  <details class="demo-disclosure">
+                    <summary>Check selection</summary>
+                    <p class="demo-warning">1 folder blocked for safety</p>
+                    <dl class="specimen-rows demo-rows">
+                      <div><dt>Build cache <span class="state ready">Ready</span></dt><dd>The app can recreate this cache.</dd></div>
+                      <div><dt>Project folder <span class="state blocked">Blocked</span></dt><dd>This folder contains personal files.</dd></div>
+                    </dl>
+                    <div class="safety-controls" data-safety-controls hidden>
+                      <div>
+                        <button type="button" data-safety-item="cache" aria-pressed="false">Inspect build cache</button>
+                        <button type="button" data-safety-item="folder" aria-pressed="false">Inspect project folder</button>
+                      </div>
+                      <p role="status">Choose an example to inspect.</p>
+                    </div>
+                  </details>
+                </div>
+              </div>
+              <figcaption>Interactive demo · Check before moving to Trash</figcaption>
+            </figure>
+          </article>
+          <article id="ia-locale" class="feature-panel" data-feature-panel>
+            <div class="feature-copy">
+              <h3>Find out what a folder is for.</h3>
+              <p>Ask <strong>Explain with AI</strong> to understand what a folder contains and what to consider before removing it.</p>
+              <p>The optional feature runs on your Mac with Ollama and a compatible model. Cleanup eligibility comes from the safety checks.</p>
+            </div>
+            <figure class="panel-visual">
+              <div class="feature-specimen ai-specimen">
+                <div class="demo-titlebar" aria-hidden="true"><span class="demo-window-controls"></span>Sédiment</div>
+                <div class="demo-window-body">
+                  <h4>Local AI</h4>
+                  <p class="demo-note"><strong>DerivedData</strong> · Example folder from Xcode</p>
+                  <details class="demo-disclosure">
+                    <summary>Explain with AI</summary>
+                    <p class="demo-answer">Xcode stores build outputs and indexing data here. Xcode can recreate these files, but the next build may take longer.</p>
+                  </details>
+                </div>
+              </div>
+              <figcaption>Interactive demo · Sample explanation</figcaption>
+            </figure>
+          </article>
           <article id="scan" class="feature-panel" data-feature-panel>
             <div class="feature-copy">
               <h3>See what’s inside a folder.</h3>
@@ -135,54 +260,6 @@
               <figcaption>Interactive demo · Workspaces</figcaption>
             </figure>
           </article>
-          <article id="nettoyage" class="feature-panel" data-feature-panel>
-            <div class="feature-copy">
-              <h3>Estimate what you could free up.</h3>
-              <p>Choose caches that apps can recreate and see how much space they represent. Sediments lets you narrow the list by workflow or last modified date.</p>
-              <p>The estimate applies after emptying the Trash. Actual savings can vary with snapshots and shared storage blocks.</p>
-            </div>
-            <figure class="panel-visual">
-              <div class="feature-specimen cleanup-specimen">
-                <div class="demo-titlebar" aria-hidden="true"><span class="demo-window-controls"></span>Sédiment</div>
-                <div class="demo-window-body">
-                  <h4>Core Sampling &amp; Cleanup</h4>
-                  <fieldset class="demo-selection" data-cleanup-demo hidden>
-                    <legend>Select caches to estimate</legend>
-                    <label><input type="checkbox" value="800"><span>Build cache</span><span class="state neutral">800 MB</span></label>
-                    <label><input type="checkbox" value="1600"><span>Video previews</span><span class="state neutral">1.6 GB</span></label>
-                    <output class="demo-estimate" role="status">Estimated after emptying the Trash: 0 MB.</output>
-                  </fieldset>
-                  <noscript><p class="demo-note">An 800 MB build cache and 1.6 GB of video previews give a combined estimate of 2.4 GB after emptying the Trash.</p></noscript>
-                </div>
-              </div>
-              <figcaption>Demo · Cleanup estimate</figcaption>
-            </figure>
-          </article>
-          <article id="securite" class="feature-panel" data-feature-panel>
-            <div class="feature-copy">
-              <h3>See why an item is blocked.</h3>
-              <p>Sediments checks your selection before moving anything to the Trash. It tells you which folders can move and why others are protected.</p>
-              <p>You confirm which eligible items move. In Finder, use <strong>Put Back</strong> while they’re still in the Trash.</p>
-            </div>
-            <figure class="panel-visual">
-              <div class="feature-specimen safety-specimen">
-                <div class="demo-titlebar" aria-hidden="true"><span class="demo-window-controls"></span>Sédiment</div>
-                <div class="demo-window-body">
-                  <h4>Checking before moving to Trash</h4>
-                  <p class="demo-note">Selected: a build cache and a project folder.</p>
-                  <details class="demo-disclosure">
-                    <summary>Check selection</summary>
-                    <p class="demo-warning">1 folder blocked for safety</p>
-                    <dl class="specimen-rows demo-rows">
-                      <div><dt>Build cache <span class="state ready">Ready</span></dt><dd>The app can recreate this cache.</dd></div>
-                      <div><dt>Project folder <span class="state blocked">Blocked</span></dt><dd>This folder contains personal files.</dd></div>
-                    </dl>
-                  </details>
-                </div>
-              </div>
-              <figcaption>Interactive demo · Check before moving to Trash</figcaption>
-            </figure>
-          </article>
           <article id="applications" class="feature-panel" data-feature-panel>
             <div class="feature-copy">
               <h3>Review apps you rarely open.</h3>
@@ -209,31 +286,11 @@
               <figcaption>Interactive demo · Review before uninstalling</figcaption>
             </figure>
           </article>
-          <article id="ia-locale" class="feature-panel" data-feature-panel>
-            <div class="feature-copy">
-              <h3>Find out what a folder is for.</h3>
-              <p>Ask <strong>Explain with AI</strong> to understand what a folder contains and what to consider before removing it.</p>
-              <p>The optional feature runs on your Mac with Ollama and a compatible model. Cleanup eligibility comes from the safety checks.</p>
-            </div>
-            <figure class="panel-visual">
-              <div class="feature-specimen ai-specimen">
-                <div class="demo-titlebar" aria-hidden="true"><span class="demo-window-controls"></span>Sédiment</div>
-                <div class="demo-window-body">
-                  <h4>Local AI</h4>
-                  <p class="demo-note"><strong>DerivedData</strong> · Example folder from Xcode</p>
-                  <details class="demo-disclosure">
-                    <summary>Explain with AI</summary>
-                    <p class="demo-answer">Xcode stores build outputs and indexing data here. Xcode can recreate these files, but the next build may take longer.</p>
-                  </details>
-                </div>
-              </div>
-              <figcaption>Interactive demo · Sample explanation</figcaption>
-            </figure>
-          </article>
         </div>
 
         <details class="feature-gallery">
           <summary>See Sediments on macOS</summary>
+          <p class="gallery-description">Product illustrations show example folders and storage figures.</p>
           <div class="gallery-grid">
             <figure class="panel-visual"><img src="assets/folders.webp" width="1520" height="950" alt="Sediments showing how to compare folder sizes and their shares of a parent folder" loading="lazy" decoding="async"><figcaption><a href="assets/folders.webp">Folder scan · Full size</a></figcaption></figure>
             <figure class="panel-visual"><img src="assets/workspaces.webp" width="1520" height="950" alt="Sediments comparing the sizes of Xcode builds, simulator files, and caches" loading="lazy" decoding="async"><figcaption><a href="assets/workspaces.webp">Development workspace · Full size</a></figcaption></figure>
@@ -243,11 +300,11 @@
       </div>
     </section>
     <section class="resources section" aria-labelledby="resources-title">
-      <div class="frame" data-enter>
+      <div class="frame">
         <h2 id="resources-title">Support and privacy</h2>
         <div class="resource-grid">
-          <article><h3>Support</h3><p>Get help with folder access, storage figures, restoring files, and Ollama.</p><a href="assistance/">Get support <span aria-hidden="true">↗</span></a></article>
-          <article><h3>Privacy</h3><p>See what Sediments reads on your Mac, what access it remembers, and how local AI and folder-tree exports work.</p><a href="confidentialite/">Read the privacy policy <span aria-hidden="true">↗</span></a></article>
+          <article><h3>Support</h3><p>Get help with folder access, storage figures, restoring files, and Ollama.</p><a href="assistance/">Get support <span aria-hidden="true">→</span></a></article>
+          <article><h3>Privacy</h3><p>See what Sediments reads on your Mac, what access it remembers, and how local AI and folder-tree exports work.</p><a href="confidentialite/">Read the privacy policy <span aria-hidden="true">→</span></a></article>
         </div>
       </div>
     </section>

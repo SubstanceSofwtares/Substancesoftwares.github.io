@@ -3,42 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111a2b">
+  <meta name="theme-color" content="#122230">
   <title>Support — Sediments · SubstanceSoftwares</title>
   <link rel="icon" href="../assets/icon.png" type="image/png">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../product.css?v=20261213-static">
+  <link rel="stylesheet" href="../motion.css?v=2">
 </head>
-<body>
+<body class="sediments">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header frame">
     <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"></span>SubstanceSoftwares</a>
-    <nav aria-label="Sediments"><a href="../#fonctionnalites">Features</a><a href="../confidentialite/">Privacy</a></nav>
+    <nav aria-label="Sediments">
+      <a href="../#fonctionnalites">Features</a>
+      <a href="../assistance/" aria-current="page">Support</a>
+      <a href="../confidentialite/">Privacy</a>
+    </nav>
   </header>
-  <main id="main" class="reader frame">
-    <a class="breadcrumb" href="../">Back to Sediments</a>
-    <h1 id="assistance">Sediments Support</h1>
-<p>Find answers to common questions about scans, cleanup, and local AI.</p>
-<h2>Scanning and storage figures</h2>
-<details open>
-  <summary>Why does the scan show limited access?</summary>
-  <p>Choose “Add Folder” and select the location you want to scan. Some locations may still be protected by macOS. The scan results flag any locations Sediments couldn’t measure.</p>
-</details>
-<details>
-  <summary>Why doesn’t the used space match the folder sizes?</summary>
-  <p>The drive reports its overall usage, while the scan adds up the items it can access. Snapshots, purgeable space, and shared storage blocks can also account for differences. The simulation estimates how much space you could free up.</p>
-</details>
-<h2>Cleanup and local AI</h2>
-<details>
-  <summary>How do I restore an item I moved to the Trash?</summary>
-  <p>Open the Trash in Finder. If the item is still there, select it and choose “Put Back.” <a href="https://support.apple.com/en-us/guide/mac-help/mchlp1093/mac">Read Apple’s guide to the Trash</a>.</p>
-</details>
-<details>
-  <summary>Why isn’t Ollama responding?</summary>
-  <p>Check that Ollama is running on this Mac and that a compatible model is installed and selected. Scans and cleanup simulations work without Ollama.</p>
-</details>
-<h2>Contact support</h2>
-<p>Email <a href="mailto:support@substancesoftwares.com">support@substancesoftwares.com</a> with your macOS version, your Sediments version, and the steps to reproduce the issue. Before attaching a screenshot or export, remove any personal paths and file names you want to keep private.</p>
-
+  <main id="main" class="reader-page" tabindex="-1">
+    <div class="frame">
+      <div class="reader-heading">
+        <a class="breadcrumb" href="../"><img class="sediments-route-mark" src="../assets/icon.png" width="24" height="24" alt="">Back to Sediments</a>
+        <h1 id="assistance">Sediments Support</h1>
+        <p>Find answers to common questions about scans, cleanup, and local AI.</p>
+      </div>
+      <div class="reader-content">
+        <section>
+          <h2>Scanning and storage figures</h2>
+          <details open>
+            <summary>Why does the scan show limited access?</summary>
+            <p>Choose “Add Folder” and select the location you want to scan. Some locations may still be protected by macOS. The scan results flag any locations Sediments couldn’t measure.</p>
+          </details>
+          <details>
+            <summary>Why doesn’t the used space match the folder sizes?</summary>
+            <p>The drive reports its overall usage, while the scan adds up the items it can access. Snapshots, purgeable space, and shared storage blocks can also account for differences. The simulation estimates how much space you could free up.</p>
+          </details>
+        </section>
+        <section>
+          <h2>Cleanup and local AI</h2>
+          <details>
+            <summary>How do I restore an item I moved to the Trash?</summary>
+            <p>Open the Trash in Finder. If the item is still there, select it and choose “Put Back.” <a href="https://support.apple.com/en-us/guide/mac-help/mchlp1093/mac">Read Apple’s guide to the Trash</a>.</p>
+          </details>
+          <details>
+            <summary>Why isn’t Ollama responding?</summary>
+            <p>Check that Ollama is running on this Mac and that a compatible model is installed and selected. Scans and cleanup simulations work without Ollama.</p>
+          </details>
+        </section>
+        <section>
+          <h2>Contact support</h2>
+          <p>Email <a href="mailto:support@substancesoftwares.com">support@substancesoftwares.com</a> with your macOS version, your Sediments version, and the steps to reproduce the issue. Before attaching a screenshot or export, remove any personal paths and file names you want to keep private.</p>
+        </section>
+      </div>
+    </div>
   </main>
   <footer><div class="frame foot"><a href="../../">SubstanceSoftwares</a><a href="../">Sediments</a></div></footer>
 </body>

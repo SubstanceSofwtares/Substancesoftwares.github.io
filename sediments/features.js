@@ -48,9 +48,18 @@ if (tablist) {
       history.replaceState(null, "", tabs[targets[event.key]].hash);
     });
   });
+  const demoStart = document.querySelector("[data-start-demo]");
+  demoStart?.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    select(0);
+  });
+
   select(indexForHash());
   window.addEventListener("hashchange", () => {
-    if (tabs.some((tab) => tab.hash === location.hash)) select(indexForHash());
+    const hash = location.hash;
+    if (!hash || hash === demoStart?.hash || tabs.some((tab) => tab.hash === hash)) {
+      select(indexForHash());
+    }
   });
 }
 
