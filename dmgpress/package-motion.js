@@ -3,6 +3,12 @@ import { easeBetween } from "./press-scene.js?v=20261214-packaging";
 const phases = ["Application", "Installer layout", "Signing", "Notarization"];
 const stills = [.08, .51, .77, 1];
 const duration = 4800;
+const playbackLabels = {
+  play: "Play packaging",
+  pause: "Pause packaging",
+  replay: "Replay packaging",
+  next: "Next stage"
+};
 
 export function phaseAt(progress) {
   return progress < .18 ? 0 : progress < .66 ? 1 : progress < .87 ? 2 : 3;
@@ -64,6 +70,7 @@ export function setupPackaging(addScene) {
   const controls = section.querySelector(".package-controls");
   const slider = controls.querySelector("input");
   const play = controls.querySelector("button");
+  const percent = controls.querySelector(".package-percent");
   const phaseLabel = stage.querySelector(".package-phase");
   const steps = [...section.querySelectorAll(".press-steps li")];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -79,11 +86,19 @@ export function setupPackaging(addScene) {
 
   function render(next) {
     if (next === progress) return;
+    const value = Math.round(next * 100);
+    const reachedEndpoint = (Math.round(progress * 100) === 100) !== (value === 100);
     progress = next;
     section.classList.toggle("show-scroll-cue", !manual && next < .12);
     const phase = paintPackage(stage, next, reduced.matches);
-    slider.value = Math.round(next * 100);
-    slider.setAttribute("aria-valuetext", `${phases[phase]}, ${slider.value}%`);
+    if (Number(slider.value) !== value) slider.value = value;
+    const valueText = `${phases[phase]}, ${value}%`;
+    if (slider.getAttribute("aria-valuetext") !== valueText) {
+      slider.setAttribute("aria-valuetext", valueText);
+      percent.textContent = `${value}%`;
+    }
+    controls.style.setProperty("--package-progress", next);
+    if (reachedEndpoint && !playing) syncPlayback();
     if (phase === active) return;
     if (active >= 0) steps[active].classList.remove("on");
     steps[phase].classList.add("on");
@@ -91,11 +106,19 @@ export function setupPackaging(addScene) {
     active = phase;
   }
 
+  function syncPlayback() {
+    const mode = reduced.matches ? "next" : playing ? "pause" : Number(slider.value) === 100 ? "replay" : "play";
+    if (play.dataset.mode === mode) return;
+    play.dataset.mode = mode;
+    play.setAttribute("aria-label", playbackLabels[mode]);
+    play.title = playbackLabels[mode];
+  }
+
   function pause() {
     cancelAnimationFrame(frame);
     playing = false;
     lastTime = undefined;
-    play.textContent = reduced.matches ? "Next stage" : progress === 1 ? "Replay packaging" : "Play packaging";
+    syncPlayback();
   }
 
   function tick(now) {
@@ -145,10 +168,10 @@ export function setupPackaging(addScene) {
       render(stills[(active + 1) % stills.length]);
       return;
     }
-    if (!started || progress === 1) render(0);
+    if (!started || Number(slider.value) === 100) render(0);
     started = true;
     playing = true;
-    play.textContent = "Pause packaging";
+    syncPlayback();
     frame = requestAnimationFrame(tick);
   });
   function updatePreference() {
@@ -157,10 +180,10 @@ export function setupPackaging(addScene) {
     progress = undefined;
     fit();
     if (manual) render(previous);
-    if (reduced.matches) play.textContent = "Next stage";
+    syncPlayback();
   }
   reduced.addEventListener("change", updatePreference);
-  if (reduced.matches) play.textContent = "Next stage";
+  syncPlayback();
   addEventListener("resize", () => {
     cancelAnimationFrame(resizeFrame);
     resizeFrame = requestAnimationFrame(fit);
