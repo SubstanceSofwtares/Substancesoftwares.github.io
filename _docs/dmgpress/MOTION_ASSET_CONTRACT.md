@@ -1,3 +1,9 @@
+## Review changes — scroll onboarding
+
+The packaging title is followed by “Keep scrolling to assemble the installer” and a two-pulse arrow while the native desktop scroll timeline is available and below 12%. The cue is hidden without layout movement, clears on manual interaction, and returns when the visitor scrolls back to the opening while scroll still drives the scene. The cue is absent in short, compact, reduced-motion and JS-off layouts. The installer uses a generic CSS app icon and the labels `test.app` and `test.dmg`.
+
+---
+
 # Packaging workbench — motion candidate
 
 **2026-12-14 · Integrated locally for review.** [Notion motion brief](https://app.notion.com/p/07-WEBDESIGN-TEAM-435c3971a511807aba07cd0d1cbd2717?source=copy_link#435c3971a511810eb2ffc902465f46ea) · [Executable nine-tile board](../../_lab/dmgpress/motion/packaging.html).
