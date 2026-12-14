@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMG Press · Laboratoire du paquetage</title>
+<link rel="stylesheet" href="../../../dmgpress/style.css">
+<link rel="stylesheet" href="../../../dmgpress/packaging.css">
+<style>
+body { padding: clamp(1rem, 3.5vw, 3.5rem); }
+main { max-width: 90rem; margin-inline: auto; }
+h1 { margin-bottom: .2em; font-size: clamp(2.15rem, 5vw, 4.5rem); }
+h2 { margin: 0 0 .4rem; font-size: 1.55rem; }
+.board { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap: 1rem; }
+.tile { display: grid; align-content: start; gap: .6rem; padding: 1rem; border: 1px solid var(--line); background: var(--card); border-radius: 1rem; }
+.tile p { margin: 0; min-height: 3em; }
+.tile input[type="range"] { accent-color: #825416; width: 100%; }
+.tile button { font: inherit; border: 1px solid var(--line); border-radius: .6rem; background: var(--paper); cursor: pointer; min-height: 2.75rem; }
+.selection { margin-block: 1.25rem; }
+</style>
+<main>
+<h1>Laboratoire du paquetage</h1>
+<p>Explorez chaque mécanisme avec son curseur ou le bouton de lecture. Les trois dernières tuiles comparent les rythmes dans la scène complète.</p>
+<div class="board"></div>
+<p class="selection">Sélection <output id="selected">Aucune</output></p>
+</main>
+<template id="stage">
+<div class="package-stage" aria-hidden="true">
+              <svg class="package-dieline" viewBox="0 0 640 410" preserveAspectRatio="xMidYMid slice">
+                <path pathLength="1" d="M92 124V70h100l24-26h208l24 26h100v54l27 25v112l-27 25v54H448l-24 26H216l-24-26H92v-54l-27-25V149z"/>
+                <path class="folds" d="M92 124h456M92 286h456M192 70v270M448 70v270M320 45v320M65 205h510"/>
+              </svg>
+              <div class="package-source">
+                <img src="../../../dmgpress/assets/icon-144.webp" width="144" height="144" alt="" loading="lazy">
+                <span>YourApp.app</span>
+              </div>
+              <div class="package-window">
+                <div class="package-sheet"></div>
+                <div class="package-trim">
+                  <div class="package-titlebar"><span class="dmg-controls"></span><span>YourApp</span></div>
+                </div>
+                <div class="package-contents">
+                  <div class="package-item package-app"><img src="../../../dmgpress/assets/icon-144.webp" width="144" height="144" alt="" loading="lazy"><span>YourApp</span></div>
+                  <span class="package-arrow">→</span>
+                  <div class="package-item package-target"><span class="dmg-folder"></span><span>Applications</span></div>
+                </div>
+              </div>
+              <div class="package-output">
+                <div class="package-drive"><img src="../../../dmgpress/assets/disk-plain.webp" width="569" height="580" alt="" loading="lazy"></div>
+                <span class="package-seal">✓</span>
+                <span class="package-filename">YourApp.dmg</span>
+              </div>
+              <span class="package-phase">Installer layout</span>
+            </div>
+</template>
+<template id="tile">
+  <article class="tile">
+    <h2></h2>
+    <p></p>
+    <label>Progression <input type="range" min="0" max="100" value="0"></label>
+    <button type="button">Jouer</button>
+    <label><input type="checkbox"> Retenir</label>
+  </article>
+</template>
+<script type="module">
+import { paintPackage, phaseAt } from "../../../dmgpress/package-motion.js";
+const board = document.querySelector(".board");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const phases = ["Application","Composition","Signature","Notarisation"];
+const tests = [
+  ["01","Entrée de l’app","Translation et réduction de l’icône source.", .03,.29],
+  ["02","Tracé de découpe","Le contour SVG dessine la zone d’assemblage.", .13,.43],
+  ["03","Vue éclatée","Le fond, le cadre et les icônes avancent sur des plans distincts.", .24,.55],
+  ["04","Fermeture de la fenêtre","Perspective et changement d’échelle concentrent la composition.", .56,.73],
+  ["05","Balayage de signature","Un reflet masqué traverse la face du disque.", .74,.87],
+  ["06","Pose du sceau","Échelle, rotation et petit recul au contact.", .87,1],
+  ["07","Assemblage continu","Les gestes s’enchaînent en continu. Variante intégrée.", 0,1,"continuous"],
+  ["08","Chapitres marqués","L’assemblage s’arrête aux quatre états lisibles.",0,1,"discrete"],
+  ["09","Vue statique","Le montage présente simultanément la fenêtre et le disque.",0,1,"still"]
+];
+let replay = () => {};
+for (const [id,title,description,from,to,mode] of tests) {
+  const tile = document.querySelector("#tile").content.firstElementChild.cloneNode(true);
+  const scene = document.querySelector("#stage").content.firstElementChild.cloneNode(true);
+  tile.dataset.experiment = id;
+  tile.querySelector("h2").textContent = title;
+  tile.querySelector("p").textContent = description;
+  tile.querySelector("p").after(scene);
+  const range = tile.querySelector('input[type="range"]');
+  const label = scene.querySelector(".package-phase");
+  const button = tile.querySelector("button");
+  let frame;
+  function paint(value) {
+    range.value = value;
+    if (mode === "still") return;
+    const progress = from + (to - from) * value / 100;
+    paintPackage(scene, progress, mode === "discrete" || reduced.matches);
+    label.textContent = phases[phaseAt(progress)];
+  }
+  range.disabled = button.disabled = mode === "still";
+  range.addEventListener("input", () => { replay(); paint(range.valueAsNumber); });
+  button.addEventListener("click", () => {
+    replay();
+    if (reduced.matches) { paint(100); return; }
+    const start = performance.now();
+    const length = mode ? 4800 : 1400;
+    const tick = now => {
+      const elapsed = Math.max(0, Math.min(1, (now - start) / length));
+      paint(elapsed * 100);
+      if (elapsed < 1) frame = requestAnimationFrame(tick);
+    };
+    replay = () => cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(tick);
+  });
+  tile.querySelector("input[type=checkbox]").addEventListener("change", () => {
+    document.getElementById("selected").value = [...board.querySelectorAll("input:checked")]
+      .map(input => input.closest(".tile").dataset.experiment).join(", ") || "Aucune";
+  });
+  paint(0);
+  board.append(tile);
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) replay(); });
+</script>
+</html>

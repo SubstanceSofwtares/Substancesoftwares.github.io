@@ -1,3 +1,25 @@
+# Web Design Contract — product-first Atelier candidate
+
+**2026-12-14 · Proposed refinement of approved Atelier.**
+
+### Audit
+
+- The earlier hero used a large stack-to-disk illustration, then repeated the same metaphor in the app screenshot and the press scene. On compact screens the app screenshot came after both hero copy and artwork.
+- “Without warnings” was broader than the product workflow establishes. The copy now describes submission to Apple.
+- The interactive installer was buried under a secondary tab, and the sample backgrounds had no reusable files.
+
+### Structure
+
+- Product identity, outcome, existing inputs and macOS requirement join a genuine, expandable capture at the top. On narrow screens the capture follows the two actions.
+- The primary action opens `#how`. The secondary opens `#composition`, including when the enhanced tabs were previously showing another panel.
+- The workflow retains Application, Composition, Signing and Notarization. The illustration stays in this section.
+- The features retain their fragment URLs and use semantic articles before enhancement. The installer illustration previews three downloadable PNGs with native radios.
+- The requirements and studio navigation remain accessible at their existing destinations. The web copy stays English. A verified app download URL is still unavailable in the supplied materials.
+
+Design: inherited paper, serif, graphite and amber, with a graphite stage around the app capture. Use repository screenshots for product evidence. Treat the interactive mounted-DMG illustration as a sample.
+
+---
+
 # Web Design Contract — DMG Press page (DRAFT, pre-Gate 1)
 
 ## Purpose and audience

@@ -1,3 +1,62 @@
+# Packaging workbench — motion candidate
+
+**2026-12-14 · Integrated locally for review.** [Notion motion brief](https://app.notion.com/p/07-WEBDESIGN-TEAM-435c3971a511807aba07cd0d1cbd2717?source=copy_link#435c3971a511810eb2ffc902465f46ea) · [Executable nine-tile board](../../_lab/dmgpress/motion/packaging.html).
+
+The exploration isolates six mechanisms and compares continuous assembly, four discrete keyframes and a static layout using the same artwork. Continuous assembly was selected because it shows which parts form the installer before the signed disk takes over. The discrete states are used when reduced motion is requested. The static layout places the sample installer and disk together if script enhancement is unavailable. The page labels the workbench as an illustrated example.
+
+| Progress | Storyboard | Technique |
+| --- | --- | --- |
+| 0–18% | An app icon enters the workbench. | Offset and scale easing against a fixed camera. |
+| 18–66% | The dieline is drawn, then the installer background, frame and contents converge into an example window. | SVG path trim, CSS perspective and isolated layers in Z, staged translation and opacity. |
+| 66–87% | The window recedes as the disk comes forward; the disk face catches a signing highlight. | Camera-scale handoff and alpha-masked light sweep. |
+| 87–100% | The seal lands, the disk gives slightly, and the .dmg file is visible. | Polygon mask, rotation and a short overshoot with settle. |
+
+Desktop native scroll drives a reversible timeline when the whole scene fits its sticky viewport. A scrubber and 4.8 s play/pause sequence are available by pointer, keyboard and touch. Explicit interaction takes control from scroll for the rest of the session. Playback pauses when the stage or tab goes out of view. Narrow and short viewports keep normal document flow and the same controls. Reduced motion uses four discrete keyframes and a Next stage button. No global pointer capture, audio, autoplay loop, canvas, WebGL or video dependency.
+
+Class A: SVG dieline and CSS frame, folder, seal and lighting. Class B: existing icon, Amber WebP and disk illustration, with the disk alpha reused by the light sweep. No new external artwork or fabricated screenshot. The review video is a capture of the live browser scene and is not part of the site payload.
+
+---
+
+# Stage 02 — Motion refinement
+
+**2026-12-14 · Local candidate.** The user requested exploration and delegated implementation choices. [Live comparison](../../_lab/dmgpress/motion/refinement.html) uses the real page artwork and a manual scrubber per variant.
+
+| Option | Finding | Decision |
+| --- | --- | --- |
+| Continuous compression | The source pile flows into the disk, with most of the detail concentrated at the final seal. | Comparison baseline. |
+| Choreographed press | Intake, compression, signing and notarization each get a visible cue. The copy and visual share the same progress. | Integrated. |
+| Discrete snapshots | Easy to compare states, but movement between stages disappears. | Kept in the lab. |
+| Composition background crossfade | The background responds to the selected radio while installer icon positions remain fixed. | Integrated. |
+
+Scroll and product showcase are the primary motion families. Composition uses a micro-interaction to show the custom-background feature. The existing pointer staging and section entrances already provide continuity. Procedural particles or another ambient loop add little to the product demonstration.
+
+| Stage | Scrub interval | Visual |
+| --- | ---: | --- |
+| Application | 0–31% | The source artwork moves toward the disk. |
+| Composition | 31–70% | The stack compresses and merges into the disk. |
+| Signing | 70–85% | A light sweep is masked to the disk silhouette. |
+| Notarization | 85–100% | The seal lands, with a small disk response and settle. |
+
+The press uses native scroll with no interception and reverses with scroll direction. A fine progress line and one active card mark the current stage while all copy stays readable. It pins only above 900px when it fits the viewport. Touch and compact layouts keep the static overview. Composition responds to touch, pointer and keyboard through native radios. Its opacity transition lasts 320 ms and uses the existing easing. In reduced motion the press is static and backgrounds switch immediately. The installer remains operable with JavaScript disabled. CSS handles the background switch independently of the timeline.
+
+Asset production: class A CSS mask, line, opacity and transforms, with existing class B stack, disk and three background previews. No additional image files or libraries.
+
+---
+
+# Motion & Asset Contract — 2026-12-14 candidate
+
+| Effect | Candidate |
+| --- | --- |
+| M1 Press scroll | Same reversible stack-to-disk and seal choreography. Section reduced from 300vh to 175vh. Runs above 900px only when the full scene fits. Card text remains readable in the static state. |
+| M2 Screenshot staging | Genuine capture promoted to the hero. Up to 7° tilt and 2% scale difference while in view. Pointer highlight is decorative. The capture links to its full-size original. |
+| M3 Depth | Existing pointer effect limited to the hero corner artwork. No touch effect. |
+| M4 Controls | CTA and pill retained. Composition radios show visible keyboard focus and switch CSS backgrounds. Download links work independently of the radios and JavaScript. |
+| M5 Section entrances | Existing effects retained, with a fully visible static fallback. |
+
+Reduced motion disables press pinning, tilt, parallax and nonessential transitions. No new motion libraries or specialized media.
+
+---
+
 # Motion & Asset Contract — DMG Press (CANDIDATE, pre-Gate 2)
 
 Direction A · Atelier approved at Gate 1 (Auguste, 2026-12-13).

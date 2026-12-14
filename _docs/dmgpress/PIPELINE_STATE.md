@@ -1,3 +1,34 @@
+# Packaging workbench — integrated creative iteration
+
+**2026-12-14 · Local candidate for review.** The follow-up requested a more creative treatment of packaging. The [nine-tile exploration](../../_lab/dmgpress/motion/packaging.html) compared the selected production choreography with discrete and static alternatives. Package assembly is integrated in the existing workflow section. See the [storyboard](MOTION_ASSET_CONTRACT.md) and [verification](QA_REPORT.md).
+
+---
+
+# Stage 03 — ready for human release review
+
+**2026-12-14 · Verified local candidate.** Stage 02 motion decisions are integrated. Stage 03 added responsive assets and refined scene cleanup and cache versioning. The local HTTP and motion verification suites passed. See the [production QA](QA_REPORT.md) and [asset manifest](ASSET_MANIFEST.md). The route, stack and approved visual direction are retained. The next decision is release authorization.
+
+---
+
+# DMG Press presentation — 2026-12-14
+
+**P5 · Local candidate for review.** Scope: `/dmgpress/` only. The previous Atelier redesign was merged in PR #2. The records below are historical.
+
+Reference: [07 – WEBDESIGN TEAM](https://app.notion.com/p/435c3971a511807aba07cd0d1cbd2717).
+
+| Phase | Result |
+| --- | --- |
+| P0 Baseline | Existing static site, app screenshots, approved Atelier direction and M1–M5, prototypes and contracts reviewed. |
+| P1 Structure | Product first. Explain the two inputs and show the actual app together, followed by workflow, feature details and requirements. |
+| P2 Motion and assets | Reused the approved effect families. Shortened the press sequence and reduced the capture tilt. Chose three PNGs as practical Composition examples and WebP previews for the web. |
+| P3 Production | Integrated responsive capture, shorter motion, native controls and download links. Preserved site language and existing URLs. |
+| P4 Verification | Real Chromium render and functional checks. See QA report. |
+| P5 Review | Candidate stays local. Review the new hero order, shorter press sequence and background pack before deciding on publication. |
+
+The hero layout, revised timings and new backgrounds are implementation decisions for review. The previous human approvals apply to Atelier and the existing motion families. The follow-up delegated motion exploration and implementation. See the [refined storyboard](MOTION_ASSET_CONTRACT.md) and [interactive comparison](../../_lab/dmgpress/motion/refinement.html).
+
+---
+
 # DMG Press web — pipeline state
 
 Scope (assumed, to confirm): `/dmgpress/` product page and its card in the home `#apps` shelf. Rest of site untouched.
