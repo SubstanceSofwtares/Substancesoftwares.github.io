@@ -17,7 +17,6 @@ New class B assets in `dmgpress/assets/`, integrated in the local candidate.
 | --- | --- | ---: | --- |
 | home-900.webp | 900 × 530 | 26,744 | Downsampled genuine and already-redacted home.webp. Responsive hero source, with the original retained for large displays and the full-size link. |
 | icon-48.webp | 48 × 48 | 3,110 | Lossless WebP variant of the existing AppIcon for the hero label. |
-| icon-144.webp | 144 × 144 | 17,188 | Lossless WebP variant of the existing AppIcon for the installer illustration. |
 | installer-paper.png / .webp | 1240 × 660 | 621,741 / 4,816 | Original vertical cream gradient. PNG for download and WebP for the preview. |
 | installer-graphite.png / .webp | 1240 × 660 | 638,555 / 3,840 | Original charcoal radial gradient. PNG for download and WebP for the preview. |
 | installer-amber.png / .webp | 1240 × 660 | 645,368 / 4,686 | Original diagonal amber gradient. PNG for download and WebP for the preview. |

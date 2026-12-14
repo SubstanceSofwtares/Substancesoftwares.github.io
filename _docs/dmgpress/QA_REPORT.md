@@ -1,3 +1,9 @@
+## PR review changes — build paths and scroll prompt
+
+Chromium verified the hero Automatic build action, the link from the automatic panel to the separate Manual export panel, and the packaging anchor. The scroll prompt appeared at the opening stage, cleared during assembly, reappeared on reverse scroll and stayed hidden at 320px and 768px and with reduced motion. The example uses test.app and test.dmg. The rest of the packaging acceptance suite passed again.
+
+---
+
 ## Packaging workbench — motion update
 
 Verified the production markup and modules in Chromium using Playwright with local files served by request interception. At 1440 × 940, native scrolling stepped through Composition, Signing and Notarization, the light sweep appeared on the disk, and reverse scrolling restored the app stage. Tested slider Home/End, play/pause, live reduced-motion switching, all nine lab tiles and selection output, emulated touch at 320px and 768px, no horizontal overflow, and the static fallback with JavaScript disabled. The interaction test reported no unexpected runtime errors. Safari, Firefox and physical devices were not tested.

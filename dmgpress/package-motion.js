@@ -80,6 +80,7 @@ export function setupPackaging(addScene) {
   function render(next) {
     if (next === progress) return;
     progress = next;
+    section.classList.toggle("show-scroll-cue", !manual && next < .12);
     const phase = paintPackage(stage, next, reduced.matches);
     slider.value = Math.round(next * 100);
     slider.setAttribute("aria-valuetext", `${phases[phase]}, ${slider.value}%`);
@@ -128,6 +129,7 @@ export function setupPackaging(addScene) {
   fit();
   slider.addEventListener("input", () => {
     manual = true;
+    section.classList.remove("show-scroll-cue");
     started = true;
     pause();
     render(slider.valueAsNumber / 100);
@@ -138,6 +140,7 @@ export function setupPackaging(addScene) {
       return;
     }
     manual = true;
+    section.classList.remove("show-scroll-cue");
     if (reduced.matches) {
       render(stills[(active + 1) % stills.length]);
       return;

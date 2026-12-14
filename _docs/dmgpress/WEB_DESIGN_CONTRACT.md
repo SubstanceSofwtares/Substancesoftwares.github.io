@@ -1,3 +1,9 @@
+## Review changes — build paths
+
+The hero leads with the fully automatic Xcode build and links directly to the Automatic build panel. Manual export has its own hero link and feature tab at the existing `#xcode` fragment. The automatic path shows DMG Press archiving, exporting and importing the app; the manual path shows the user archiving and exporting in Xcode before using DMG Press to import the app. Existing product assets remain in the repository. The web demonstrations use the fictional `test.app`, with `test.xcodeproj` and `test.dmg` for context.
+
+---
+
 # Web Design Contract — product-first Atelier candidate
 
 **2026-12-14 · Proposed refinement of approved Atelier.**
