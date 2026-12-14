@@ -3,13 +3,6 @@ import { easeBetween } from "./press-scene.js?v=20261214-packaging";
 const phases = ["Application", "Installer layout", "Signing", "Notarization"];
 const stills = [.08, .51, .77, 1];
 const duration = 4800;
-const playbackLabels = {
-  play: "Play packaging",
-  pause: "Pause packaging",
-  replay: "Replay packaging",
-  next: "Next stage"
-};
-
 export function phaseAt(progress) {
   return progress < .18 ? 0 : progress < .66 ? 1 : progress < .87 ? 2 : 3;
 }
@@ -63,42 +56,21 @@ export function paintPackage(stage, progress, staticPose = false) {
   return phase;
 }
 
-export function setupPackaging(addScene) {
+export function setupPackaging() {
   const section = document.querySelector("[data-press]");
   if (!section) return;
   const stage = section.querySelector(".package-stage");
-  const controls = section.querySelector(".package-controls");
-  const slider = controls.querySelector("input");
-  const play = controls.querySelector("button");
-  const percent = controls.querySelector(".package-percent");
   const phaseLabel = stage.querySelector(".package-phase");
   const steps = [...section.querySelectorAll(".press-steps li")];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const wide = matchMedia("(min-width: 901px)");
-  let progress;
-  let active = -1;
-  let manual = false;
-  let playing = false;
-  let started = false;
+  let visible = false;
+  let elapsed = 0;
   let frame = 0;
   let lastTime;
-  let resizeFrame = 0;
+  let active = -1;
 
-  function render(next) {
-    if (next === progress) return;
-    const value = Math.round(next * 100);
-    const reachedEndpoint = (Math.round(progress * 100) === 100) !== (value === 100);
-    progress = next;
-    section.classList.toggle("show-scroll-cue", !manual && next < .12);
-    const phase = paintPackage(stage, next, reduced.matches);
-    if (Number(slider.value) !== value) slider.value = value;
-    const valueText = `${phases[phase]}, ${value}%`;
-    if (slider.getAttribute("aria-valuetext") !== valueText) {
-      slider.setAttribute("aria-valuetext", valueText);
-      percent.textContent = `${value}%`;
-    }
-    controls.style.setProperty("--package-progress", next);
-    if (reachedEndpoint && !playing) syncPlayback();
+  function render(progress) {
+    const phase = paintPackage(stage, progress);
     if (phase === active) return;
     if (active >= 0) steps[active].classList.remove("on");
     steps[phase].classList.add("on");
@@ -106,93 +78,41 @@ export function setupPackaging(addScene) {
     active = phase;
   }
 
-  function syncPlayback() {
-    const mode = reduced.matches ? "next" : playing ? "pause" : Number(slider.value) === 100 ? "replay" : "play";
-    if (play.dataset.mode === mode) return;
-    play.dataset.mode = mode;
-    play.setAttribute("aria-label", playbackLabels[mode]);
-    play.title = playbackLabels[mode];
-  }
-
-  function pause() {
-    cancelAnimationFrame(frame);
-    playing = false;
-    lastTime = undefined;
-    syncPlayback();
-  }
-
   function tick(now) {
-    if (lastTime !== undefined) render(Math.min(1, progress + (now - lastTime) / duration));
+    if (lastTime !== undefined) elapsed = Math.min(duration, elapsed + (now - lastTime));
     lastTime = now;
-    if (progress === 1) {
-      pause();
-      return;
+    section.classList.add("is-animated");
+    render(elapsed / duration);
+    frame = elapsed < duration ? requestAnimationFrame(tick) : 0;
+    if (elapsed === duration) {
+      observer.disconnect();
+      reduced.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
     }
-    frame = requestAnimationFrame(tick);
   }
 
-  function scroll() {
-    if (manual || !section.classList.contains("is-live")) return;
-    const rect = section.getBoundingClientRect();
-    render(Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height - innerHeight))));
-  }
-
-  function fit() {
-    const canPin = wide.matches && !reduced.matches;
-    section.classList.toggle("is-live", canPin);
-    if (canPin && section.querySelector(".press-pin").offsetHeight > innerHeight) section.classList.remove("is-live");
-    if (manual) return;
-    if (section.classList.contains("is-live")) scroll();
-    else render(.51);
-  }
-
-  controls.hidden = false;
-  section.classList.add("has-package-controls");
-  addScene(section, scroll);
-  fit();
-  slider.addEventListener("input", () => {
-    manual = true;
-    section.classList.remove("show-scroll-cue");
-    started = true;
-    pause();
-    render(slider.valueAsNumber / 100);
-  });
-  play.addEventListener("click", () => {
-    if (playing) {
-      pause();
+  function sync() {
+    if (visible && !document.hidden && !reduced.matches) {
+      if (!frame) frame = requestAnimationFrame(tick);
       return;
     }
-    manual = true;
-    section.classList.remove("show-scroll-cue");
-    if (reduced.matches) {
-      render(stills[(active + 1) % stills.length]);
-      return;
+    cancelAnimationFrame(frame);
+    frame = 0;
+    lastTime = undefined;
+    if (reduced.matches && active >= 0) {
+      stage.removeAttribute("style");
+      section.classList.remove("is-animated");
+      steps[active].classList.remove("on");
+      phaseLabel.textContent = phases[1];
+      active = -1;
     }
-    if (!started || Number(slider.value) === 100) render(0);
-    started = true;
-    playing = true;
-    syncPlayback();
-    frame = requestAnimationFrame(tick);
-  });
-  function updatePreference() {
-    pause();
-    const previous = progress;
-    progress = undefined;
-    fit();
-    if (manual) render(previous);
-    syncPlayback();
   }
-  reduced.addEventListener("change", updatePreference);
-  syncPlayback();
-  addEventListener("resize", () => {
-    cancelAnimationFrame(resizeFrame);
-    resizeFrame = requestAnimationFrame(fit);
-  }, { passive: true });
-  const visibility = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting && playing) pause();
-  });
-  visibility.observe(stage);
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden && playing) pause();
-  });
+
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .55;
+    sync();
+  }, { threshold: .55 });
+  observer.observe(stage);
+  reduced.addEventListener("change", sync);
+  document.addEventListener("visibilitychange", sync);
 }

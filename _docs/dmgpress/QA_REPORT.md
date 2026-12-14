@@ -1,3 +1,9 @@
+## Automatic packaging film
+
+Chromium/Playwright verified automatic playback through notarization at 1440, 768 and 320 px, offscreen pause and resume on desktop, no replay on re-entry, and static rendering with reduced motion at 1440 and 320 px. No button or input remains in the packaging section. The normal document flow and four written steps remain available.
+
+---
+
 ## Packaging player polish
 
 The integrated player was checked in Chromium on desktop and at 320px and 768px. The test verifies the replay icon state at the end, the visible percentage, keyboard focus, slider Home/End, play/pause, touch-emulated operation and the next-stage control under reduced motion. The existing JS-off fallback still renders without controls.
