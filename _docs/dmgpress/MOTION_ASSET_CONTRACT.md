@@ -1,3 +1,9 @@
+## Packaging film — chapter navigation and framing
+
+The automatic cut runs for 6.2 seconds. When downward scrolling pauses for the film, the target center is 54% of the viewport height and is clamped so the stage stays fully visible. The four existing cards act as chapter buttons. Selecting one releases the scroll hold, eases from the current frame to the chosen keyframe and stops there. On a narrow viewport the film scrolls back into view if needed. Reduced motion selects the keyframe immediately. With JavaScript disabled, the cards remain readable and the stage remains static.
+
+---
+
 ## Packaging film — product details and brief scroll hold
 
 The illustration now distinguishes automatic Xcode build from manual .app import. It names the volume, visibly widens the installer window, places both icons and transitions from paper to Amber. Signing shows detection of the Developer ID Application certificate and the Hardened Runtime check. The example uses test.app throughout.
