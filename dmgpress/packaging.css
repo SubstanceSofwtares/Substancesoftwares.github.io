@@ -6,6 +6,11 @@ html.is-packaging-held { overflow: hidden; scrollbar-gutter: stable; }
   border-radius: clamp(.85rem, 2vw, 1.6rem); perspective: 760px; container-type: inline-size;
   box-shadow: inset 0 0 0 1px #ffffff18, 0 1rem 2rem #4a2d181f;
 }
+.package-stage::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 30%, #514337, transparent 75%), #242125;
+  opacity: var(--chapter-cover, 0);
+}
 .package-dieline { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #f7c37a; opacity: var(--dieline-opacity, .19); }
 .package-dieline path { vector-effect: non-scaling-stroke; stroke-width: 1; }
 .package-dieline path:first-child { stroke-dasharray: 1; stroke-dashoffset: var(--outline, 0); }
