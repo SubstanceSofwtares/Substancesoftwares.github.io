@@ -1,15 +1,13 @@
 import {
-  AgXToneMapping, DirectionalLight, GLTFLoader, HemisphereLight,
+  DirectionalLight, GLTFLoader, HemisphereLight,
   OrthographicCamera, PCFShadowMap, Scene, Vector3, WebGLRenderer
 } from "./assets/vendor/three-gltf-0.187.0.min.js";
 
-const modelURL = new URL("./assets/sediments-m09-v3.glb", import.meta.url);
+const modelURL = new URL("./assets/m09-v5/sediments-m09-v5.gltf", import.meta.url);
 
 export async function createLayerViewer(canvas, stage, onFailure) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
   renderer.setClearColor(0, 0);
-  renderer.toneMapping = AgXToneMapping;
-  renderer.toneMappingExposure = 1.03;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
 
@@ -56,10 +54,10 @@ export async function createLayerViewer(canvas, stage, onFailure) {
   }
 
   const scene = new Scene();
-  scene.add(model, new HemisphereLight(0xe4eaff, 0x33394d, 1.7));
-  const key = new DirectionalLight(0xe4eaff, 2.45);
-  key.position.set(-3.75, 6, 3.2);
-  key.target.position.set(0, 1, 0);
+  scene.add(model, new HemisphereLight(0xfaf7ff, 0x717286, 1.35));
+  const key = new DirectionalLight(0xfffcff, 1.75);
+  key.position.set(-3, 4.7, 3.3);
+  key.target.position.set(0, 1.22, 0);
   key.castShadow = true;
   key.shadow.mapSize.set(256, 256);
   key.shadow.camera.left = -3;
@@ -69,8 +67,8 @@ export async function createLayerViewer(canvas, stage, onFailure) {
   key.shadow.camera.far = 14;
   key.shadow.normalBias = .018;
   key.shadow.autoUpdate = false;
-  const edge = new DirectionalLight(0xc8d4ff, .55);
-  edge.position.set(-1, 4.5, -3.4);
+  const edge = new DirectionalLight(0xf7f1ff, .55);
+  edge.position.set(1.7, 3.6, 4.5);
   scene.add(key, key.target, edge);
   model.traverse((node) => {
     if (!node.isMesh) return;
@@ -78,14 +76,14 @@ export async function createLayerViewer(canvas, stage, onFailure) {
     node.receiveShadow = true;
   });
 
-  const half = 3.47 / 2;
+  const half = 3.36 / 2;
   const camera = new OrthographicCamera(-half, half, half, -half, .1, 18);
-  camera.position.set(0, 3.78, 8);
-  camera.lookAt(0, 1.10, 0);
+  camera.position.set(.065, 3.319, 8);
+  camera.lookAt(.065, 1.28, 0);
   const closedTop = top.position.clone();
   const closedMiddle = middle.position.clone();
-  const openTop = new Vector3(0, 1.91, 0);
-  const openMiddle = new Vector3(.19, 1.045, .035);
+  const openTop = new Vector3(0, 2.192, 0);
+  const openMiddle = new Vector3(.19, 1.196, .035);
 
   let connected = true;
   let active = false;

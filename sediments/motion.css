@@ -12,7 +12,7 @@
 .layer-stage :is(.layer-canvas, .layer-composite) { width: min(86%, 29rem); aspect-ratio: 1; }
 .layer-stage :is(.layer-canvas, .layer-composite) { position: absolute; inset: 0; margin: auto; }
 .layer-stage:is(.has-3d, .has-layers) .layer-poster { opacity: 0; }
-.layer-stage .layer-composite img { position: absolute; left: 13.020833%; width: 74.088542%; height: auto; }
+.layer-stage .layer-composite img { position: absolute; height: auto; }
 
 .layer-demo { width: min(100%, 22rem); margin-top: -.5rem; }
 .layer-demo > summary {

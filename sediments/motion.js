@@ -52,11 +52,12 @@ const poses = {
   0: { image: "sediments-m09-closed.webp", text: "Layers stacked." },
   100: { image: "sediments-m09-open.webp", text: "Layers separated. The base stays in place." },
 };
-// Source renders share a 768 px frame. Each WebP is trimmed to 569 × 282 px.
+// Cropped bounds in the same 768 px Blender frame. Travel is relative to that frame.
+const layerFrame = 768;
 const layerPlacements = {
-  bottom: { top: 422, x: 0, y: 0 },
-  middle: { top: 302, x: 5.48, y: -5.91 },
-  top: { top: 182, x: 0, y: -14.24 }
+  bottom: { left: 77, top: 476, width: 584, height: 264, x: 0, y: 0 },
+  middle: { left: 77, top: 323, width: 584, height: 260, x: 5.65, y: -6.32 },
+  top: { left: 77, top: 168, width: 583, height: 259, x: 0, y: -15.03 }
 };
 let viewer;
 let layerImages;
@@ -75,10 +76,10 @@ function allowsMotion() {
   return !reduce.matches && !navigator.connection?.saveData;
 }
 function updateLayers(progress) {
-  for (const [image, { x, y }] of layerImages ?? []) {
+  for (const [image, { x, y, width, height }] of layerImages ?? []) {
     if (!x && !y) continue;
-    const dx = x * progress * 768 / 569;
-    const dy = y * progress * 768 / 282;
+    const dx = x * progress * layerFrame / width;
+    const dy = y * progress * layerFrame / height;
     image.style.transform = `translate3d(${dx}%, ${dy}%, 0)`;
   }
 }
@@ -125,9 +126,12 @@ function useLayerFallback() {
   if (loadingLayers) return;
   status.textContent = "Loading lightweight layers…";
   loadingLayers = Promise.all(Object.entries(layerPlacements).map(async ([name, placement]) => {
-    const image = new Image(569, 282);
+    const { left, top, width, height } = placement;
+    const image = new Image(width, height);
     image.alt = "";
-    image.style.top = `${placement.top * 100 / 768}%`;
+    image.style.left = `${left * 100 / layerFrame}%`;
+    image.style.top = `${top * 100 / layerFrame}%`;
+    image.style.width = `${width * 100 / layerFrame}%`;
     image.src = `assets/sediments-m09-layer-${name}.webp`;
     await image.decode();
     return [image, placement];
@@ -171,7 +175,7 @@ function syncViewer() {
   }
   if (loadingViewer) return;
   status.textContent = "Loading interactive layers…";
-  loadingViewer = import("./m09-viewer.js?v=2")
+  loadingViewer = import("./m09-viewer.js?v=5")
     .then(({ createLayerViewer }) => createLayerViewer(canvas, stage, useFallback))
     .then((ready) => {
       viewer = ready;
