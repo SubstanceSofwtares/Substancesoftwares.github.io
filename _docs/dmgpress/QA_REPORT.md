@@ -1,3 +1,9 @@
+## Chapter playback and end frames
+
+Verified in Chromium/Playwright on desktop and at 390px with touch emulation. Signing reached the end of the light sweep in approximately 1.4 seconds from the Signing label in both automatic and card-triggered playback. Its settled frame showed the certificate and no light sweep. Checked all chapter end states, rapid reselection, Enter, and the same final Signing frame under reduced motion.
+
+---
+
 ## Film framing and chapter verification
 
 Chromium/Playwright verified the film framing at 1720 × 895 and on an emulated 390px mobile viewport. The desktop shot kept the title, stage and caption visible. Tested Enter, mouse click, touch, rapid reselection, no automatic continuation after selecting a chapter, and immediate chapter selection under reduced motion. The existing hold and release, Escape, reduced-motion fallback and direct build link also passed.

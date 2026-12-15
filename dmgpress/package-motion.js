@@ -5,6 +5,7 @@ const stills = [.08, .57, .81, 1];
 const duration = 6200;
 const chapterTimes = [0, 1500, 3800, 5250, duration];
 const chapterFrames = [0, .18, .66, .87, 1];
+const chapterFade = 140;
 
 function filmProgress(elapsed) {
   const end = chapterTimes.findIndex(time => time >= elapsed);
@@ -21,23 +22,23 @@ export function paintPackage(stage, progress, staticPose = false) {
   const phase = phaseAt(progress);
   const p = staticPose ? stills[phase] : progress;
   const draw = easeBetween(p, .13, .43);
-  const intake = easeBetween(p, .09, .31);
-  const windowIn = easeBetween(p, .15, .31);
+  const intake = easeBetween(p, .07, .18);
+  const windowIn = easeBetween(p, .18, .32);
   const assemble = easeBetween(p, .29, .55);
-  const close = easeBetween(p, .56, .73);
-  const outputIn = easeBetween(p, .62, .76);
+  const close = easeBetween(p, .66, .75);
+  const outputIn = easeBetween(p, .66, .76);
   const scan = easeBetween(p, .75, .86);
-  const stamp = easeBetween(p, .875, .95);
+  const stamp = easeBetween(p, .90, .96);
   const settle = easeBetween(p, .93, 1);
   const impact = stamp - settle;
-  const identity = easeBetween(p, .68, .74) - easeBetween(p, .845, .89);
+  const identity = easeBetween(p, .68, .74) - easeBetween(p, .87, .92);
 
   const values = {
     "--outline": 1 - draw,
     "--dieline-opacity": .15 + (draw - close) * .28,
     "--source-x": `-${66 - intake * 51}%`,
     "--source-scale": 1 - intake * .5,
-    "--source-opacity": 1 - easeBetween(p, .15, .32),
+    "--source-opacity": 1 - easeBetween(p, .18, .32),
     "--window-opacity": windowIn * (1 - close),
     "--window-x": "0%",
     "--window-rx": `${(1 - assemble) * 29 - close * 21}deg`,
@@ -56,13 +57,13 @@ export function paintPackage(stage, progress, staticPose = false) {
     "--app-x": `${(1 - assemble) * -35}%`,
     "--output-opacity": outputIn,
     "--output-x": `-${identity * 42}%`,
-    "--intake-details": 1 - easeBetween(p, .14, .23),
-    "--layout-details": easeBetween(p, .28, .4) - easeBetween(p, .59, .66),
+    "--intake-details": 1 - easeBetween(p, .18, .28),
+    "--layout-details": easeBetween(p, .28, .4) - easeBetween(p, .66, .72),
     "--identity-details": identity,
     "--output-y": `${(1 - outputIn) * 25 + impact * 5}%`,
     "--output-scale": .55 + outputIn * .45 - impact * .035,
     "--scan-x": `${scan * 100}%`,
-    "--scan-opacity": staticPose && phase === 2 ? .6 : Math.sin(scan * Math.PI) * .95,
+    "--scan-opacity": staticPose && phase === 2 ? .6 : scan === 1 ? 0 : Math.sin(scan * Math.PI) * .95,
     "--seal-y": `${(1 - stamp) * -95}%`,
     "--seal-turn": `${-8 - (1 - stamp) * 32}deg`,
     "--seal-size": 1 + (1 - stamp) * .64,
@@ -126,9 +127,8 @@ export function setupPackaging() {
   let frame = 0;
   let lastTime;
   let active = -1;
-  let currentProgress = .51;
   let selected = false;
-  let seek;
+  let chapter;
   const intentListeners = new AbortController();
   const intentOptions = { signal: intentListeners.signal, passive: true };
   let lastScrollY = window.scrollY;
@@ -187,25 +187,43 @@ export function setupPackaging() {
     steps[phase].setAttribute("aria-current", "step");
   }
 
-  function render(progress) {
-    currentProgress = progress;
+  function render(progress, phase = phaseAt(progress)) {
     section.classList.add("is-animated");
-    const phase = paintPackage(stage, progress);
+    paintPackage(stage, progress);
     const volumeName = progress < .43 ? "Untitled" : "test";
     if (volume.textContent !== volumeName) volume.textContent = volumeName;
     if (phase !== active) phaseLabel.textContent = phases[phase];
     setActive(phase);
   }
 
+  function finishChapter() {
+    render(chapterFrames[chapter.index + 1], chapter.index);
+    stage.style.removeProperty("--chapter-cover");
+    chapter = undefined;
+  }
+
+  function tickChapter(delta) {
+    chapter.elapsed += delta;
+    const {index, elapsed, initialCover} = chapter;
+    if (elapsed < chapterFade) {
+      const blend = easeBetween(elapsed, 0, chapterFade);
+      stage.style.setProperty("--chapter-cover", initialCover + (1 - initialCover) * blend);
+      return;
+    }
+    const time = chapterTimes[index] + elapsed - chapterFade;
+    if (time >= chapterTimes[index + 1]) {
+      finishChapter();
+      return;
+    }
+    stage.style.setProperty("--chapter-cover", 1 - easeBetween(elapsed, chapterFade, chapterFade * 2));
+    render(filmProgress(time), index);
+  }
+
   function tick(now) {
     const delta = lastTime === undefined ? 0 : now - lastTime;
     lastTime = now;
-    if (seek) {
-      seek.elapsed = Math.min(seek.duration, seek.elapsed + delta);
-      const mix = easeBetween(seek.elapsed, 0, seek.duration);
-      const complete = seek.elapsed === seek.duration;
-      render(complete ? seek.to : seek.from + (seek.to - seek.from) * mix);
-      if (complete) seek = undefined;
+    if (chapter) {
+      tickChapter(delta);
     } else {
       elapsed = Math.min(duration, elapsed + delta);
       render(filmProgress(elapsed));
@@ -214,12 +232,12 @@ export function setupPackaging() {
         intentListeners.abort();
       }
     }
-    frame = seek || (!selected && elapsed < duration) ? requestAnimationFrame(tick) : 0;
+    frame = chapter || (!selected && elapsed < duration) ? requestAnimationFrame(tick) : 0;
   }
 
   function sync() {
     if (visible && !document.hidden && !reduced.matches) {
-      if (!frame && (seek || (!selected && elapsed < duration))) frame = requestAnimationFrame(tick);
+      if (!frame && (chapter || (!selected && elapsed < duration))) frame = requestAnimationFrame(tick);
       return;
     }
     releaseHold?.();
@@ -227,16 +245,14 @@ export function setupPackaging() {
     frame = 0;
     lastTime = undefined;
     if (!reduced.matches) return;
-    if (seek) {
-      render(seek.to);
-      seek = undefined;
+    if (chapter) {
+      finishChapter();
     } else if (!selected && active >= 0 && elapsed < duration) {
       stage.removeAttribute("style");
       section.classList.remove("is-animated");
       setActive(-1);
       phaseLabel.textContent = phases[1];
       volume.textContent = "test";
-      currentProgress = .51;
     }
   }
 
@@ -247,8 +263,8 @@ export function setupPackaging() {
       releaseHold?.();
       intentListeners.abort();
       lastTime = undefined;
-      const to = stills[index];
-      seek = {from: currentProgress, to, elapsed: 0, duration: 380 + 320 * Math.abs(to - currentProgress)};
+      const initialCover = Number(stage.style.getPropertyValue("--chapter-cover"));
+      chapter = {index, elapsed: 0, initialCover};
       const {top, bottom} = stage.getBoundingClientRect();
       if (top < 0 || bottom > innerHeight) {
         stage.scrollIntoView({block: "center", behavior: reduced.matches ? "instant" : "smooth"});

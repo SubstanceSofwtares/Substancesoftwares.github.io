@@ -1,3 +1,9 @@
+## Chapter playback at film speed
+
+A chapter selection uses a brief fade through the scene background, then plays the selected chapter on the same timeline as the automatic film. Playback always advances in the authored direction and holds that chapter’s end frame. Signing completes the light sweep and holds the certificate details. Reduced motion shows the same end frame immediately. A newer selection replaces an in-progress selection.
+
+---
+
 ## Packaging film — chapter navigation and framing
 
 The automatic cut runs for 6.2 seconds. When downward scrolling pauses for the film, the target center is 54% of the viewport height and is clamped so the stage stays fully visible. The four existing cards act as chapter buttons. Selecting one releases the scroll hold, eases from the current frame to the chosen keyframe and stops there. On a narrow viewport the film scrolls back into view if needed. Reduced motion selects the keyframe immediately. With JavaScript disabled, the cards remain readable and the stage remains static.
