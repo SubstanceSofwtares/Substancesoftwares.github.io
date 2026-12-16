@@ -62,7 +62,7 @@
 .product-hero .button { gap: 1rem; border-radius: var(--radius); }
 .product-hero .button:focus-visible { outline-color: var(--ice); }
 .product-preview { display: grid; min-width: 0; margin: 0; place-items: center; }
-.product-preview img { width: min(86%, 29rem); height: auto; }
+.product-preview video { display: block; width: min(86%, 29rem); height: auto; }
 
 .cleanup-example {
   padding-block: clamp(1.75rem, 3.6vw, 3.5rem);
@@ -343,7 +343,7 @@
   .product-hero-content,
   .example-layout { grid-template-columns: minmax(0, 1fr); }
   .product-hero-content { gap: 1.25rem; }
-  .product-preview img { width: min(70%, 17rem); }
+  .product-preview video { width: min(70%, 17rem); }
   .sediments .site-header { gap: .5rem; }
 }
 

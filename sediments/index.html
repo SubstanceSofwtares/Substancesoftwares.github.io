@@ -22,10 +22,10 @@
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../assets/studio-motion.css?v=20261213">
-  <link rel="stylesheet" href="product.css?v=20261213-static">
+  <link rel="stylesheet" href="product.css?v=20261215-film">
   <script defer src="features.js?v=20261213-static"></script>
-  <link rel="stylesheet" href="motion.css?v=5">
-  <script type="module" src="motion.js?v=5"></script>
+  <link rel="stylesheet" href="motion.css?v=7">
+  <script type="module" src="motion.js?v=7"></script>
 </head>
 <body class="sediments">
   <a class="skip" href="#main">Skip to content</a>
@@ -51,31 +51,11 @@
           <a class="button" href="#fonctionnalites" data-start-demo>Try the web demo <span aria-hidden="true">↓</span></a>
         </div>
         <figure class="product-preview" id="produit">
-          <div class="layer-stage" data-layer-stage>
-            <img class="layer-poster"
-              src="assets/sediment-discs-528.webp"
-              srcset="assets/sediment-discs-528.webp 528w, assets/sediment-discs-1056.webp 1056w"
-              sizes="(max-width: 770px) 272px, (max-width: 1348px) 36vw, 29rem"
-              width="528" height="528"
-              alt="Three blue and lavender stone disks stacked like layers of stored data"
-              fetchpriority="high">
-            <canvas class="layer-canvas" hidden aria-hidden="true"></canvas>
-            <div class="layer-composite" hidden aria-hidden="true"></div>
-          </div>
-          <details class="layer-demo" data-layer-demo>
-            <summary>Explore the layers</summary>
-            <p class="layer-static-link"><a href="assets/sediments-m09-open.webp">See the separated layers</a></p>
-            <div class="layer-controls" data-layer-controls hidden>
-              <div class="layer-presets">
-                <button type="button" aria-pressed="true" data-layer-pose="0">Stacked</button>
-                <button type="button" aria-pressed="false" data-layer-pose="100">Separated</button>
-              </div>
-              <label class="layer-slider" hidden>Layer spacing
-                <input type="range" min="0" max="100" value="0" aria-valuetext="Stacked">
-              </label>
-              <p class="layer-status" role="status">Illustration · Sample layers</p>
-            </div>
-          </details>
+          <video data-sediments-film
+            data-src="assets/sediments-m09-film.mp4"
+            poster="assets/sediments-m09-film-poster.webp"
+            width="544" height="544" preload="none" muted playsinline role="img"
+            aria-label="Three stone layers separate. The middle layer is thrown away, then the remaining two settle together."></video>
         </figure>
       </div>
     </section>
