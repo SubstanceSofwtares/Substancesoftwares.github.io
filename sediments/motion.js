@@ -38,17 +38,23 @@ window.addEventListener("pageshow", scheduleStep);
 markStep();
 
 const film = document.querySelector("[data-sediments-film]");
+const preview = film.closest("figure");
+const still = preview.querySelector("img");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const openingPoster = film.getAttribute("poster");
+const openingPoster = still.getAttribute("src");
 let filmInView = false;
+let filmHasAlpha = false;
+let filmUnavailable = !film.canPlayType('video/webm; codecs="vp9"');
 let filmFinished = false;
 
 function showFilmStill(poster) {
-  if (film.getAttribute("poster") !== poster) film.setAttribute("poster", poster);
+  still.setAttribute("src", poster);
+  preview.classList.remove("is-playing-film");
   if (film.hasAttribute("src")) {
     film.removeAttribute("src");
     film.load();
   }
+  filmHasAlpha = false;
 }
 
 function syncFilm() {
@@ -60,28 +66,54 @@ function syncFilm() {
     showFilmStill(film.dataset.endPoster);
     return;
   }
+  if (filmUnavailable) return;
   if (!filmInView || document.hidden) {
     film.pause();
     return;
   }
-  if (!film.hasAttribute("src")) film.src = film.dataset.src;
-  film.play().catch(() => {
-    // Autoplay may be disabled by the browser. The poster is available.
+  if (!film.hasAttribute("src")) {
+    film.preload = "auto";
+    film.src = film.dataset.src;
+  }
+  if (filmHasAlpha) film.play().catch(() => {
+    // The opening still remains visible if autoplay is blocked.
   });
 }
+function useStaticFilm() {
+  filmUnavailable = true;
+  showFilmStill(openingPoster);
+}
+film.addEventListener("loadeddata", () => {
+  // Supporting VP9 does not always imply that the decoder preserves alpha.
+  const pixel = document.createElement("canvas");
+  pixel.width = pixel.height = 1;
+  const context = pixel.getContext("2d");
+  if (!context) {
+    useStaticFilm();
+    return;
+  }
+  context.drawImage(film, 0, 0, 1, 1, 0, 0, 1, 1);
+  filmHasAlpha = context.getImageData(0, 0, 1, 1).data[3] === 0;
+  if (filmHasAlpha) syncFilm();
+  else useStaticFilm();
+});
+film.addEventListener("error", useStaticFilm);
+film.addEventListener("playing", () => {
+  preview.classList.add("is-playing-film");
+});
 film.addEventListener("playing", () => {
   const endPoster = new Image();
   endPoster.src = film.dataset.endPoster;
 }, { once: true });
 film.addEventListener("ended", () => {
   filmFinished = true;
-  syncFilm();
+  showFilmStill(film.dataset.endPoster);
 });
 const filmObserver = new IntersectionObserver(([entry]) => {
   filmInView = entry.intersectionRatio >= .55;
   syncFilm();
 }, { threshold: .55 });
-filmObserver.observe(film);
+filmObserver.observe(preview);
 reducedMotion.addEventListener("change", syncFilm);
 document.addEventListener("visibilitychange", syncFilm);
 window.addEventListener("pagehide", () => film.pause());
