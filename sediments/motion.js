@@ -39,26 +39,44 @@ markStep();
 
 const film = document.querySelector("[data-sediments-film]");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const openingPoster = film.getAttribute("poster");
 let filmInView = false;
+let filmFinished = false;
+
+function showFilmStill(poster) {
+  if (film.getAttribute("poster") !== poster) film.setAttribute("poster", poster);
+  if (film.hasAttribute("src")) {
+    film.removeAttribute("src");
+    film.load();
+  }
+}
 
 function syncFilm() {
   if (reducedMotion.matches || navigator.connection?.saveData) {
-    if (film.hasAttribute("src")) {
-      film.removeAttribute("src");
-      film.load();
-    }
+    showFilmStill(openingPoster);
+    return;
+  }
+  if (filmFinished) {
+    showFilmStill(film.dataset.endPoster);
     return;
   }
   if (!filmInView || document.hidden) {
     film.pause();
     return;
   }
-  if (film.ended) return;
   if (!film.hasAttribute("src")) film.src = film.dataset.src;
   film.play().catch(() => {
     // Autoplay may be disabled by the browser. The poster is available.
   });
 }
+film.addEventListener("playing", () => {
+  const endPoster = new Image();
+  endPoster.src = film.dataset.endPoster;
+}, { once: true });
+film.addEventListener("ended", () => {
+  filmFinished = true;
+  syncFilm();
+});
 const filmObserver = new IntersectionObserver(([entry]) => {
   filmInView = entry.intersectionRatio >= .55;
   syncFilm();
