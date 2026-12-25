@@ -62,14 +62,14 @@
 .product-hero .button { gap: 1rem; border-radius: var(--radius); }
 .product-hero .button:focus-visible { outline-color: var(--ice); }
 .product-preview { display: grid; min-width: 0; margin: 0; place-items: center; }
-.product-preview video {
-  display: block;
+.product-preview :is(img, video) {
+  grid-area: 1 / 1;
   width: min(86%, 29rem);
   height: auto;
-  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
-    linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
-  mask-composite: intersect;
 }
+.product-preview video,
+.product-preview.is-playing-film img { visibility: hidden; }
+.product-preview.is-playing-film video { visibility: visible; }
 
 .cleanup-example {
   padding-block: clamp(1.75rem, 3.6vw, 3.5rem);
@@ -350,7 +350,7 @@
   .product-hero-content,
   .example-layout { grid-template-columns: minmax(0, 1fr); }
   .product-hero-content { gap: 1.25rem; }
-  .product-preview video { width: min(70%, 17rem); }
+  .product-preview :is(img, video) { width: min(70%, 17rem); }
   .sediments .site-header { gap: .5rem; }
 }
 
