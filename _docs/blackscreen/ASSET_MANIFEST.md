@@ -10,3 +10,17 @@ BlackScreen project material. Web reuse rights and release accuracy unconfirmed.
 Existing assets/apps/blackscreen.webp and dmgpress/assets/studio.svg reused in place. Check color profiles before release. Confirm English captures and third-party icon treatment before public use.
 
 Restore fragment from blackscreen-sync-controls-ios-captures / sync-recovery-found. English UI test, 390×672 px, restore.webp 27994 bytes at quality 94. Preview only, no live sync evidence.
+
+## Context page · blackscreen/assets · review derivatives
+Class B. Reuses focus, restore, rules and pause from above at original WebP sizes. No lake. Other sources from the same project and local UI-test attachments. No stock or generated product UI. Check marketing reuse rights and release UI before publishing.
+|File|Source|Pixels|Bytes|
+|---|---|---|---|
+|morning.webp|Shared/Rules/Backgrounds/RuleBackgroundGood|2172×724|100306|
+|work.webp|RuleBackgroundWork|2172×724|99744|
+|night.webp|RuleBackgroundSleep|2172×724|71584|
+|block-goal.webp|bs-waitpolish-att / block-goal|780×1688|48484|
+|block-strict.webp|bs-waitpolish-att / block-strict|780×1688|46926|
+|break.webp|bs-breaks-shots / mindful-break-preview|780×1688|24796|
+|day.webp|BlackScreenMacResizeFinalCaptures / home-default|1776×1440|32648|
+
+Class A: CSS gradients and pause rings. No class C media.

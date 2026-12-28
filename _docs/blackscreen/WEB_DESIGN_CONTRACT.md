@@ -12,3 +12,6 @@ Source review at BlackScreen ccd94063, six commits behind locally tracked origin
 - Targets, context and goals: RuleEditorCatalog, AddConditionSheet, RuleGoalConfiguration, GoalCadenceSheet, MorningRoutineView. Exclude miniWorkout from the selectable list.
 - FocusView, MindfulBreakSettingsView, Docs/BLOCKING_MODES.md, Docs/MACOS_BACKGROUND.md, InsightsOverviewCards, BlackScreenWidgets. Confirm supported devices, languages, entitlement gates and actual shipping features before release.
 - Competitive baseline: https://jomo.so/features and https://help.jomo.so/en/article/how-to-sync-blocking-sessions-between-iphone-ipad-and-mac-using-jomo-1h0ds00/ (July 2025, potentially outdated), https://applink.opal.so/ . Competitor parity unknown. No exclusivity claim.
+
+## Current page · supersedes sync-first preview
+Context hero → morning/work/night examples → iCloud → progressive pauses → strict protection and timeline → feature guide. Native radio group and disclosures, single column on mobile, full image links. Examples illustrate configurations rather than live device state. Keep location and time checks distinct from Focus. No commerce, pricing, comparison, download or outcome promises. English follows the studio. Warm artwork from the app replaces the lake in the hero.

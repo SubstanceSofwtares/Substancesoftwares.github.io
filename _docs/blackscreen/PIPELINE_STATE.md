@@ -6,3 +6,7 @@ Next: refine chosen static layout, prototype effects and confirm media at Gate 2
 
 ## P1 revision · 2026-12-28
 Owner requested sync-first messaging and a comprehensive feature list. Competitors confirmed as Opal and Jomo. Visual choice still pending. A pairs rule management with iCloud recovery, B highlights recovery, C leads with Mac rules. Previous preview at d3c7a8d. No public integration yet.
+
+## 2026-12-28 · Local preview · P2 review
+Owner requested production of web content only, deferring commercial terms. Context-led structure implemented locally at blackscreen/index.html. Art choice provisional. Gate 2 pending for effects and reuse of mixed-language test material. No push or deployment.
+Open blackscreen/index.html directly. Run node _lab/blackscreen/page-check.mjs from root. Generate the local review board with node _lab/blackscreen/preview.mjs ../outputs/context/motion.html (create the parent directory first). The site needs no build or runtime dependencies. Roll back the page and home link together by reverting 1ad1e45 on this branch. Next: review the page, motion variant and screenshots before final media and release verification.
