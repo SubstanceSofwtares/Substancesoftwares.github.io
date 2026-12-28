@@ -8,3 +8,5 @@ BlackScreen project material. Web reuse rights and release accuracy unconfirmed.
 |lake.webp|Shared/Backgrounds/Welcome screen background.imageset|851×1848|72066|
 
 Existing assets/apps/blackscreen.webp and dmgpress/assets/studio.svg reused in place. Check color profiles before release. Confirm English captures and third-party icon treatment before public use.
+
+Restore fragment from blackscreen-sync-controls-ios-captures / sync-recovery-found. English UI test, 390×672 px, restore.webp 27994 bytes at quality 94. Preview only, no live sync evidence.

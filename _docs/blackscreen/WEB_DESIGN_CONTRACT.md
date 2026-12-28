@@ -4,3 +4,11 @@ Mobile order: studio, benefit, action, artwork, pause, focus, rules. Native link
 A uses the welcome lake to connect both platforms. Small screens need enlarged details.
 B isolates the breathing countdown with concentric rings. Mac comes later.
 C leads with a close-up of rule groups. More detail, less immediate context for iPhone users.
+
+## Current content direction · supersedes the first hero and flow
+Hero → iCloud example or feature index → nine native disclosures → full-size test captures. B now shows the recovery fragment. No store or comparative superiority claim.
+Source review at BlackScreen ccd94063, six commits behind locally tracked origin/main 396a30b0. Check release parity before publishing.
+- Sync: Docs/SYNC_PRODUCT_CONTRACT.md, Features/Settings/SyncSettingsView.swift and Infrastructure/Sync/CatalogPortability.swift. Configuration exchange is distinct from enforcement.
+- Targets, context and goals: RuleEditorCatalog, AddConditionSheet, RuleGoalConfiguration, GoalCadenceSheet, MorningRoutineView. Exclude miniWorkout from the selectable list.
+- FocusView, MindfulBreakSettingsView, Docs/BLOCKING_MODES.md, Docs/MACOS_BACKGROUND.md, InsightsOverviewCards, BlackScreenWidgets. Confirm supported devices, languages, entitlement gates and actual shipping features before release.
+- Competitive baseline: https://jomo.so/features and https://help.jomo.so/en/article/how-to-sync-blocking-sessions-between-iphone-ipad-and-mac-using-jomo-1h0ds00/ (July 2025, potentially outdated), https://applink.opal.so/ . Competitor parity unknown. No exclusivity claim.
