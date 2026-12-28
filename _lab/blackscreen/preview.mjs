@@ -14,7 +14,7 @@ const controls = `
     <option value="lift" selected>B · Déplacement doux</option>
     <option value="off">C · Statique</option>
   </select>
-  <a href="#examples">Moments</a><a href="#sync">Appareils</a><a href="#breaks">Pauses</a>
+  <a href="#examples">Exemples</a><a href="#sync">Appareils</a><a href="#breaks">Pauses</a>
   <button type="button">Rejouer</button>
 </aside>
 <style>
@@ -40,7 +40,7 @@ const controls = `
   function play(scene) {
     stop(scene);
     if (reduced.matches || picker.value === "off") return;
-    const elements = [...scene.querySelectorAll("article > div, article a, .pair a, .rings, ol li")].filter(el=>el.offsetWidth);
+    const elements = [...scene.querySelectorAll("article > div, .shared, .devices > div, .settings > div")].filter(el=>el.offsetWidth);
     const lift = picker.value === "lift";
     running.set(scene, elements.map((el,i) => el.animate([
       {opacity:.25, transform:lift ? "translateY(14px)" : "none"},
@@ -59,7 +59,7 @@ const controls = `
   });
   scenes.forEach(scene=>observer.observe(scene));
   new ResizeObserver(([entry])=>document.body.style.setProperty("--bar",entry.target.offsetHeight+"px")).observe(document.querySelector("aside"));
-  document.querySelector("fieldset").addEventListener("change",()=>play(scenes[0]));
+  document.querySelector("fieldset").addEventListener("change",()=>play(document.querySelector("#examples")));
   picker.addEventListener("change", replay);
   document.querySelector("button").addEventListener("click",replay);
   reduced.addEventListener("change", replay);

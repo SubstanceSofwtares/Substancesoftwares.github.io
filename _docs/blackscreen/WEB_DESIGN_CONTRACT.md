@@ -15,3 +15,6 @@ Source review at BlackScreen ccd94063, six commits behind locally tracked origin
 
 ## Current page · supersedes sync-first preview
 Context hero → morning/work/night examples → iCloud → progressive pauses → strict protection and timeline → feature guide. Native radio group and disclosures, single column on mobile, full image links. Examples illustrate configurations rather than live device state. Keep location and time checks distinct from Focus. No commerce, pricing, comparison, download or outcome promises. English follows the studio. Warm artwork from the app replaces the lake in the hero.
+
+## Simplified interface · current
+Reflect SyncConfigurationIllustration, RuleRowCard and UnlockDelayRing from the app. A sample shared schedule branches to iPhone and Mac. Apps and permissions remain local. The breathing guide is an illustrative instant before unlocking. Goals and long-session breaks have separate sections. Keep English summaries and direct links to original test screens.

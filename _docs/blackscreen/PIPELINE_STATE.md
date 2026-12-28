@@ -10,3 +10,6 @@ Owner requested sync-first messaging and a comprehensive feature list. Competito
 ## 2026-12-28 · Local preview · P2 review
 Owner requested production of web content only, deferring commercial terms. Context-led structure implemented locally at blackscreen/index.html. Art choice provisional. Gate 2 pending for effects and reuse of mixed-language test material. No push or deployment.
 Open blackscreen/index.html directly. Run node _lab/blackscreen/page-check.mjs from root. Generate the local review board with node _lab/blackscreen/preview.mjs ../outputs/context/motion.html (create the parent directory first). The site needs no build or runtime dependencies. Roll back the page and home link together by reverting 1ad1e45 on this branch. Next: review the page, motion variant and screenshots before final media and release verification.
+
+## 2026-12-28 · Revision after owner feedback
+Replaced the full-bleed illustration and scaled screenshots with simplified app views. Lead with shared configuration on phones. Owner clarified that the short pre-unlock breath is about noticing intent, independent of habits or a longer session break. Local review only, no publication. Gate 2 remains open. Use outputs/ui for this revision.

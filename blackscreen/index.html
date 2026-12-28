@@ -16,85 +16,99 @@
   <nav aria-label="Page"><a href="#sync">iCloud sync</a><a href="#features">Features</a><a href="../support.html">Support ↗</a></nav>
 </header>
 <main id="main">
-  <section class="intro">
-    <div class="wrap">
+  <section class="intro wrap" id="sync">
+    <div>
       <div class="brand"><img src="../assets/apps/blackscreen.webp" width="46" height="46" alt="">BlackScreen</div>
       <h1>The right block.<br><em>At the right time.</em></h1>
-      <p>Keep distractions out of work hours, leave room for a morning routine and wind down before bed. Set rules around your day on iPhone and Mac.</p>
-      <a class="button" href="#examples">Explore a day <span aria-hidden="true">↓</span></a>
+      <p>Sync your rules and schedules across <strong>iPhone and Mac</strong> with iCloud. Choose which apps to block on each device.</p>
+      <a class="button" href="#examples">Explore the app <span aria-hidden="true">↓</span></a>
     </div>
+    <figure class="pair">
+      <figcaption>Simplified view · iCloud sync</figcaption>
+      <div class="shared">
+        <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a4.5 4.5 0 0 1-1-8.9A7 7 0 0 1 18.5 9 5 5 0 0 1 18 19Z"/></svg>Shared configuration</b>
+        <div class="rule sleep"><strong>Bedtime</strong><span>10 PM – 7 AM</span></div>
+      </div>
+      <div class="branches" aria-hidden="true"></div>
+      <div class="devices">
+        <div><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 19h2"/></svg>iPhone</b>iOS</div>
+        <div><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>Mac</b>macOS</div>
+      </div>
+      <a class="link" href="#sharing">What stays on each device? ↓</a>
+    </figure>
   </section>
-  <section class="wrap examples" id="examples" aria-label="Example rules">
+  <section class="wrap examples" id="examples" aria-label="Simplified app examples">
     <fieldset>
-      <legend>Try an example</legend>
-      <input type="radio" name="moment" id="morning" checked><label for="morning">Morning</label>
+      <legend>Inside the app · Simplified views</legend>
+      <input type="radio" name="moment" id="pause" checked><label for="pause">Pause</label>
       <input type="radio" name="moment" id="work"><label for="work">At work</label>
       <input type="radio" name="moment" id="night"><label for="night">Bedtime</label>
-      <article class="morning">
-        <div><small>At wake-up</small><h2>Read before you scroll.</h2>
-        <p>Keep social apps closed until you’ve spent time in a reading app. Add a second goal, like a few minutes of meditation, and choose whether one or both count.</p></div>
-        <a href="assets/block-goal.webp"><img src="assets/block-goal.webp" width="780" height="1688" alt="iPhone goal screen with two of three goals complete. Enlarge image."></a>
+      <article class="pause">
+        <div><small>Before you unlock</small><h2>Take your time.</h2>
+          <p>Take a breath. Notice the urge to open the app. Even if you still choose to go ahead, noticing is a win.</p>
+          <a class="link" href="assets/pause.webp">See the iPhone screen ↗</a>
+        </div>
+        <div class="breathing">
+          <div class="orb">Breathe in<i aria-hidden="true"></i><span>0:29</span></div>
+          <b>Do you really need to unlock?</b>
+        </div>
       </article>
       <article class="work">
         <div><small>During work hours</small><h2>Leave work at work.</h2>
-        <p>Block distracting apps when you’re at the office during work hours. Leave the office and the place condition no longer applies. For a shorter stretch, start a Focus timer.</p></div>
-        <a href="assets/focus.webp"><img src="assets/focus.webp" width="1776" height="1440" alt="Mac Focus timer set to 25 minutes. Enlarge image."></a>
+          <p>Block distractions only while you’re at the office during work hours. When you leave, the rule steps aside.</p>
+          <a class="link" href="assets/rules.webp">See rules on Mac ↗</a>
+        </div>
+        <div class="rule office"><strong>Work</strong><span>Group <b>Distractions</b></span><span>Moment <b>Work hours</b></span><span>Condition <b>At work</b></span></div>
       </article>
       <article class="night">
         <div><small>Before a workday</small><h2>Make room for sleep.</h2>
-        <p>Start a screen-free window before bed when you have work the next day. Keep evenings before a day off flexible.</p></div>
-        <a href="assets/block-strict.webp"><img src="assets/block-strict.webp" width="780" height="1688" alt="iPhone strict protection screen showing the next change. Enlarge image."></a>
+          <p>Put social apps away before bed when you have work tomorrow. Keep evenings before a day off flexible.</p>
+          <a class="link" href="assets/block-strict.webp">See strict protection on iPhone ↗</a>
+        </div>
+        <div class="rule sleep"><strong>Bedtime</strong><span>Group <b>Social apps</b></span><span>Moment <b>Before bed</b></span><span>Condition <b>Work tomorrow</b></span></div>
       </article>
     </fieldset>
-    <p class="note">Test screenshots in French and English. Select an image to enlarge it.</p>
+    <p class="note">Illustrative examples. Links open test screenshots in French or English.</p>
   </section>
-  <section class="wrap split" id="sync">
+  <section class="wrap split" id="breaks">
     <div>
-      <small>iPhone &amp; Mac · iCloud</small>
-      <h2>One rule.<br><em>Two devices.</em></h2>
-      <p>Set your evening hours on Mac. Pick up the same rule on iPhone. With iCloud, your rules, schedules and groups travel together.</p>
-      <p>Choose apps and grant permissions on each device. Screen time stays separate.</p>
-      <a class="link" href="#sharing">What syncs with iCloud? ↓</a>
+      <small>During a long session</small>
+      <h2>Time for a break.</h2>
+      <p>Choose when to take a break across apps. Start with 30 seconds after 20 minutes of use, for example, and add 15 seconds to each new break.</p>
+      <a class="link" href="assets/break.webp">See a break on iPhone ↗</a>
     </div>
-    <div class="pair">
-      <a href="assets/rules.webp"><img src="assets/rules.webp" width="1776" height="1440" alt="Mac rules for evenings and work. Enlarge image." loading="lazy"></a>
-      <a href="assets/restore.webp"><img src="assets/restore.webp" width="390" height="672" alt="iPhone setup showing recovered rules and the permissions still needed. Enlarge image." loading="lazy"></a>
+    <div class="settings">
+      <b>Long-session breaks</b>
+      <div>Pause after <strong>20 min</strong></div>
+      <div>First break <strong>30 s</strong></div>
+      <div>Each next break <strong>+15 s</strong></div>
     </div>
   </section>
-  <div class="paper">
-    <section class="wrap split" id="breaks">
-      <div>
-        <small>Long-session breaks</small>
-        <h2>Time for <em>a pause.</em></h2>
-        <p>Even when you switch apps, BlackScreen can count the time you spend across them. Choose when to pause and leave essential apps out.</p>
-        <p>For example, take a break after every 20 minutes of use. Add 15 seconds to each new break in the same session.</p>
-        <ol aria-label="Example break lengths">
-          <li>First break<b>30 s</b></li><li>Second<b>45 s</b></li><li>Third<b>60 s</b></li>
-        </ol>
-      </div>
-      <div class="rings"><a href="assets/break.webp"><img src="assets/break.webp" width="780" height="1688" loading="lazy" alt="iPhone break preview suggesting tea after 20 minutes of use. Enlarge image."></a></div>
-    </section>
-  </div>
-  <section class="wrap gallery" aria-label="Protection and insights">
+  <section class="wrap gallery" aria-label="Goals and insights">
     <article>
-      <small>Temporary access</small>
-      <h2>A moment to decide.</h2>
-      <p>Set a waiting time, ask for a phrase or turn temporary unlocks off. You can protect a rule from edits even when it allows a short break.</p>
-      <a href="assets/pause.webp"><img src="assets/pause.webp" width="1170" height="2532" loading="lazy" alt="iPhone breathing countdown before a temporary unlock. Enlarge image."></a>
+      <small>Goals</small><h2>Your priorities first.</h2>
+      <p>Choose one goal or combine several. You decide whether any one is enough or all are required.</p>
+      <div class="rule goals"><strong>Morning routine</strong><span>Learning app <b>1 / 1 min</b></span><span>Meditation <b>0 / 4 min</b></span></div>
+      <a class="link" href="assets/block-goal.webp">See goals on iPhone ↗</a>
     </article>
     <article>
-      <small>Daily timeline</small>
-      <h2>See your day unfold.</h2>
-      <p>See when you used your apps alongside your schedule. Check which rules are active now and what’s coming up next.</p>
-      <a href="assets/day.webp"><img src="assets/day.webp" width="1776" height="1440" loading="lazy" alt="Mac timeline showing app use, sleep and daytime hours. Enlarge image."></a>
+      <small>Daily timeline</small><h2>See your day unfold.</h2>
+      <p>Check where your screen time falls across the day, which rules are active and what’s coming up next.</p>
+      <div class="timeline" role="img" aria-label="Example day with sleep until 9 AM and several short periods of app use during the day.">
+        <div><span>Sleep</span><span>Day</span></div>
+        <div class="usage"><i></i><i></i><i></i><i></i><i></i></div>
+        <div><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>00:00</span></div>
+      </div>
+      <a class="link" href="assets/day.webp">See the timeline on Mac ↗</a>
     </article>
   </section>
   <section class="wrap" id="features">
     <small>Feature guide</small>
-    <h2>Inside BlackScreen</h2>
+    <h2>All features</h2>
     <p>Availability depends on your device and permissions.</p>
     <details id="sharing" open><summary>What syncs between iPhone and Mac?</summary>
     <ul>
+      <li><a class="link" href="assets/restore.webp">See iCloud setup on iPhone ↗</a></li>
       <li><b>Shared through iCloud</b> — Rules, schedules, groups, websites, block screens, protection settings, sleep check-ins, profile and setup progress.</li>
       <li><b>Set up separately</b> — Apps, permissions, calendars, home and saved places. Each device keeps its own screen time, emergency allowance and unlock history. Raw Apple Health samples stay local.</li>
       <li><b>Manage changes</b> — Recover a configuration, review pending edits and conflicts, check the last successful sync, retry or turn sync off. A strict rule can delay an incoming change.</li>
@@ -121,7 +135,7 @@
       <li>Set a sleep schedule, start restrictions before bed and review evening screen use alongside sleep check-ins.</li>
     </ul></details>
     <details><summary>Focus sessions and long-session breaks</summary><ul>
-      <li>Choose apps, turn the timer dial, pick a blocking mode and start a Focus session.</li>
+      <li>Choose apps, turn the timer dial, pick a blocking mode and start a Focus session. <a href="assets/focus.webp">See Focus on Mac ↗</a></li>
       <li>Take a break after 5, 10, 15, 20, 30 or 45 minutes of use. Keep the pause fixed or increase it with each break. Decide how long away resets the sequence.</li>
       <li>Exclude essential apps and optionally match the pause background to local daylight.</li>
     </ul></details>
