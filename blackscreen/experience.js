@@ -1,5 +1,31 @@
 (() => {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Replay only after the entire icon has scrolled above the viewport.
+  const art = document.querySelector(".crt .art");
+  const screen = art?.querySelector(".screen");
+  if (screen && art.getAnimations && "IntersectionObserver" in window) {
+    const resetAfter = 4000;
+    let leftAt = null;
+    const visibility = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) {
+          leftAt = entry.boundingClientRect.bottom <= 0 ? entry.time : null;
+          continue;
+        }
+        if (leftAt !== null && entry.time - leftAt >= resetAfter && !reduced.matches) {
+          // Rewind the CSS layers together, including the surrounding dots.
+          for (const animation of art.getAnimations({ subtree: true })) {
+            animation.currentTime = 0;
+            animation.play();
+          }
+        }
+        leftAt = null;
+      }
+    });
+    visibility.observe(screen);
+  }
+
   const examples = document.querySelector("#examples");
   const ring = examples.querySelector(".orb");
   const phase = ring.querySelector("strong");
