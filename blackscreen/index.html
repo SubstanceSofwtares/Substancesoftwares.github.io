@@ -7,11 +7,11 @@
   <meta name="description" content="Set app limits around your work hours, location and goals. Share rules between iPhone and Mac with iCloud and take breaks after long stretches of screen time.">
   <meta name="theme-color" content="#0b181a">
   <link rel="icon" href="../assets/apps/blackscreen.webp">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=scenes2">
   <link rel="stylesheet" href="crt/intro.css">
-  <link rel="stylesheet" href="scenes.css?v=scenes1">
-  <script defer src="scenes.js?v=scenes1"></script>
-  <script defer src="experience.js?v=crt-replay1"></script>
+  <link rel="stylesheet" href="scenes.css?v=scenes2">
+  <script defer src="scenes.js?v=scenes2"></script>
+  <script defer src="experience.js?v=scenes2"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -99,10 +99,13 @@
           <p>Take a breath. Notice the urge to open the app. Even if you still choose to go ahead, noticing is a win.</p>
           <a class="link" href="assets/pause.webp">See the iPhone screen ↗</a>
         </div>
-        <div class="breathing">
-          <div class="orb"><strong aria-live="polite">Breathe in</strong><i aria-hidden="true"></i><span>0:20</span></div>
-          <b>Do you really need to unlock?</b>
-          <button type="button" hidden>Try a 20-second pause</button>
+        <div class="breathing vignette">
+          <strong aria-live="polite">Breathe in</strong>
+          <div class="orb">
+            <button type="button" aria-label="Try a 20-second pause" hidden></button>
+            <span>0:20</span>
+          </div>
+          <div class="app-strip"><img alt="" src="crt/icons/youtube.svg">YouTube<em>⊘ &nbsp;Blocked</em></div>
         </div>
       </article>
       <article class="work">
@@ -158,28 +161,44 @@
     <article>
       <small>Daily timeline</small><h2>See your day unfold.</h2>
       <p>Check where your screen time falls across the day, which rules are active and what’s coming up next.</p>
-      <div class="timeline" role="group" aria-label="Example day with sleep until 9 AM and several short periods of app use during the day.">
-        <div><span>Sleep</span><span>Day</span></div>
-        <div class="usage"><i></i><i></i><i></i><i></i><i></i></div>
-        <div><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>00:00</span></div>
+      <div class="day-scene vignette">
+        <div class="chart">
+          <div class="chart-title">Your day <span>Today</span></div>
+          <div class="track">
+            <div class="sky" aria-hidden="true"><i>☾</i><i>☀</i><i>☾</i></div>
+            <div class="events" aria-hidden="true">
+              <i style="left:24%"></i><i style="left:27%"></i><i style="left:36%"></i>
+              <i style="left:39%"></i><i style="left:42%"></i><i style="left:57%"></i>
+            </div>
+            <output for="hour">14:20</output>
+            <input id="hour" aria-label="Explore the example day by minute" type="range" min="0" max="1439" value="860">
+          </div>
+          <div class="ticks" aria-hidden="true"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span></div>
+        </div>
       </div>
-      <label for="hour">Explore the day</label> <output for="hour">14:00</output>
-      <input id="hour" type="range" min="0" max="23" value="14">
       <a class="link" href="assets/day.webp">See the timeline on Mac ↗</a>
     </article>
   </section>
   <section class="wrap duo extras" aria-label="Protection and widgets · Examples">
-    <article class="panel strict">
-      <small>Strict protection</small>
-      <h2>Not now.</h2><strong>22:23</strong>
-      <button class="try" id="locked">Try opening YouTube</button>
-      <output id="blocked">Bedtime · Strict</output>
+    <article class="strict vignette" aria-label="Strict protection example">
+      <svg class="padlock" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3" stroke-width="2.5"/><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M4 9h16v13H4z M11 16v3h2v-3a2 2 0 1 0-2 0"/></svg>
+      <h2>Not now.</h2>
+      <strong>22:23</strong>
+      <button class="app-strip" id="locked" aria-label="Try opening YouTube under strict protection"><img alt="" src="crt/icons/youtube.svg">YouTube<em><svg class="padlock" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3" stroke-width="2.5"/><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M4 9h16v13H4z M11 16v3h2v-3a2 2 0 1 0-2 0"/></svg><span id="blocked" aria-live="polite">Strict</span> ›</em></button>
     </article>
-    <article class="panel widget">
-      <small>Widgets &amp; menu bar</small>
-      <h2>At a glance.</h2>
-      <div class="mini"><span>Focus</span> <b id="remaining">25 min</b></div>
-      <button class="try" id="device">Show Mac menu bar</button>
+    <article class="widget vignette" aria-label="Widget and menu bar preview">
+      <div class="menu-preview"><img src="../assets/apps/blackscreen.webp" alt="">BlackScreen <b id="menu-time">25:00</b>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9Q12 0 22 9M5 13Q12 6 19 13M9 17Q12 14 15 17M12 20h.1"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+      </div>
+      <h2>Focus</h2>
+      <div class="widget-controls">
+        <div class="mini"><b id="remaining">25 min</b></div>
+        <button id="device" aria-label="Switch device preview, currently MacBook">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M1 20h22"/></svg>
+          <span>MacBook</span> ↔
+        </button>
+      </div>
     </article>
   </section>
   <section class="wrap" id="features">

@@ -107,6 +107,8 @@
   function showDuration(text) {
     dial.querySelector('strong').textContent = text;
     get('remaining').textContent = text;
+    get('menu-time').textContent = text.replace(' min', ':00');
+    document.querySelector('.mini').style.setProperty('--arc', parseInt(text,10)*6 + 'deg');
   }
   function setDial(value) {
     minutes = Math.max(5, Math.min(60, Math.round(value / 5) * 5));
@@ -187,27 +189,26 @@
     feedback(get('unlock'));
   };
   get('hour').oninput = function () {
-    const time = this.value.padStart(2,'0') + ':00';
-    this.setAttribute('aria-valuetext',time);
-    document.querySelector('output[for=hour]').textContent = time;
-    const timeline = document.querySelector('.timeline');
-    timeline.style.setProperty('--hour',this.value / 24 * 100 + '%');
-    const cursor = timeline.querySelector('.usage').getBoundingClientRect();
-    const x = cursor.left + cursor.width * this.value / 24;
-    timeline.querySelectorAll('i').forEach(bar => {
-      const r = bar.getBoundingClientRect();
-      bar.classList.toggle('active',x >= r.left && x <= r.right);
-    });
+    const value = Number(this.value);
+    const two = n => String(n).padStart(2, '0');
+    const time = two(Math.floor(value/60)) + ':' + two(value%60);
+    this.setAttribute('aria-valuetext', time);
+    this.parentNode.querySelector('output').textContent = time;
+    this.parentNode.style.setProperty('--cursor', value / 1440 * 100 + '%');
   };
   get('hour').oninput();
   get('locked').onclick = () => {
-    get('blocked').textContent = 'YouTube blocked · Strict protection';
+    get('blocked').textContent = 'Blocked';
+    feedback(document.querySelector('.strict > .padlock'));
     feedback(get('blocked'));
   };
   get('device').onclick = function () {
-    const mac = document.querySelector('.mini').classList.toggle('mac');
-    this.textContent = mac ? 'Show iPhone widget' : 'Show Mac menu bar';
-    document.querySelector('.mini span').textContent = mac ? 'BlackScreen' : 'Focus';
+    const phone = this.closest('.widget').classList.toggle('phone');
+    const name = phone ? 'iPhone' : 'MacBook';
+    this.querySelector('span').textContent = name;
+    this.setAttribute('aria-label','Switch device preview, currently ' + name);
+    this.querySelector('rect').setAttribute('width', phone ? 10 : 18);
+    this.querySelector('rect').setAttribute('x', phone ? 7 : 3);
     feedback(get('remaining'));
   };
 })();
