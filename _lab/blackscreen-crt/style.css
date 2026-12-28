@@ -1,0 +1,131 @@
+:root {
+  color-scheme: dark;
+  --bg: #090b0c;
+  --ink: #f5f5f1;
+  --muted: #a9aeaa;
+  --sage: #b2c8b3;
+  --rule: #59665d;
+  --space: clamp(20px,6vw,104px);
+  --radius: 25%;
+  font: 100%/1.5 system-ui,sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+* {box-sizing:border-box}
+body {margin:auto; max-width:1512px; padding:0 var(--space); overflow-x:clip}
+a {color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+a:hover {color:var(--sage)}
+a:active {opacity:.8}
+:focus-visible {outline:3px solid var(--sage);outline-offset:5px}
+header,nav,.brand,h2 {display:flex;align-items:center}
+header {justify-content:space-between;flex-wrap:wrap;padding:clamp(14px,2vw,32px) 0;gap:0 20px}
+.brand {font-weight:700;font-size:clamp(1.05rem,1.65vw,1.55rem);letter-spacing:-.05em;gap:.55em}
+nav {gap:3vw;font-weight:550}
+#hero {display:grid;grid-template-columns:52% 48%;align-items:center;min-height:clamp(540px,calc(100svh - 220px),850px);padding:5vw 0 7vw}
+.copy {z-index:1}
+h1,h2,p {margin:0}
+h1 {font-size:clamp(2rem,7.35vw,7.1rem);letter-spacing:-.075em;line-height:1.08;overflow-wrap:anywhere}
+.copy p {font-size:clamp(1.18rem,2vw,1.9rem);line-height:1.4;max-width:23em;letter-spacing:-.028em;margin:1em 0 1.65em;text-wrap:pretty}
+.cta {border:2px solid var(--sage);border-radius:12px;padding:.68em 1.35em;font-size:clamp(1rem,1.4vw,1.32rem);font-weight:650}
+.cta:hover {background:var(--sage);color:var(--bg)}
+.art {position:relative;isolation:isolate;display:grid;place-items:center}
+.art::before,.signal::before {content:"";position:absolute;background:radial-gradient(circle,#deffdc 0 8%,transparent 15%) 0 0 / 4% 4%}
+.art::before {inset:-14% -13% -17% -44%;background-size:2.4% 3.8%;opacity:.9;mask-image:linear-gradient(145deg,transparent 32%,#000 69%),radial-gradient(ellipse,#000 55%,transparent 74%);mask-composite:intersect}
+.screen {width:83%;aspect-ratio:1;position:relative;overflow:hidden;border-radius:var(--radius);
+ background:linear-gradient(165deg,#21312a,#060b09 38%,#020504 85%);
+ box-shadow:0 -5px 35px #afe9b423,0 18px 34px #0008}
+.screen::after {content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(155deg,#d9ffdd18,transparent 31%),url(grain.svg);background-blend-mode:soft-light;mix-blend-mode:screen;opacity:.13}
+.screen::before {content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;
+ box-shadow:inset 0 3px 2px #e3ffe2,inset 0 7px 12px #baffb74a,inset 0 0 0 2px #adccb54d,inset 0 -7px 18px #0009}
+.signal {position:absolute;inset:0;background:linear-gradient(#0b190f55,#213c2b 73%,#798f77)}
+.signal::before {inset:0;filter:drop-shadow(0 0 3px #8fff91);opacity:.85}
+.signal::after {content:"";position:absolute;inset:0;background:url(grain.svg);filter:contrast(5);mask-image:linear-gradient(transparent 46%,black);opacity:.85}
+.apps {position:absolute;z-index:1;inset:15%;display:grid;grid-template-columns:repeat(3,1fr);gap:10%;filter:saturate(.79)}
+.apps span {display:grid;place-items:center;border-radius:24%;background:var(--tile);box-shadow:0 5px 12px #0008,inset 0 1px 2px #ffffff57}
+.apps img {width:68%;filter:invert(1)}
+.instagram {--tile:radial-gradient(circle at 22% 105%,#ffde65,#fc473b 37%,#bd258f 65%,#5157d8)}
+.youtube {--tile:#ed1414}
+.snapchat {--tile:#fff400}
+.snapchat img {filter:invert(1) drop-shadow(0 0 2px black)}
+.facebook {--tile:#156aea}
+.tiktok {--tile:#090909}
+.tiktok img {filter:invert(1) drop-shadow(-2px -1px cyan) drop-shadow(2px 1px #ff1659)}
+.reddit {--tile:#fa5209}
+.discord {--tile:#5865f2}
+.twitch {--tile:#843cea}
+.pinterest {--tile:#d30023}
+#features {display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);padding:2.5rem 0 5rem}
+article {padding:0 10%}
+article+article {border-left:1px solid var(--rule)}
+h2 {justify-content:center;gap:.7em;font-size:clamp(1.35rem,2vw,1.9rem);letter-spacing:-.04em}
+h2 svg {width:1.35em;fill:none;stroke:var(--sage);stroke-width:1.7;stroke-linejoin:round}
+article p {color:var(--muted);max-width:38ch;margin:1.2em auto 0;font-size:1.125rem;text-align:center}
+@media(max-width:46rem){
+  nav {gap:1.5rem;font-size:.95rem}
+  #hero,#features {grid-template-columns:100%}
+  #hero {gap:3rem;padding:2rem 0 3.5rem}
+  h1 {font-size:14vw}
+  .screen {width:min(72%,320px)}
+  .art::before {inset:-10% -6% -14%;mask-image:radial-gradient(ellipse,#000 39%,transparent 73%)}
+  #features {gap:2rem}
+  article {padding:0}
+  article+article {border:0;border-top:1px solid var(--rule);padding-top:2rem}
+}
+/* The housing never scales. Only its phosphor layers collapse. */
+.beam,.dot {
+  position:absolute;
+  inset:0;
+  margin:auto;
+  opacity:0;
+  background:#f5fff3;
+  border-radius:100%;
+  box-shadow:0 0 7px 2px #c5ffbb99,0 0 22px 4px #a0ff9555;
+}
+.beam {width:98%;height:3px}
+.dot {width:2.4%;height:2.4%}
+:is([data-frame="line"],[data-frame="dot"]) .signal {display:none}
+[data-frame="line"] .beam,[data-frame="dot"] .dot {opacity:1}
+[data-frame="dot"] .art::before {opacity:.33}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-frame="intro"] {
+    --close:800ms;
+    --shrink:calc(var(--close) + 340ms);
+    --afterglow:calc(var(--shrink) + 300ms);
+  }
+  [data-frame="intro"] .signal {
+    animation:collapse 340ms cubic-bezier(.33,.86,.67,1) var(--close) forwards;
+  }
+  [data-frame="intro"] .beam {
+    animation:ignite 70ms linear calc(var(--shrink) - 70ms) forwards,
+              contract 300ms cubic-bezier(.33,.73,.67,1) var(--shrink) forwards;
+  }
+  [data-frame="intro"] .dot {
+    animation:phosphor 640ms ease-out calc(var(--afterglow) - 80ms) forwards;
+  }
+  [data-frame="intro"] .art::before {
+    animation:settle 1200ms ease-out var(--close) forwards;
+  }
+}
+@keyframes collapse {
+  from {transform:scaleY(1);opacity:1}
+  98% {transform:scaleY(.009);opacity:1}
+  to {transform:scaleY(0);opacity:0}
+}
+@keyframes ignite {to {opacity:1}}
+@keyframes contract {
+  from {transform:scaleX(1);opacity:1}
+  97% {opacity:1}
+  to {transform:scaleX(.008);opacity:0}
+}
+@keyframes phosphor {
+  from {opacity:0;transform:scale(.45)}
+  12.5% {opacity:1;transform:scale(1.38)}
+  to {opacity:1;transform:scale(1)}
+}
+@keyframes settle {to {opacity:.33}}
+@media (prefers-reduced-motion: reduce) {
+  [data-frame="intro"] .signal {display:none}
+  [data-frame="intro"] .dot {opacity:1}
+  [data-frame="intro"] .art::before {opacity:.33}
+}

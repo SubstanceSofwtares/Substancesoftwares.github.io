@@ -1,0 +1,74 @@
+(() => {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const examples = document.querySelector("#examples");
+  const ring = examples.querySelector(".orb");
+  const phase = ring.querySelector("strong");
+  const timer = ring.querySelector("span");
+  const button = examples.querySelector("button");
+  const phases = ["Breathe in", "Hold", "Breathe out", "Hold"];
+  const initial = button.textContent;
+  let interval;
+
+  function reset(completed = false) {
+    clearInterval(interval);
+    interval = undefined;
+    delete ring.dataset.step;
+    phase.textContent = completed ? "Well done" : phases[0];
+    timer.textContent = completed ? "0:00" : "0:20";
+    button.textContent = completed ? "Try again" : initial;
+  }
+
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    if (interval !== undefined) return reset();
+    const start = performance.now();
+    button.textContent = "Stop the pause";
+    function tick() {
+      const elapsed = Math.floor((performance.now() - start) / 1000);
+      if (elapsed >= 20) return reset(true);
+      const step = Math.floor(elapsed / 5);
+      if (ring.dataset.step !== String(step)) {
+        ring.dataset.step = step;
+        ring.style.setProperty("--offset", step * 100 + "%");
+        phase.textContent = phases[step];
+      }
+      timer.textContent = "0:" + String(20 - elapsed).padStart(2, "0");
+    }
+    interval = setInterval(tick, 250);
+    tick();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && interval !== undefined) reset();
+  });
+  const active = new Set();
+  function reveal(scene) {
+    if (reduced.matches || !Element.prototype.animate) return;
+    const items = scene.querySelectorAll(".shared, .devices > div, article > div, .settings > div, .gallery .rule, .timeline");
+    [...items].filter(item => item.offsetWidth).forEach((item, index) => {
+      const effect = item.animate([
+        { opacity: .3, transform: "translateY(14px)" },
+        { opacity: 1, transform: "translateY(0)" }
+      ], { duration: 480, delay: index * 75, fill: "backwards", easing: "cubic-bezier(.22,1,.36,1)" });
+      active.add(effect);
+      effect.oncancel = effect.onfinish = () => active.delete(effect);
+    });
+  }
+  reduced.addEventListener("change", () => active.forEach(effect => effect.cancel()));
+  examples.addEventListener("change", () => {
+    reset();
+    reveal(examples);
+  });
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        reveal(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+    document.querySelectorAll("#sync, #examples, #breaks, .gallery").forEach(scene => observer.observe(scene));
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting && interval !== undefined) reset();
+    }).observe(ring);
+  }
+})();
