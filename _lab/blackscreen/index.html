@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BlackScreen · Design preview</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<nav aria-label="Design preview" lang="fr"><strong>Maquettes · Captures de test</strong><a href="?view=base">Structure</a><a href="?view=a">A · Lac</a><a href="?view=b">B · Pause</a><a href="?view=c">C · Règles</a></nav>
+<script>
+  const requested = new URLSearchParams(location.search).get("view");
+  document.body.className = ["base", "a", "b", "c"].includes(requested) ? requested : "a";
+  document.querySelector('[href="?view=' + document.body.className + '"]').setAttribute("aria-current", "page");
+</script>
+<header><a href="../../index.html#apps"><img src="../../dmgpress/assets/studio.svg" width="30" height="27" alt="">SubstanceSoftwares</a><a href="../../support.html">Support ↗</a></header>
+<main>
+<section class="hero">
+<div class="copy">
+<div class="brand"><img src="../../assets/apps/blackscreen.webp" width="42" height="42" alt="">BlackScreen</div>
+<h1 class="lake">A little space<br>to <em>focus.</em></h1>
+<h1 class="breath">Before you tap,<br><em>take a breath.</em></h1>
+<h1 class="rule">Your apps.<br><em>Your rules.</em></h1>
+<p>Pause before opening a distracting app on iPhone. Set aside time for focused work on Mac.</p>
+<a class="cta" href="#screens">Explore BlackScreen <span>↓</span></a>
+</div>
+<div class="stage" aria-hidden="true">
+<div class="orbit"></div>
+<img class="desktop" src="optimized/focus.webp" alt="">
+<img class="desktop list" src="optimized/rules.webp" alt="">
+<img class="phone" src="optimized/pause.webp" alt="">
+</div>
+</section>
+<section id="screens">
+<h2>Inside BlackScreen</h2>
+<p>Test captures · Interface shown in French. Select an image for a closer look.</p>
+<div class="gallery">
+<article><h3>iOS · Pause</h3><p>Take a breath during a short countdown before deciding whether to continue.</p><a href="optimized/pause.webp"><img src="optimized/pause.webp" alt="iPhone countdown showing 29 seconds remaining and an option to stop."></a></article>
+<article><h3>macOS · Focus</h3><p>Pick the apps to block and set a timer for your session.</p><a href="optimized/focus.webp"><img src="optimized/focus.webp" alt="Focus timer set to 25 minutes with app and blocking controls."></a></article>
+<article><h3>macOS · Rules</h3><p>Check which rules are active and which groups of apps they cover.</p><a href="optimized/rules.webp"><img src="optimized/rules.webp" alt="Active evening and work rules above an inactive weekend rule."></a></article>
+</div></section>
+</main>
+</body></html>
