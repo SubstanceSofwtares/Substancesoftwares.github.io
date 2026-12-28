@@ -28,36 +28,38 @@
 
   const examples = document.querySelector("#examples");
   const ring = examples.querySelector(".orb");
-  const phase = ring.querySelector("strong");
+  const phase = examples.querySelector(".breathing strong");
   const timer = ring.querySelector("span");
   const button = examples.querySelector("button");
   const phases = ["Breathe in", "Hold", "Breathe out", "Hold"];
-  const initial = button.textContent;
+  const initial = button.getAttribute("aria-label");
   let interval;
 
   function reset(completed = false) {
     clearInterval(interval);
     interval = undefined;
     delete ring.dataset.step;
+    ring.style.removeProperty("--turn");
     phase.textContent = completed ? "Well done" : phases[0];
     timer.textContent = completed ? "0:00" : "0:20";
-    button.textContent = completed ? "Try again" : initial;
+    button.setAttribute("aria-label", completed ? "Try again" : initial);
   }
 
   button.hidden = false;
   button.addEventListener("click", () => {
     if (interval !== undefined) return reset();
     const start = performance.now();
-    button.textContent = "Stop the pause";
+    button.setAttribute("aria-label","Stop the pause");
     function tick() {
       const elapsed = Math.floor((performance.now() - start) / 1000);
       if (elapsed >= 20) return reset(true);
       const step = Math.floor(elapsed / 5);
       if (ring.dataset.step !== String(step)) {
         ring.dataset.step = step;
-        ring.style.setProperty("--offset", step * 100 + "%");
+
         phase.textContent = phases[step];
       }
+      if (!reduced.matches) ring.style.setProperty("--turn", elapsed * 18 + "deg");
       timer.textContent = "0:" + String(20 - elapsed).padStart(2, "0");
     }
     interval = setInterval(tick, 250);
@@ -69,7 +71,7 @@
   const active = new Set();
   function reveal(scene) {
     if (reduced.matches || !Element.prototype.animate) return;
-    const items = scene.querySelectorAll(".shared, .devices > div, article > div, .settings > div, .gallery .rule, .timeline");
+    const items = scene.querySelectorAll(".shared, .devices > div, article > div, .settings > div, .gallery .rule, .day-scene");
     [...items].filter(item => item.offsetWidth).forEach((item, index) => {
       const effect = item.animate([
         { opacity: .3, transform: "translateY(14px)" },
