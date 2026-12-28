@@ -9,6 +9,8 @@
   <link rel="icon" href="../assets/apps/blackscreen.webp">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="crt/intro.css">
+  <link rel="stylesheet" href="scenes.css?v=scenes1">
+  <script defer src="scenes.js?v=scenes1"></script>
   <script defer src="experience.js?v=crt-replay1"></script>
 </head>
 <body id="top">
@@ -64,8 +66,27 @@
         <div><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 19h2"/></svg>iPhone</b>iOS</div>
         <div><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>Mac</b>macOS</div>
       </div>
+      <button class="try" id="sync-demo">Try syncing Bedtime</button><br>
       <a class="link" href="#sharing">What stays on each device? ↓</a>
     </figure>
+  </section>
+  <section class="wrap lab" aria-labelledby="limits-title">
+    <small>Interactive examples · Changes stay on this page</small>
+    <h2 id="limits-title">One limit for the whole group.</h2>
+    <div class="duo">
+      <div class="panel" id="social">
+        <h3>Social</h3>
+        <label><input type="checkbox" checked><img src="crt/icons/youtube.svg" alt="">YouTube</label>
+        <label><input type="checkbox" checked><img src="crt/icons/instagram.svg" alt="">Instagram</label>
+        <label><input type="checkbox"><img src="crt/icons/tiktok.svg" alt="">TikTok</label>
+      </div>
+      <div class="panel" id="budget">
+        <div id="selection" aria-hidden="true"></div>
+        <label for="limit">Daily limit</label>
+        <output for="limit">30 min</output>
+        <input type="range" id="limit" min="5" max="60" step="5" value="30">
+      </div>
+    </div>
   </section>
   <section class="wrap examples" id="examples" aria-label="Simplified app examples">
     <fieldset>
@@ -89,17 +110,29 @@
           <p>Block distractions only while you’re at the office during work hours. When you leave, the rule steps aside.</p>
           <a class="link" href="assets/rules.webp">See rules on Mac ↗</a>
         </div>
-        <div class="rule office"><strong>Work</strong><span>Group <b>Distractions</b></span><span>Moment <b>Work hours</b></span><span>Condition <b>At work</b></span></div>
+        <div class="rule office"><strong>Work</strong><span>Group <b>Distractions</b></span><span>Moment <b>Work hours</b></span><span>Condition <b>At work</b></span><button class="try" id="office" aria-pressed="true">At the office · On</button></div>
       </article>
       <article class="night">
         <div><small>Before a workday</small><h2>Make room for sleep.</h2>
           <p>Put social apps away before bed when you have work tomorrow. Keep evenings before a day off flexible.</p>
           <a class="link" href="assets/block-strict.webp">See strict protection on iPhone ↗</a>
         </div>
-        <div class="rule sleep"><strong>Bedtime</strong><span>Group <b>Social apps</b></span><span>Moment <b>Before bed</b></span><span>Condition <b>Work tomorrow</b></span></div>
+        <div class="rule sleep"><strong>Bedtime</strong><span>Group <b>Social apps</b></span><span>Moment <b>Before bed</b></span><span>Condition <b>Work tomorrow</b></span>
+          <label for="bed">Bedtime</label><output for="bed">10 PM – 7 AM</output>
+          <input type="range" id="bed" min="19" max="24" value="22"></div>
       </article>
     </fieldset>
     <p class="note">Illustrative examples. Links open test screenshots in French or English.</p>
+  </section>
+  <section class="wrap lake" id="focus">
+    <div><small>Focus session · Demo</small><h2>Make room for focus.</h2>
+      <p>Turn the dial to choose how long to pause distractions.</p>
+      <a class="link" href="assets/focus.webp">See Focus on Mac ↗</a>
+    </div>
+    <div class="console">
+      <div id="dial" role="slider" tabindex="0" aria-label="Focus duration in minutes" aria-valuemin="5" aria-valuemax="60" aria-valuenow="25"><strong>25 min</strong><i aria-hidden="true"></i></div>
+      <button class="try" id="start">Start preview</button>
+    </div>
   </section>
   <section class="wrap split" id="breaks">
     <div>
@@ -109,28 +142,44 @@
       <a class="link" href="assets/break.webp">See a break on iPhone ↗</a>
     </div>
     <div class="settings">
-      <b>Long-session breaks</b>
+      <b>Long-session breaks</b><progress id="rest" max="30" value="0" aria-label="Break progress"></progress>
       <div>Pause after <strong>20 min</strong></div>
       <div>First break <strong>30 s</strong></div>
-      <div>Each next break <strong>+15 s</strong></div>
+      <div>Each next break <strong>+15 s</strong></div><button class="try" id="take">Try a 30-second break</button>
     </div>
   </section>
   <section class="wrap gallery" aria-label="Goals and insights">
     <article>
       <small>Goals</small><h2>Your priorities first.</h2>
       <p>Choose one goal or combine several. You decide whether any one is enough or all are required.</p>
-      <div class="rule goals"><strong>Morning routine</strong><span>Learning app <b>1 / 1 min</b></span><span>Meditation <b>0 / 4 min</b></span></div>
+      <div class="rule goals"><strong>Morning routine</strong><span>Learning app <b>1 / 1 min</b></span><span>Meditation <b id="minutes">0 / 4 min</b></span><button class="try" id="goal">Complete sample goal</button><output id="unlock">App locked</output></div>
       <a class="link" href="assets/block-goal.webp">See goals on iPhone ↗</a>
     </article>
     <article>
       <small>Daily timeline</small><h2>See your day unfold.</h2>
       <p>Check where your screen time falls across the day, which rules are active and what’s coming up next.</p>
-      <div class="timeline" role="img" aria-label="Example day with sleep until 9 AM and several short periods of app use during the day.">
+      <div class="timeline" role="group" aria-label="Example day with sleep until 9 AM and several short periods of app use during the day.">
         <div><span>Sleep</span><span>Day</span></div>
         <div class="usage"><i></i><i></i><i></i><i></i><i></i></div>
         <div><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>00:00</span></div>
       </div>
+      <label for="hour">Explore the day</label> <output for="hour">14:00</output>
+      <input id="hour" type="range" min="0" max="23" value="14">
       <a class="link" href="assets/day.webp">See the timeline on Mac ↗</a>
+    </article>
+  </section>
+  <section class="wrap duo extras" aria-label="Protection and widgets · Examples">
+    <article class="panel strict">
+      <small>Strict protection</small>
+      <h2>Not now.</h2><strong>22:23</strong>
+      <button class="try" id="locked">Try opening YouTube</button>
+      <output id="blocked">Bedtime · Strict</output>
+    </article>
+    <article class="panel widget">
+      <small>Widgets &amp; menu bar</small>
+      <h2>At a glance.</h2>
+      <div class="mini"><span>Focus</span> <b id="remaining">25 min</b></div>
+      <button class="try" id="device">Show Mac menu bar</button>
     </article>
   </section>
   <section class="wrap" id="features">
