@@ -13,3 +13,6 @@ Open blackscreen/index.html directly. Run node _lab/blackscreen/page-check.mjs f
 
 ## 2026-12-28 · Revision after owner feedback
 Replaced the full-bleed illustration and scaled screenshots with simplified app views. Lead with shared configuration on phones. Owner clarified that the short pre-unlock breath is about noticing intent, independent of habits or a longer session break. Local review only, no publication. Gate 2 remains open. Use outputs/ui for this revision.
+
+## 2026-12-28 · Integrated local candidate
+Owner requested the approved simplified direction in the actual site. Applied the recommended lift variant and a user-triggered breathing example. No external publication. Start from the home shelf at /#blackscreen. The deployable static snapshot is in outputs/in-situ/public relative to workspace root. Serve that folder with python3 -m http.server 8765 --bind 127.0.0.1. Static site, no build. Restore pre-integration state by reverting the integrated candidate commit (parent e6e710e). Gate 3 pending.

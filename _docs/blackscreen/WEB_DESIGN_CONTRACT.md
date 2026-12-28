@@ -18,3 +18,5 @@ Context hero → morning/work/night examples → iCloud → progressive pauses �
 
 ## Simplified interface · current
 Reflect SyncConfigurationIllustration, RuleRowCard and UnlockDelayRing from the app. A sample shared schedule branches to iPhone and Mac. Apps and permissions remain local. The breathing guide is an illustrative instant before unlocking. Goals and long-session breaks have separate sections. Keep English summaries and direct links to original test screens.
+
+The studio now uses a full-width BlackScreen link after DMG Press. Mobile preserves the moon below the button. The product page keeps the approved hierarchy and gallery links.

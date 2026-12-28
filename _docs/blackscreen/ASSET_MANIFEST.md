@@ -26,3 +26,5 @@ Class B. Reuses focus, restore, rules and pause from above at original WebP size
 Class A: CSS gradients and pause rings. No class C media.
 
 Current revision: class A HTML/CSS and inline device icons illustrate product states using the existing three class B rule backgrounds. Example values are illustrative. Full UI images remain separate links.
+
+Integration uses the existing night artwork on the home shelf. No additional image files or third-party assets. The optional breathing experience uses local CSS and JS.

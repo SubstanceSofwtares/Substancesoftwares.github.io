@@ -61,11 +61,11 @@ const controls = `
   new ResizeObserver(([entry])=>document.body.style.setProperty("--bar",entry.target.offsetHeight+"px")).observe(document.querySelector("aside"));
   document.querySelector("fieldset").addEventListener("change",()=>play(document.querySelector("#examples")));
   picker.addEventListener("change", replay);
-  document.querySelector("button").addEventListener("click",replay);
+  document.querySelector("aside button").addEventListener("click",replay);
   reduced.addEventListener("change", replay);
   replay();
 </script>`;
-const preview = page.replace(/(src|href)="(?!#)/g, '$1="' + base + '/')
+const preview = page.replace('  <script defer src="experience.js"></script>', '').replace(/(src|href)="(?!#)/g, '$1="' + base + '/')
   .replace("<head>", '<head><meta name="robots" content="noindex">')
   .replace("<header", controls.split("<script>")[0] + "<header")
   .replace("</body>", "<script>" + controls.split("<script>")[1] + "</body>");

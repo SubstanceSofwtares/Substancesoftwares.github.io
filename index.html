@@ -92,7 +92,7 @@ h1 { margin: 0; font-size: clamp(3.2rem, 6.05vw, 6.15rem); line-height: 1.01; le
 }
   </style>
   <link rel="stylesheet" href="assets/studio-motion.css?v=20261213">
-  <link rel="stylesheet" href="assets/app-shelf.css?v=20261228-blackscreen">
+  <link rel="stylesheet" href="assets/app-shelf.css?v=20261228-blackscreen2">
   <script type="module" src="assets/studio-motion.js?v=20261213"></script>
 </head>
 <body>
@@ -168,7 +168,16 @@ h1 { margin: 0; font-size: clamp(3.2rem, 6.05vw, 6.15rem); line-height: 1.01; le
               </div>
             </a>
           </article>
-          <article class="app-card blackscreen" style="--enter-delay: 50ms" data-enter><img class="app-tile-icon" src="assets/apps/blackscreen.webp" width="48" height="48" alt="" loading="lazy"><h3><a href="./blackscreen/index.html">BlackScreen <span aria-hidden="true">↗</span></a></h3><p>Set app limits around your schedule, location and goals on iPhone and Mac.</p></article>
+          <article class="app-card blackscreen" id="blackscreen" data-enter>
+            <a href="./blackscreen/index.html" class="black-link">
+              <div>
+                <img class="app-tile-icon" src="assets/apps/blackscreen.webp" width="48" height="48" alt="" loading="lazy">
+                <h3>BlackScreen</h3>
+                <p>Set rules around your day and sync them across iPhone and Mac.</p>
+                <span>Explore BlackScreen <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
           <article class="app-card quitlab" style="--enter-delay: 110ms" data-enter><img class="app-tile-icon" src="assets/apps/quitlab.webp" width="48" height="48" alt="" loading="lazy"><h3>QuitLab</h3><p>Track smoking habits and make a plan to cut back gradually.</p></article>
           <article class="app-card rename" style="--enter-delay: 170ms" data-enter><img class="app-tile-icon" src="assets/apps/filerenamebar.webp" width="48" height="48" alt="" loading="lazy"><h3>FileRenameBar</h3><p>Rename files from the Mac menu bar.</p></article>
           <article class="app-card holistics" style="--enter-delay: 230ms" data-enter><span class="app-tile-icon app-glyph" aria-hidden="true">✳</span><h3>Holistics</h3><p>An iOS app for personal health.</p></article>

@@ -134,3 +134,44 @@ fieldset .pause { background: radial-gradient(ellipse at 75% 55%,#26372f,#101918
   .intro p, h1 { margin: 0; }
   .button { order: 2; justify-self: start; margin: 0; }
 }
+.breathing button {
+  display: block;
+  margin: 1rem auto 0;
+  padding: .7rem 1.25rem;
+  border-radius: 2rem;
+  border: none;
+  background: var(--accent);
+  color: var(--night);
+  cursor: pointer;
+  font-weight: 600;
+  font-family: inherit;
+  font-size: .96rem;
+  min-height: 44px;
+}
+.breathing button[hidden] { display: none; }
+.orb { background: none; isolation: isolate; }
+.orb::before {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  background: radial-gradient(circle,#9eb8a455,#9eb8a421 65%, transparent 71%);
+  z-index: -1;
+  transform: scale(.7);
+}
+.orb i { opacity: .8; }
+.orb[data-step] i { background-image: radial-gradient(circle,#748779 3px,transparent 3.5px); }
+.orb[data-step] i::before {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 25%;
+  transform: translateX(var(--offset));
+  background: radial-gradient(circle,#eefbee 3px,transparent 3.5px);
+}
+@media (prefers-reduced-motion:no-preference) {
+  label, .button { transition: background-color .2s, color .2s; }
+  .orb[data-step]::before { transition: transform 5s ease-in-out; }
+  .orb[data-step="0"]::before, .orb[data-step="1"]::before { transform: scale(1); }
+  .button span { transition: transform .2s; }
+  .button:is(:hover,:focus-visible) span { transform: translateY(3px); }
+}
