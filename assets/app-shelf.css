@@ -107,3 +107,7 @@
 @media (prefers-reduced-motion: reduce) {
   .sediments-link:is(:hover, :focus-visible) .sediments-card-art img, .press-link:is(:hover, :focus-visible) .press-card-art img, .app-card:not(.sediments-card, .press-card):hover::after { transform: none; }
 }
+
+.blackscreen h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 1.15rem; }
+.blackscreen h3 a:focus-visible::after { outline: 3px solid #36576a; outline-offset: -5px; }
+.blackscreen h3 a:hover { text-decoration: underline; }
