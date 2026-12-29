@@ -162,7 +162,11 @@
   };
   let pauseTimer;
   get('take').onclick = function () {
+    const panel = this.closest('.settings');
+    const title = get('break-title');
     const stop = () => {
+      panel.classList.remove('resting');
+      title.textContent = 'Long-session breaks';
       clearInterval(pauseTimer);
       pauseTimer = null;
       this.textContent = 'Try a 30-second break';
@@ -173,14 +177,19 @@
     }
     const began = performance.now();
     get('rest').value = 0;
+    panel.classList.add('resting');
+    title.textContent = 'Take a break · 30 s';
     this.textContent = 'Resume';
     pauseTimer = setInterval(() => {
       get('rest').value = (performance.now() - began) / 1000;
-      if (get('rest').value >= 30) stop();
+      const remaining = Math.ceil(30 - get('rest').value);
+      title.textContent = 'Take a break · ' + remaining + ' s';
+      if (remaining <= 0) stop();
     },250);
   };
   get('goal').onclick = function () {
     const done = this.dataset.done !== 'yes';
+    this.closest('.goals').classList.toggle('completed',done);
     this.dataset.done = done ? 'yes' : 'no';
     this.textContent = done ? 'Reset example' : 'Complete sample goal';
     get('minutes').textContent = done ? '4 / 4 min' : '0 / 4 min';
@@ -190,6 +199,8 @@
   };
   get('hour').oninput = function () {
     const value = Number(this.value);
+    const daylight = Math.max(0, Math.min(1, (value-360)/120, (1200-value)/120));
+    this.closest('.day-scene').style.setProperty('--darkness', 1-daylight);
     const two = n => String(n).padStart(2, '0');
     const time = two(Math.floor(value/60)) + ':' + two(value%60);
     this.setAttribute('aria-valuetext', time);
