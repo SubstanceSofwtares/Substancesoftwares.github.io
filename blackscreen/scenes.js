@@ -52,18 +52,39 @@
     }
   }
 
-  get('sync-demo').onclick = () => {
-    const path = document.querySelector('.branches');
-    const devices = document.querySelectorAll('.devices div');
-    trace(devices[0], devices[1]);
-    path.classList.remove('lit');
-    requestAnimationFrame(() => requestAnimationFrame(() => path.classList.add('lit')));
-    document.querySelectorAll('.devices div').forEach(device => {
-      device.classList.add('received');
-      device.lastChild.textContent = 'Bedtime ✓';
-    });
-    get('sync-demo').textContent = 'Replay sync';
-  };
+  const stage = document.querySelector('.sync-stage');
+  const replay = get('sync-demo');
+  function playSync() {
+    if (reduced.matches) return;
+    stage.classList.remove('sync-playing', 'sync-waiting');
+    void stage.offsetWidth; // Restart the CSS timeline even during a replay.
+    stage.classList.add('sync-playing');
+  }
+  replay.onclick = playSync;
+  function motionPreference() {
+    replay.hidden = reduced.matches;
+    if (reduced.matches) stage.classList.remove('sync-playing');
+  }
+  motionPreference();
+  reduced.addEventListener('change', motionPreference);
+  if ('IntersectionObserver' in window) {
+    let ready = true;
+    if (stage.getBoundingClientRect().top >= innerHeight) stage.classList.add('sync-waiting');
+    const syncObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) {
+          ready = true;
+          stage.classList.add('sync-waiting');
+          stage.classList.remove('sync-playing');
+        } else if (ready && entry.intersectionRatio >= 0.45) {
+          ready = false;
+          stage.classList.remove('sync-waiting');
+          playSync();
+        }
+      }
+    }, {threshold: [0, 0.45]});
+    syncObserver.observe(stage);
+  }
 
   function updateGroup() {
     const icons = Array.from(get('social').querySelectorAll('input:checked'), input => {
