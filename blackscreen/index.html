@@ -7,11 +7,12 @@
   <meta name="description" content="Set app limits around your work hours, location and goals. Share rules between iPhone and Mac with iCloud and take breaks after long stretches of screen time.">
   <meta name="theme-color" content="#0b181a">
   <link rel="icon" href="../assets/apps/blackscreen.webp">
-  <link rel="stylesheet" href="style.css?v=scenes2">
-  <link rel="stylesheet" href="crt/intro.css">
-  <link rel="stylesheet" href="scenes.css?v=scenes2">
-  <script defer src="scenes.js?v=scenes2"></script>
-  <script defer src="experience.js?v=scenes2"></script>
+  <link rel="stylesheet" href="style.css?v=flow1">
+  <link rel="stylesheet" href="crt/intro.css?v=flow1">
+  <link rel="stylesheet" href="scenes.css?v=flow1">
+  <link rel="stylesheet" href="presentation.css?v=flow1">
+  <script defer src="scenes.js?v=flow1"></script>
+  <script defer src="experience.js?v=flow1"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -23,9 +24,11 @@
 <div class="crt">
 <section class="wrap" id="hero" aria-labelledby="name">
 <div class="copy">
+<small class="platform">For iPhone and Mac</small>
 <h1 id="name">BlackScreen</h1>
 <p>Protect your focus and set boundaries around distracting apps.</p>
-<a class="cta" href="#features">Explore features</a>
+<a class="cta" href="#features">Explore features <span aria-hidden="true">↓</span></a>
+<button id="replay" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>Replay intro</button>
 </div>
 <div class="art" aria-hidden="true">
 <div class="screen">
@@ -46,17 +49,17 @@
 </div>
 </div>
 </section>
-<div class="topics wrap"><span><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="4"/><path d="M16 1v7m0 16v7M1 16h7m16 0h7"/></svg>Focus</span><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m2 10 14-7 14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7"/></svg>App limits</span></div>
+<div class="topics wrap"><a href="#focus"><span><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="4"/><path d="M16 1v7m0 16v7M1 16h7m16 0h7"/></svg>Focus</span></a><a href="#limits"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m2 10 14-7 14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7"/></svg>App limits</span></a></div>
 </div>
   <section class="intro wrap" id="sync">
     <div>
-      <div class="brand"><img src="../assets/apps/blackscreen.webp" width="46" height="46" alt="">BlackScreen</div>
-      <h2>The right block.<br><em>At the right time.</em></h2>
+      <small>iCloud sync</small>
+      <h2>One rule.<br><em>Two devices.</em></h2>
       <p>Sync your rules and schedules across <strong>iPhone and Mac</strong> with iCloud. Choose which apps to block on each device.</p>
       <a class="button" href="#examples">Explore the app <span aria-hidden="true">↓</span></a>
     </div>
     <figure class="pair">
-      <figcaption>Simplified view · iCloud sync</figcaption>
+      <figcaption>iCloud sync preview</figcaption>
       <div class="shared">
         <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a4.5 4.5 0 0 1-1-8.9A7 7 0 0 1 18.5 9 5 5 0 0 1 18 19Z"/></svg>Shared configuration</b>
         <div class="rule sleep"><strong>Bedtime</strong><span>10 PM – 7 AM</span></div>
@@ -70,9 +73,10 @@
       <a class="link" href="#sharing">What stays on each device? ↓</a>
     </figure>
   </section>
-  <section class="wrap lab" aria-labelledby="limits-title">
-    <small>Interactive examples · Changes stay on this page</small>
-    <h2 id="limits-title">One limit for the whole group.</h2>
+  <section id="limits" class="wrap lab" aria-labelledby="limits-title">
+    <small>App limits</small>
+    <h2 id="limits-title">One limit for the <em>whole group.</em></h2>
+    <p>Pick a few apps and set the time they share. Try it here without changing your settings.</p>
     <div class="duo">
       <div class="panel" id="social">
         <h3>Social</h3>
@@ -90,7 +94,7 @@
   </section>
   <section class="wrap examples" id="examples" aria-label="Simplified app examples">
     <fieldset>
-      <legend>Inside the app · Simplified views</legend>
+      <legend>Try a moment from your day</legend>
       <input type="radio" name="moment" id="pause" checked><label for="pause">Pause</label>
       <input type="radio" name="moment" id="work"><label for="work">At work</label>
       <input type="radio" name="moment" id="night"><label for="night">Bedtime</label>
@@ -113,7 +117,7 @@
           <p>Block distractions only while you’re at the office during work hours. When you leave, the rule steps aside.</p>
           <a class="link" href="assets/rules.webp">See rules on Mac ↗</a>
         </div>
-        <div class="rule office"><strong>Work</strong><span>Group <b>Distractions</b></span><span>Moment <b>Work hours</b></span><span>Condition <b>At work</b></span><button class="try" id="office" aria-pressed="true">At the office · On</button></div>
+        <div class="rule office"><strong>Work</strong><span>Group <b>Distractions</b></span><span>Moment <b>9 AM – 5 PM</b></span><span>Condition <b>At work</b></span><button class="try" id="office" aria-pressed="true">At the office · On</button></div>
       </article>
       <article class="night">
         <div><small>Before a workday</small><h2>Make room for sleep.</h2>
@@ -128,7 +132,7 @@
     <p class="note">Illustrative examples. Links open test screenshots in French or English.</p>
   </section>
   <section class="wrap lake" id="focus">
-    <div><small>Focus session · Demo</small><h2>Make room for focus.</h2>
+    <div><small>Focus session · Preview</small><h2>Make room<br> for <em>focus.</em></h2>
       <p>Turn the dial to choose how long to pause distractions.</p>
       <a class="link" href="assets/focus.webp">See Focus on Mac ↗</a>
     </div>
@@ -145,7 +149,8 @@
       <a class="link" href="assets/break.webp">See a break on iPhone ↗</a>
     </div>
     <div class="settings">
-      <b>Long-session breaks</b><progress id="rest" max="30" value="0" aria-label="Break progress"></progress>
+      <svg class="cup" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10h19v10a8 8 0 0 1-8 8h-3a8 8 0 0 1-8-8zM23 12h2a5 5 0 0 1 0 10h-2M9 6V3m6 3V1"/></svg>
+      <b id="break-title">Long-session breaks</b><progress id="rest" max="30" value="0" aria-label="Break progress"></progress>
       <div>Pause after <strong>20 min</strong></div>
       <div>First break <strong>30 s</strong></div>
       <div>Each next break <strong>+15 s</strong></div><button class="try" id="take">Try a 30-second break</button>
@@ -160,7 +165,7 @@
     </article>
     <article>
       <small>Daily timeline</small><h2>See your day unfold.</h2>
-      <p>Check where your screen time falls across the day, which rules are active and what’s coming up next.</p>
+      <p>Drag the time marker to explore a sample day. See how your app use fits around sleep.</p>
       <div class="day-scene vignette">
         <div class="chart">
           <div class="chart-title">Your day <span>Today</span></div>
@@ -180,12 +185,17 @@
     </article>
   </section>
   <section class="wrap duo extras" aria-label="Protection and widgets · Examples">
+    <div><small>Strict protection</small><h2>When the urge hits.</h2>
+    <p>Try opening YouTube while a strict rule is active and temporary access is off.</p>
     <article class="strict vignette" aria-label="Strict protection example">
       <svg class="padlock" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3" stroke-width="2.5"/><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M4 9h16v13H4z M11 16v3h2v-3a2 2 0 1 0-2 0"/></svg>
       <h2>Not now.</h2>
       <strong>22:23</strong>
       <button class="app-strip" id="locked" aria-label="Try opening YouTube under strict protection"><img alt="" src="crt/icons/youtube.svg">YouTube<em><svg class="padlock" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3" stroke-width="2.5"/><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M4 9h16v13H4z M11 16v3h2v-3a2 2 0 1 0-2 0"/></svg><span id="blocked" aria-live="polite">Strict</span> ›</em></button>
     </article>
+    </div>
+    <div><small>Widgets &amp; menu bar</small><h2>Check in at a glance.</h2>
+    <p>Switch between the iPhone widget and Mac menu bar to see your Focus timer.</p>
     <article class="widget vignette" aria-label="Widget and menu bar preview">
       <div class="menu-preview"><img src="../assets/apps/blackscreen.webp" alt="">BlackScreen <b id="menu-time">25:00</b>
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9Q12 0 22 9M5 13Q12 6 19 13M9 17Q12 14 15 17M12 20h.1"/></svg>
@@ -200,12 +210,13 @@
         </button>
       </div>
     </article>
+    </div>
   </section>
   <section class="wrap" id="features">
-    <small>Feature guide</small>
+    <div class="guide-title"><small>Feature guide</small>
     <h2>All features</h2>
-    <p>Availability depends on your device and permissions.</p>
-    <details id="sharing" open><summary>What syncs between iPhone and Mac?</summary>
+    <p>Availability depends on your device and permissions.</p></div>
+    <div class="guide-body"><details id="sharing" open><summary>What syncs between iPhone and Mac?</summary>
     <ul>
       <li><a class="link" href="assets/restore.webp">See iCloud setup on iPhone ↗</a></li>
       <li><b>Shared through iCloud</b> — Rules, schedules, groups, websites, block screens, protection settings, sleep check-ins, profile and setup progress.</li>
@@ -255,7 +266,9 @@
       <li>Use Apple Shortcuts to open your morning routine or check Screen Time access.</li>
       <li>Adjust notifications, language and time format. Review access settings and sync status when a feature needs attention.</li>
     </ul></details>
-    </section>
+    </div>
+  </section>
+
 </main>
 <footer class="wrap"><a href="../index.html#apps">← All apps</a><a href="../support.html">Support ↗</a><a href="#top">Back to top ↑</a></footer>
 </body>

@@ -4,6 +4,21 @@
   // Replay only after the entire icon has scrolled above the viewport.
   const art = document.querySelector(".crt .art");
   const screen = art?.querySelector(".screen");
+  const replayButton = document.querySelector('#replay');
+  function replay() {
+    if (reduced.matches) return;
+    for (const layer of art.getAnimations({subtree:true})) {
+      layer.currentTime = 0;
+      layer.play();
+    }
+  }
+  function updateReplay() {
+    replayButton.hidden = reduced.matches || !art?.getAnimations;
+  }
+  replayButton.addEventListener('click', replay);
+  reduced.addEventListener('change', updateReplay);
+  updateReplay();
+
   if (screen && art.getAnimations && "IntersectionObserver" in window) {
     const resetAfter = 4000;
     let leftAt = null;
@@ -14,11 +29,7 @@
           continue;
         }
         if (leftAt !== null && entry.time - leftAt >= resetAfter && !reduced.matches) {
-          // Rewind the CSS layers together, including the surrounding dots.
-          for (const animation of art.getAnimations({ subtree: true })) {
-            animation.currentTime = 0;
-            animation.play();
-          }
+          replay();
         }
         leftAt = null;
       }
