@@ -7,14 +7,16 @@
   <meta name="description" content="Set app limits around your work hours, location and goals. Share rules between iPhone and Mac with iCloud and take breaks after long stretches of screen time.">
   <meta name="theme-color" content="#0b181a">
   <link rel="icon" href="../assets/apps/blackscreen.webp">
-  <link rel="stylesheet" href="style.css?v=glide8">
-  <link rel="stylesheet" href="crt/intro.css?v=glide8">
-  <link rel="stylesheet" href="scenes.css?v=glide8">
-  <link rel="stylesheet" href="presentation.css?v=glide8">
-  <link rel="stylesheet" href="moments.css?v=glide8">
-  <script defer src="moments.js?v=glide8"></script>
-  <script defer src="scenes.js?v=glide8"></script>
-  <script defer src="experience.js?v=glide8"></script>
+  <link rel="stylesheet" href="style.css?v=film9">
+  <link rel="stylesheet" href="crt/intro.css?v=film9">
+  <link rel="stylesheet" href="scenes.css?v=film9">
+  <link rel="stylesheet" href="presentation.css?v=film9">
+  <link rel="stylesheet" href="moments.css?v=film9">
+  <script defer src="moments.js?v=film9"></script>
+  <script defer src="scenes.js?v=film9"></script>
+  <script defer src="experience.js?v=film9"></script>
+  <link rel="stylesheet" href="story.css?v=film9">
+  <script defer src="story.js?v=film9"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -26,10 +28,10 @@
 <div class="crt">
 <section class="wrap" id="hero" aria-labelledby="name">
 <div class="copy">
-<small class="platform">For iPhone and Mac</small>
+<img class="appmark" src="../assets/apps/blackscreen.webp" width="64" height="64" alt=""><small class="platform">For iPhone and Mac</small>
 <h1 id="name">BlackScreen</h1>
 <p>Protect your focus and set boundaries around distracting apps.</p>
-<a class="cta" href="#sync">Explore features <span aria-hidden="true">↓</span></a>
+<a class="cta" href="#timeline">Explore your day <span aria-hidden="true">↓</span></a>
 </div>
 <div class="art" aria-hidden="true">
 <div class="screen">
@@ -51,36 +53,123 @@
 </div>
 </section>
 <nav class="topics wrap" aria-label="Product tour">
+  <a href="#timeline"><span>Screen time</span></a>
+  <a href="#examples"><span>Rules</span></a>
   <a href="#sync"><span>Sync</span></a>
   <a href="#breaks"><span>Breaks</span></a>
-  <a href="#examples"><span>Rules</span></a>
   <a href="#focus"><span>Focus</span></a>
-  <a href="#timeline"><span>Screen time</span></a>
 </nav>
 </div>
+  <section class="wrap" id="timeline">
+    <small>Screen time · Daily timeline</small>
+    <h2>Your screen time, <em>app by app.</em></h2>
+    <p>Drag through a sample day on iPhone. Watch what happens at 2 PM.</p>
+    <div class="report">
+      <div class="day-scene vignette">
+        <div class="chart">
+          <div class="chart-title">Your day <span>Example</span></div>
+          <div class="track">
+            <div class="sky" aria-hidden="true"><i>☾</i><i>☀</i><i>☾</i></div>
+            <div class="events" aria-hidden="true">
+            </div>
+            <span class="now">16:00</span><output for="hour" hidden></output>
+            <input id="hour" aria-label="Explore the example day by minute" type="range" min="0" max="1439" value="960" aria-describedby="total">
+          </div>
+          <div class="ticks" aria-hidden="true"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span></div>
+        </div>
+      </div>
+      <div class="usage">
+        <small>Total by this time</small>
+        <strong id="total"></strong>
+        <div id="by-app"></div>
+      </div>
+    </div>
+    <a class="button" id="rewind" href="#recover">Recover those 30 min <span aria-hidden="true">↶</span></a>
+    <a class="link" href="assets/day.webp">See the timeline on Mac</a>
+  </section>
+  <section class="wrap chapter" id="recover">
+    <div>
+      <small>Work · 9 AM – 5 PM</small>
+      <h2>Open YouTube.<br><em>It’s blocked.</em></h2>
+      <p>It’s 2 PM again. This time, a work rule is active. Try opening YouTube on the phone.</p>
+      <a class="link" href="#examples">See how rules work ↓</a>
+    </div>
+    <div class="handset">
+      <div class="homescreen">
+        <time>14:00</time>
+        <div class="appgrid">
+          <span><i>✉</i>Mail</span><span><i>▤</i>Documents</span><span><i>14</i>Calendar</span>
+          <span><i>≡</i>Notes</span>
+          <button id="open-video"><i><img src="crt/icons/youtube.svg" alt=""></i>YouTube</button>
+          <span><i>✓</i>Tasks</span>
+        </div>
+      </div>
+      <div class="shield" hidden>
+        <img src="../assets/apps/blackscreen.webp" alt="" width="42">
+        <strong>Keep your time.</strong>
+        <span>Protection active</span>
+        <div>Breathe in</div>
+        <button id="close-video">Close YouTube</button>
+      </div>
+    </div>
+  </section>
+  <section class="wrap" id="examples">
+    <h2 id="rules-title">Three ways to <em>block.</em></h2>
+    <div class="chapter">
+      <div class="choices" role="group" aria-label="Rule examples">
+        <button aria-pressed="true" aria-controls="period">Time periods<span>Block at set hours</span></button>
+        <button aria-pressed="false" aria-controls="shared">Daily limit<span>Block when time’s up</span></button>
+        <button aria-pressed="false" aria-controls="first">Goals first<span>Complete a task to unlock</span></button>
+      </div>
+      <div class="cases">
+        <div id="period">
+          <strong>9 AM – 5 PM</strong>
+          <div class="scale"><input type="range" min="420" max="1140" value="840" id="work-hour" aria-label="Time of day"></div>
+          <div class="legend"><span>7 AM</span><span>1 PM</span><span>7 PM</span></div>
+          <div class="status"><img src="crt/icons/instagram.svg" alt="Instagram"><img src="crt/icons/youtube.svg" alt="YouTube"><img src="crt/icons/tiktok.svg" alt="TikTok"><output for="work-hour">14:00 · Blocked</output></div>
+          <a class="link" href="#moments">Try bedtime and work ↓</a>
+        </div>
+        <div id="shared" hidden>
+          <strong>1 h a day, shared</strong>
+          <div class="scale"><input type="range" min="0" max="60" value="60" id="spent" aria-label="Minutes used"></div>
+          <div class="legend"><span>Instagram · <b>40 min</b></span><span>TikTok · <b>20 min</b></span></div>
+          <div class="status"><img src="crt/icons/instagram.svg" alt="Instagram"><img src="crt/icons/tiktok.svg" alt="TikTok"><output for="spent">Blocked</output></div>
+          <a class="link" href="#limits">Choose apps and limits ↓</a>
+        </div>
+        <div id="first" hidden>
+          <strong>Learn first</strong>
+          <button aria-pressed="true"><img src="assets/lesson.svg" alt="">Language lesson</button>
+          <button aria-pressed="true"><img src="assets/yoga.svg" alt="">Stretching</button>
+          <button aria-pressed="false"><img src="assets/meditation.svg" alt="">Meditation</button>
+          <div class="status"><img src="crt/icons/youtube.svg" alt="YouTube"><output>2 of 3 · Blocked</output></div>
+          <a class="link" href="#goals">Try a morning routine ↓</a>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="intro wrap" id="sync">
     <div>
       <small>iOS · macOS · iCloud sync</small>
       <h2>One rule.<br><em>Two devices.</em></h2>
       <p>Sync your rules and schedules across <strong>iPhone and Mac</strong> with iCloud. Choose which apps to block on each device.</p>
-      <a class="button" href="#breaks">Explore the app <span aria-hidden="true">↓</span></a>
+      <a class="button" href="#breaks">Explore breaks <span aria-hidden="true">↓</span></a>
     </div>
     <figure class="pair">
       <figcaption>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a4.5 4.5 0 0 1-1-8.9A7 7 0 0 1 18.5 9 5 5 0 0 1 18 19Z"/></svg>
         iCloud sync preview
       </figcaption>
-      <div class="sync-stage" role="img" aria-label="Bedtime, 10 PM – 7 AM, shared between iPhone (iOS) and Mac (macOS).">
+      <div class="sync-stage" role="img" aria-label="Work, 9 AM – 5 PM, shared between iPhone (iOS) and Mac (macOS).">
         <div class="sync-mac">
           <div class="sync-screen">
-            <span class="sync-clock">22:00</span>
-            <div class="sync-rule"><strong>Bedtime</strong>10 PM – 7 AM</div>
+            <span class="sync-clock">09:00</span>
+            <div class="sync-rule"><strong>Work</strong>9 AM – 5 PM</div>
           </div>
         </div>
         <div class="sync-phone">
           <div class="sync-screen">
-            <span class="sync-clock">22:00</span>
-            <div class="sync-rule"><strong>Bedtime</strong>10 PM – 7 AM</div>
+            <span class="sync-clock">09:00</span>
+            <div class="sync-rule"><strong>Work</strong>9 AM – 5 PM</div>
           </div>
         </div>
         <svg class="sync-signal" viewBox="0 0 100 60" aria-hidden="true">
@@ -140,15 +229,39 @@
       <a class="link" href="assets/break.webp">See a break on iPhone</a>
     </details>
   </section>
-  <section id="examples" class="wrap story" aria-labelledby="rules-title">
-    <div class="lead">
-      <small>Contextual rules</small>
-      <h2 id="rules-title">Your day changes.<br><em>Your rules can follow.</em></h2>
-      <p>Choose the apps you want to put aside. Decide what brings them back.</p>
-      <nav class="rule-nav" aria-label="Rule types">
-        <a href="#moments">01 &nbsp; Moments</a><a href="#limits">02 &nbsp; Time limits</a><a href="#goals">03 &nbsp; Goals</a>
-      </nav>
+  <section class="wrap lake" id="focus">
+    <div><small>Focus session · Preview</small><h2>Make room<br> for <em>focus.</em></h2>
+      <p>Try a 25-minute Pomodoro session with distractions paused. Turn the dial to set your own pace.</p>
+      <a class="link" href="assets/focus.webp">See Focus on Mac</a>
     </div>
+    <div class="console">
+      <div id="dial" role="slider" tabindex="0" aria-label="Focus duration in minutes" aria-valuemin="1" aria-valuemax="120" aria-valuenow="25"><canvas aria-hidden="true"></canvas><span class="ripple" aria-hidden="true"></span>
+        <svg class="hit" aria-hidden="true"><circle cx="50%" cy="50%"/></svg><strong>25 min</strong><i aria-hidden="true"></i></div>
+      <button class="try" id="start">Start preview</button>
+    </div>
+  </section>
+  <section class="wrap split companion" aria-label="Focus widgets">
+    <div><small>Widgets &amp; menu bar</small><h2>Check in at a glance.</h2>
+    <p>Switch between the iPhone widget and Mac menu bar to see your Focus timer.</p>
+    </div>
+    <article class="widget vignette" aria-label="Widget and menu bar preview">
+      <div class="menu-preview"><img src="../assets/apps/blackscreen.webp" alt="">BlackScreen <b id="menu-time">25:00</b>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9Q12 0 22 9M5 13Q12 6 19 13M9 17Q12 14 15 17M12 20h.1"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+      </div>
+      <h2>Focus</h2>
+      <div class="widget-controls">
+        <div class="mini"><b id="remaining">25 min</b></div>
+        <button id="device" aria-label="Switch device preview, currently MacBook">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M1 20h22"/></svg>
+          <span>MacBook</span> ↔
+        </button>
+      </div>
+    </article>
+  </section>
+  <details class="deeper" id="settings-guide">
+    <summary class="wrap">Try more rule settings</summary>
+  <section id="conditions" class="wrap story">
     <div id="moments">
       <small>01 &nbsp; / &nbsp; Moments</small>
       <h2>When and where <em>it matters.</em></h2>
@@ -265,62 +378,7 @@
     </article>
     </div>
   </details>
-  <section class="wrap lake" id="focus">
-    <div><small>Focus session · Preview</small><h2>Make room<br> for <em>focus.</em></h2>
-      <p>Try a 25-minute Pomodoro session with distractions paused. Turn the dial to set your own pace.</p>
-      <a class="link" href="assets/focus.webp">See Focus on Mac</a>
-    </div>
-    <div class="console">
-      <div id="dial" role="slider" tabindex="0" aria-label="Focus duration in minutes" aria-valuemin="1" aria-valuemax="120" aria-valuenow="25"><canvas aria-hidden="true"></canvas><span class="ripple" aria-hidden="true"></span>
-        <svg class="hit" aria-hidden="true"><circle cx="50%" cy="50%"/></svg><strong>25 min</strong><i aria-hidden="true"></i></div>
-      <button class="try" id="start">Start preview</button>
-    </div>
-  </section>
-  <section class="wrap split companion" aria-label="Focus widgets">
-    <div><small>Widgets &amp; menu bar</small><h2>Check in at a glance.</h2>
-    <p>Switch between the iPhone widget and Mac menu bar to see your Focus timer.</p>
-    </div>
-    <article class="widget vignette" aria-label="Widget and menu bar preview">
-      <div class="menu-preview"><img src="../assets/apps/blackscreen.webp" alt="">BlackScreen <b id="menu-time">25:00</b>
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9Q12 0 22 9M5 13Q12 6 19 13M9 17Q12 14 15 17M12 20h.1"/></svg>
-        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
-      </div>
-      <h2>Focus</h2>
-      <div class="widget-controls">
-        <div class="mini"><b id="remaining">25 min</b></div>
-        <button id="device" aria-label="Switch device preview, currently MacBook">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M1 20h22"/></svg>
-          <span>MacBook</span> ↔
-        </button>
-      </div>
-    </article>
-  </section>
-  <section class="wrap" id="timeline">
-    <small>Screen time · Daily timeline</small>
-    <h2>See your day <em>unfold.</em></h2>
-    <p>See which apps took your time, and when. Tap a session or hold and drag through this sample day. Each device has its own report.</p>
-    <div class="report">
-      <div class="day-scene vignette">
-        <div class="chart">
-          <div class="chart-title">Your day <span>iPhone</span></div>
-          <div class="track">
-            <div class="sky" aria-hidden="true"><i>☾</i><i>☀</i><i>☾</i></div>
-            <div class="events" aria-hidden="true">
-            </div>
-            <span class="now">22:30</span><output for="hour" hidden></output>
-            <input id="hour" aria-label="Explore the example day by minute" type="range" min="0" max="1439" value="1350" aria-describedby="total">
-          </div>
-          <div class="ticks" aria-hidden="true"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span></div>
-        </div>
-      </div>
-      <div class="usage">
-        <small>Sample iPhone usage</small>
-        <strong id="total"></strong>
-        <div id="by-app"></div>
-      </div>
-    </div>
-      <a class="link" href="assets/day.webp">See the timeline on Mac</a>
-  </section>
+  </details>
   <section class="wrap" id="features">
     <div class="guide-title"><small>Feature guide</small>
     <h2>All features</h2>
@@ -378,6 +436,11 @@
     </div>
   </section>
 
+  <section class="signature wrap">
+    <img src="../assets/apps/blackscreen.webp" alt="" width="96">
+    <h2>BlackScreen</h2>
+    <p>For iPhone and Mac</p>
+  </section>
 </main>
 <footer class="wrap"><a href="../index.html#apps">← All apps</a><a href="../support.html">Support ↗</a><a href="#top">Back to top ↑</a></footer>
 </body>

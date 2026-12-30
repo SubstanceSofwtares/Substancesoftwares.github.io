@@ -83,7 +83,10 @@
 // A deep link into the guide should also reveal a previously closed answer.
 (() => {
   function revealAnswer(hash) {
-    if (hash === '#sharing') document.getElementById('sharing').open = true;
+    const target = document.getElementById(hash.slice(1));
+    for (let node = target; node; node = node.parentElement) {
+      if (node.tagName === 'DETAILS') node.open = true;
+    }
   }
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey ||

@@ -2,20 +2,20 @@ import { readFileSync, accessSync } from "node:fs";
 import assert from "node:assert/strict";
 const page = new URL("../../blackscreen/", import.meta.url);
 const html = readFileSync(new URL("index.html", page), "utf8");
-const css = ["style.css", "scenes.css", "presentation.css", "moments.css"].map(file => readFileSync(new URL(file, page), "utf8")).join("\n");
+const css = ["style.css", "scenes.css", "presentation.css", "moments.css", "story.css"].map(file => readFileSync(new URL(file, page), "utf8")).join("\n");
 for (const [, path] of (html + css).matchAll(/(?:src="|href="|url\()([^")]+)/g)) {
   if (path.startsWith("#")) assert(html.includes('id="' + path.slice(1) + '"'));
   else accessSync(new URL(path, page));
 }
 assert.match(css, /@media\s*\(prefers-reduced-motion:\s*no-preference\)[^{]*\{[^@]*html\s*\{\s*scroll-behavior:\s*smooth/);
-assert.equal(html.match(/<details/g).length, 12);
+assert.equal(html.match(/<details/g).length, 13);
 assert(!/pricing|subscription|student|[€$]|premium|plan\b/i.test(html));
-assert(readFileSync(new URL("../index.html", page), "utf8").includes('href="./blackscreen/index.html?v=glide8"'));
-assert(html.includes('href="crt/intro.css?v=glide8"') && html.indexOf('id="hero"') >= 0 && html.indexOf('id="hero"') < html.indexOf('id="sync"'));
+assert(readFileSync(new URL("../index.html", page), "utf8").includes('href="./blackscreen/index.html?v=film9"'));
+assert(html.includes('href="crt/intro.css?v=film9"') && html.indexOf('id="hero"') >= 0 && html.indexOf('id="hero"') < html.indexOf('id="sync"'));
 assert(html.includes("Take your time.") && !html.includes("Read before you scroll"));
-assert(html.indexOf('id="sync"') < html.indexOf('id="examples"'));
+assert(html.indexOf('id="examples"') < html.indexOf('id="sync"'));
 assert(html.includes("iOS") && html.includes("macOS"));
-const tour = ["sync","breaks","examples","moments","limits","goals","focus","timeline"];
+const tour = ["timeline","recover","examples","sync","breaks","focus","moments","limits","goals"];
 let previous = -1;
 for (const id of tour) {
   const section = html.indexOf('id="' + id + '"');
