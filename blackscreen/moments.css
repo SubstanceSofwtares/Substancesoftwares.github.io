@@ -16,15 +16,17 @@
 .film:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0d1416,transparent),url(assets/hills.webp) center bottom/cover;opacity:.5}
 .switcher,.steps,.transport,.rule-nav,.selection,#pick {display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
 .switcher {background:#080b0ec9;border:1px solid #ffffff24;border-radius:1.6rem;padding:.25rem;width:fit-content}
-.switcher button,.steps button,#play-film {border:0;background:none;font-size:.92rem;padding:.65rem .95rem;border-radius:2rem;font-weight:550}
+.switcher button,.steps span,#play-film {border:0;background:none;font-size:.92rem;padding:.65rem .95rem;border-radius:2rem;font-weight:550}
 .switcher [aria-pressed=true] {background:var(--accent);color:var(--night)}
 .film h3 {margin-top:2rem}
 .film[data-scene=desk] .watch-copy,.film[data-scene=watch] .desk-copy {display:none}
-.transport {margin-top:2rem;gap:.9rem}
-#play-film {width:44px;height:44px;padding:0;border:1px solid #ffffff54;font-size:1.32rem}
-.steps button {border-radius:0;color:#bdc7cb;padding:.6rem .25rem;border-bottom:2px solid #ffffff2a}
-.steps button[aria-pressed=true] {color:white;border-color:var(--accent)}
-.switcher button:hover,.steps button:hover,#play-film:hover {box-shadow:inset 0 0 0 1px var(--accent)}
+.transport {margin-top:2rem;gap:.9rem;min-height:48px}
+#play-film {width:40px;height:40px;padding:0;color:var(--accent);border:1px solid #ffffff38}
+#play-film:before {content:"";display:inline-block;width:4px;height:12px;border-inline:2px solid}
+#play-film.paused:before {width:0;height:0;border:6px solid transparent;border-left:10px solid;margin-right:-7px}
+.steps span {border-radius:0;color:#bdc7cb;padding:.6rem .25rem;border-bottom:2px solid #ffffff2a}
+.steps span[aria-current] {color:white;border-color:var(--accent)}
+.switcher button:hover,#play-film:hover {box-shadow:inset 0 0 0 1px var(--accent)}
 .caption {display:block;margin-top:1rem;font-size:.8rem;color:var(--muted)}
 .computer {position:relative;container-type:inline-size;margin:1rem 2% 1rem 0;aspect-ratio:1.56;border-radius:4% 4% 1% 1% / 6% 6% 1% 1%;background:linear-gradient(125deg,#bcc9cc,#3b474b 24%,#c2cacd 64%,#313a40);box-shadow:0 2rem 3rem #0009}
 .computer:after {content:"";position:absolute;inset:99% -7% -5%;background:linear-gradient(#fff4,transparent 33%,#000b),linear-gradient(90deg,#707779,#e7ebef 2%,#727980 42%,#464b51 44% 56%,#9ba4ab 58%,#adb5b9 96%,#f0f3f5 99%,#777);border-radius:.5cqw .5cqw 4cqw 4cqw}
@@ -124,7 +126,7 @@
   #pick img {width:1.6rem}
   .routine {padding:.75rem}
   .arrival .switcher {justify-content:center}
-  .switcher button,.steps button {font-size:.84rem;padding:.62rem .58rem}
+  .switcher button,.steps span {font-size:.84rem;padding:.62rem .58rem}
   .selection img {width:1.7rem}
   .selection {gap:.25rem;padding:.65rem}
   .transport {gap:.5rem}
@@ -192,4 +194,16 @@
   #allowance-bar i {animation:watching .54s cubic-bezier(.15,.82,.22,1) both}
   .target button {transition:transform .24s ease}
   .target button:active {transform:scale(.98)}
+}
+/* The pause control only occupies the trailing edge during playback. */
+.transport {flex-wrap:nowrap}
+.steps {flex-wrap:nowrap}
+#play-film {flex:none}
+@media(max-width:420px) {
+  .steps {gap:.22rem}
+  .steps span {padding-inline:.15rem;font-size:.8rem}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .film:not(.playing)[data-frame='0'] .interlude {animation:none;transition:none}
+  .arrived:focus-within :is(button,.selection) {animation:none}
 }

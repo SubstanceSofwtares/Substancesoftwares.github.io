@@ -1,19 +1,6 @@
 (() => {
   const get = id => document.getElementById(id);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if ("IntersectionObserver" in window && !reduced.matches) {
-    const reveal = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.remove("scene-entering");
-        reveal.unobserve(entry.target);
-      }
-    }, {rootMargin:"80px"});
-    document.querySelectorAll(".lab,.lake,.settings").forEach(scene => {
-      if (scene.getBoundingClientRect().top > innerHeight) scene.classList.add("scene-entering");
-      reveal.observe(scene);
-    });
-  }
   function feedback(element) {
     if (!reduced.matches && element.animate) {
       element.animate([
@@ -50,40 +37,6 @@
       const flight = mote.animate(points, {duration:530, delay:22*i, easing:'ease-in-out'});
       flight.onfinish = flight.oncancel = () => mote.remove();
     }
-  }
-
-  const stage = document.querySelector('.sync-stage');
-  const replay = get('sync-demo');
-  function playSync() {
-    if (reduced.matches) return;
-    stage.classList.remove('sync-playing', 'sync-waiting');
-    void stage.offsetWidth; // Restart the CSS timeline even during a replay.
-    stage.classList.add('sync-playing');
-  }
-  replay.onclick = playSync;
-  function motionPreference() {
-    replay.hidden = reduced.matches;
-    if (reduced.matches) stage.classList.remove('sync-playing');
-  }
-  motionPreference();
-  reduced.addEventListener('change', motionPreference);
-  if ('IntersectionObserver' in window) {
-    let ready = true;
-    if (stage.getBoundingClientRect().top >= innerHeight) stage.classList.add('sync-waiting');
-    const syncObserver = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) {
-          ready = true;
-          stage.classList.add('sync-waiting');
-          stage.classList.remove('sync-playing');
-        } else if (ready && entry.intersectionRatio >= 0.45) {
-          ready = false;
-          stage.classList.remove('sync-waiting');
-          playSync();
-        }
-      }
-    }, {threshold: [0, 0.45]});
-    syncObserver.observe(stage);
   }
 
   function updateGroup() {
@@ -447,15 +400,6 @@
     }
     get('total').textContent = duration(total);
     return duration(total);
-  }
-  if ('IntersectionObserver' in window) {
-    const scenes = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) entry.target.classList.remove('in-view');
-        else if (entry.intersectionRatio >= .35) entry.target.classList.add('in-view');
-      }
-    }, {threshold:[0,.35]});
-    document.querySelectorAll('.report').forEach(el => scenes.observe(el));
   }
   // TodayUsageTimelineCanvas: the playhead stays put while inspecting sessions.
   const hour = get('hour');
