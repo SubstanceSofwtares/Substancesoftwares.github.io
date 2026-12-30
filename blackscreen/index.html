@@ -7,16 +7,16 @@
   <meta name="description" content="Set app limits around your work hours, location and goals. Share rules between iPhone and Mac with iCloud and take breaks after long stretches of screen time.">
   <meta name="theme-color" content="#0b181a">
   <link rel="icon" href="../assets/apps/blackscreen.webp">
-  <link rel="stylesheet" href="style.css?v=film9">
-  <link rel="stylesheet" href="crt/intro.css?v=film9">
-  <link rel="stylesheet" href="scenes.css?v=film9">
-  <link rel="stylesheet" href="presentation.css?v=film9">
-  <link rel="stylesheet" href="moments.css?v=film9">
-  <script defer src="moments.js?v=film9"></script>
-  <script defer src="scenes.js?v=film9"></script>
-  <script defer src="experience.js?v=film9"></script>
-  <link rel="stylesheet" href="story.css?v=film9">
-  <script defer src="story.js?v=film9"></script>
+  <link rel="stylesheet" href="style.css?v=motion11">
+  <link rel="stylesheet" href="crt/intro.css?v=motion11">
+  <link rel="stylesheet" href="scenes.css?v=motion11">
+  <link rel="stylesheet" href="presentation.css?v=motion11">
+  <link rel="stylesheet" href="moments.css?v=motion11">
+  <script defer src="moments.js?v=motion11"></script>
+  <script defer src="scenes.js?v=motion11"></script>
+  <script defer src="experience.js?v=motion11"></script>
+  <link rel="stylesheet" href="story.css?v=motion11">
+  <script defer src="story.js?v=motion11"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -30,8 +30,11 @@
 <div class="copy">
 <img class="appmark" src="../assets/apps/blackscreen.webp" width="64" height="64" alt=""><small class="platform">For iPhone and Mac</small>
 <h1 id="name">BlackScreen</h1>
-<p>Protect your focus and set boundaries around distracting apps.</p>
-<a class="cta" href="#timeline">Explore your day <span aria-hidden="true">↓</span></a>
+<p>Block distractions on your terms. See how <strong>30 minutes</strong> of scrolling add up.</p>
+<div class="tour-actions">
+  <a class="cta" href="#timeline">Explore your day <span aria-hidden="true">↓</span></a>
+  <a class="short-cut" href="#recover">Try blocking an app <span aria-hidden="true">↓</span></a>
+</div>
 </div>
 <div class="art" aria-hidden="true">
 <div class="screen">
@@ -53,56 +56,64 @@
 </div>
 </section>
 <nav class="topics wrap" aria-label="Product tour">
-  <a href="#timeline"><span>Screen time</span></a>
-  <a href="#examples"><span>Rules</span></a>
-  <a href="#sync"><span>Sync</span></a>
-  <a href="#breaks"><span>Breaks</span></a>
-  <a href="#focus"><span>Focus</span></a>
+  <a href="#timeline"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V12M10 20V4M16 20V9M22 20V15"/></svg>Screen time</span></a>
+  <a href="#examples"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7H9M15 7H21M3 17H13M19 17H21M9 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0M13 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg>Rules</span></a>
+  <a href="#sync"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19a4.5 4.5 0 0 1-1-8.9A7 7 0 0 1 18.5 9 5 5 0 0 1 18 19Z"/></svg>Sync</span></a>
+  <a href="#breaks"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 9h2a3 3 0 0 1 0 6h-2M7 3v2m6-2v2"/></svg>Breaks</span></a>
+  <a href="#focus"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg>Focus</span></a>
 </nav>
 </div>
   <section class="wrap" id="timeline">
-    <small>Screen time · Daily timeline</small>
-    <h2>Your screen time, <em>app by app.</em></h2>
-    <p>Drag through a sample day on iPhone. Watch what happens at 2 PM.</p>
+    <div class="day-heading">
+      <h2>Your screen time, <em>app by app.</em></h2>
+      <span>Example</span>
+    </div>
+    <template id="day-icons">
+      <img data-app="Mail" src="assets/day-mail.svg" alt="">
+      <img data-app="Safari" src="assets/day-safari.svg" alt="">
+      <img data-app="Documents" src="assets/day-documents.svg" alt="">
+      <img data-app="YouTube" src="assets/day-youtube.svg" alt="">
+      <img data-app="Calendar" src="assets/day-calendar.svg" alt="">
+    </template>
     <div class="report">
-      <div class="day-scene vignette">
-        <div class="chart">
-          <div class="chart-title">Your day <span>Example</span></div>
-          <div class="track">
-            <div class="sky" aria-hidden="true"><i>☾</i><i>☀</i><i>☾</i></div>
-            <div class="events" aria-hidden="true">
-            </div>
-            <span class="now">16:00</span><output for="hour" hidden></output>
-            <input id="hour" aria-label="Explore the example day by minute" type="range" min="0" max="1439" value="960" aria-describedby="total">
+      <div class="day-scene">
+        <div class="day-track">
+          <div class="periods">
+            <div><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 1a11 11 0 1 0 13 14A10 10 0 0 1 10 1"/></svg>Sleep</strong>00:00 – 09:00</div>
+            <div><strong><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path stroke="currentColor" stroke-width="2" d="M12 0v4m0 16v4M0 12h4m16 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>Day</strong>09:00 – 23:30</div>
+            <div aria-label="Sleep 23:30 – 00:00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 1a11 11 0 1 0 13 14A10 10 0 0 1 10 1"/></svg></div>
           </div>
-          <div class="ticks" aria-hidden="true"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span></div>
+          <div class="session-lane" aria-hidden="true"></div>
+          <div class="day-ticks" aria-hidden="true">
+            <span>00:00</span><span>03:00</span><span>06:00</span><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span><span>00:00</span>
+          </div>
+          <span class="time-label">14:00</span>
+          <input id="hour" aria-label="Explore the example day by minute" type="range" min="0" max="1439" value="840" aria-describedby="day-hint">
         </div>
       </div>
-      <div class="usage">
-        <small>Total by this time</small>
-        <strong id="total"></strong>
-        <div id="by-app"></div>
-      </div>
+      <div class="usage" id="day-apps"></div>
     </div>
-    <a class="button" id="rewind" href="#recover">Recover those 30 min <span aria-hidden="true">↶</span></a>
+    <p id="day-hint"><span aria-hidden="true">↔</span> Drag the gold line to explore a day on iPhone.</p>
+    <a class="button" id="rewind" href="#recover"><span aria-hidden="true">↶</span> Rewind a 30-minute YouTube session</a>
     <a class="link" href="assets/day.webp">See the timeline on Mac</a>
   </section>
   <section class="wrap chapter" id="recover">
     <div>
       <small>Work · 9 AM – 5 PM</small>
-      <h2>Open YouTube.<br><em>It’s blocked.</em></h2>
-      <p>It’s 2 PM again. This time, a work rule is active. Try opening YouTube on the phone.</p>
-      <a class="link" href="#examples">See how rules work ↓</a>
+      <h2>One more video?<br><em>You decide.</em></h2>
+      <p>It’s 2 PM. Your work rule is on. Tap YouTube on the phone to see what happens.</p>
+      <a class="button" href="#examples">Try the three rules <span aria-hidden="true">↓</span></a>
     </div>
     <div class="handset">
       <div class="homescreen">
         <time>14:00</time>
         <div class="appgrid">
-          <span><i>✉</i>Mail</span><span><i>▤</i>Documents</span><span><i>14</i>Calendar</span>
+          <span><i><img alt="" src="assets/day-mail.svg"></i>Mail</span><span><i><img alt="" src="assets/day-documents.svg"></i>Documents</span><span><i><img alt="" src="assets/day-calendar.svg"></i>Calendar</span>
           <span><i>≡</i>Notes</span>
           <button id="open-video"><i><img src="crt/icons/youtube.svg" alt=""></i>YouTube</button>
           <span><i>✓</i>Tasks</span>
         </div>
+        <span class="tap-hint" aria-hidden="true">↑ &nbsp; Tap YouTube</span>
       </div>
       <div class="shield" hidden>
         <img src="../assets/apps/blackscreen.webp" alt="" width="42">
@@ -117,21 +128,22 @@
     <h2 id="rules-title">Three ways to <em>block.</em></h2>
     <div class="chapter">
       <div class="choices" role="group" aria-label="Rule examples">
-        <button aria-pressed="true" aria-controls="period">Time periods<span>Block at set hours</span></button>
-        <button aria-pressed="false" aria-controls="shared">Daily limit<span>Block when time’s up</span></button>
-        <button aria-pressed="false" aria-controls="first">Goals first<span>Complete a task to unlock</span></button>
+        <button aria-pressed="true" aria-controls="period">Time periods<span>Drag the clock past 5 PM</span></button>
+        <button aria-pressed="false" aria-controls="shared">Daily limit<span>Share an hour between apps</span></button>
+        <button aria-pressed="false" aria-controls="first">Goals first<span>Finish a routine to unlock</span></button>
       </div>
       <div class="cases">
+        <div class="landscapes" aria-hidden="true"><i></i><i></i><i></i></div>
         <div id="period">
-          <strong>9 AM – 5 PM</strong>
-          <div class="scale"><input type="range" min="420" max="1140" value="840" id="work-hour" aria-label="Time of day"></div>
+          <small>Work hours</small><strong>9 AM – 5 PM</strong>
+          <div class="scale"><span aria-hidden="true">↔</span><input type="range" min="420" max="1140" value="840" id="work-hour" aria-label="Time of day"></div>
           <div class="legend"><span>7 AM</span><span>1 PM</span><span>7 PM</span></div>
           <div class="status"><img src="crt/icons/instagram.svg" alt="Instagram"><img src="crt/icons/youtube.svg" alt="YouTube"><img src="crt/icons/tiktok.svg" alt="TikTok"><output for="work-hour">14:00 · Blocked</output></div>
           <a class="link" href="#moments">Try bedtime and work ↓</a>
         </div>
         <div id="shared" hidden>
-          <strong>1 h a day, shared</strong>
-          <div class="scale"><input type="range" min="0" max="60" value="60" id="spent" aria-label="Minutes used"></div>
+          <small>Daily limit</small><strong>1 h a day, shared</strong>
+          <div class="scale"><span aria-hidden="true">↔</span><input type="range" min="0" max="60" value="60" id="spent" aria-label="Minutes used"></div>
           <div class="legend"><span>Instagram · <b>40 min</b></span><span>TikTok · <b>20 min</b></span></div>
           <div class="status"><img src="crt/icons/instagram.svg" alt="Instagram"><img src="crt/icons/tiktok.svg" alt="TikTok"><output for="spent">Blocked</output></div>
           <a class="link" href="#limits">Choose apps and limits ↓</a>
@@ -183,8 +195,8 @@
   <section id="breaks" class="wrap story">
     <div class="lead">
       <small>Mindful breaks</small>
-      <h2>One more video.<br><em>Or a moment to breathe?</em></h2>
-      <p>Half an hour can slip by in a scroll. BlackScreen pauses the app for a breath, then gives you the choice to keep watching or move on.</p>
+      <h2>Break the scroll.<br><em>Rest your eyes at work.</em></h2>
+      <p>A video feed can keep you scrolling. A deadline can keep you staring. BlackScreen pauses the apps you choose so you can look away and decide when to return.</p>
     </div>
     <div class="film" data-scene="watch" data-frame="1">
       <div class="film-copy">
@@ -193,9 +205,9 @@
           <button aria-pressed="false" data-scene="desk">Desk work</button>
         </div>
         <div class="watch-copy"><h3>Where did those<br>30 minutes go?</h3>
-        <p>After 30 minutes on YouTube, a 30-second pause breaks the rhythm of the feed.</p></div>
+        <p>After 30 minutes on YouTube, take 30 seconds to breathe. Do you want another video, or were you just scrolling?</p></div>
         <div class="desk-copy"><h3>Look up from<br>the screen.</h3>
-        <p>After 30 minutes across work apps, step away from the desk, stretch or rest your eyes. Your work can wait a moment.</p></div>
+        <p>After 20 minutes in work apps, take a 30-second pause. Blink, relax your shoulders and look out the window before getting back to work.</p></div>
         <div class="transport">
           <div class="steps" aria-label="Preview sequence"><span>30 min</span><span aria-current="step">Pause</span><span>Resume</span></div>
           <button id="play-film" aria-label="Pause preview" hidden></button>
@@ -217,6 +229,20 @@
         </div>
       </div>
     </div>
+    <aside class="eye-rest" aria-labelledby="eye-title">
+      <div>
+        <small>At your desk</small>
+        <h3 id="eye-title">The 20-20-20 rule</h3>
+        <p>Use part of your pause to shift your gaze from the screen to something far away.</p>
+      </div>
+      <ol aria-label="How to take a visual break">
+        <li>Every <strong>20 min</strong></li>
+        <li>Look at least <strong>20 ft <span>away · ≈ 6 m</span></strong></li>
+        <li>Hold for <strong>20 sec</strong></li>
+      </ol>
+    </aside>
+    <p class="study">Micro-breaks can slightly reduce fatigue. <a class="link" href="https://doi.org/10.1371/journal.pone.0272460">[1] Albulescu et al., <cite>PLOS ONE</cite> (2022)</a><br>
+      Evidence for this exact timing is limited. <a class="link" href="https://consensus.app/papers/details/w:be0e3489-ae5a-464f-a3be-052a9b10b2c9/">[2] Johnson &amp; Rosenfield, <cite>Optometry and Vision Science</cite> (2023)</a></p>
     <details class="tune"><summary>Try a full break or adjust the timing</summary>
       <p>Time adds up across apps. Music and excluded apps don’t count. These controls start with BlackScreen’s defaults.</p>
     <div class="settings">
@@ -240,24 +266,56 @@
       <button class="try" id="start">Start preview</button>
     </div>
   </section>
-  <section class="wrap split companion" aria-label="Focus widgets">
-    <div><small>Widgets &amp; menu bar</small><h2>Check in at a glance.</h2>
-    <p>Switch between the iPhone widget and Mac menu bar to see your Focus timer.</p>
+  <section class="wrap companion" id="widgets" aria-labelledby="widget-title">
+    <div class="lead">
+      <small>Widgets · iOS &amp; macOS</small>
+      <h2 id="widget-title">Your day, <em>at a glance.</em></h2>
+      <p>See what’s blocked, start a Focus session or check what’s left of your morning routine. Explore the same four widgets on iPhone and Mac.</p>
     </div>
-    <article class="widget vignette" aria-label="Widget and menu bar preview">
-      <div class="menu-preview"><img src="../assets/apps/blackscreen.webp" alt="">BlackScreen <b id="menu-time">25:00</b>
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9Q12 0 22 9M5 13Q12 6 19 13M9 17Q12 14 15 17M12 20h.1"/></svg>
-        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+    <div class="studio-switch switcher" role="group" aria-label="Widget preview location">
+      <button data-surface="ios" aria-pressed="true">iPhone</button>
+      <button data-surface="mac" aria-pressed="false">Mac</button>
+      <button data-surface="lock" aria-pressed="false">Lock Screen</button>
+    </div>
+    <div class="showroom" data-surface="ios">
+      <div class="widget-story">
+        <small id="surface-name">iOS · Home Screen</small>
+        <h3 id="tile-title">Active rules</h3>
+        <p id="tile-copy">See when your work rule ends and which rule comes next.</p>
+        <div class="tile-choices" role="group" aria-label="Explore a widget">
+          <button data-tile="rules" aria-pressed="true">Active rules</button>
+          <button data-tile="focus" aria-pressed="false">Focus</button>
+          <button data-tile="goals" aria-pressed="false">Goals</button>
+          <button data-tile="day" aria-pressed="false">Your day</button>
+        </div>
+        <div class="tour-foot">
+          <button type="button" class="tour-toggle" hidden>Pause tour</button>
+          <small class="preview-label">Sample data</small>
+        </div>
       </div>
-      <h2>Focus</h2>
-      <div class="widget-controls">
-        <div class="mini"><b id="remaining">25 min</b></div>
-        <button id="device" aria-label="Switch device preview, currently MacBook">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M1 20h22"/></svg>
-          <span>MacBook</span> ↔
-        </button>
+      <div class="stage">
+        <div class="glass-device">
+          <div class="mac-menu"><img src="../assets/apps/blackscreen.webp" alt="">BlackScreen <b id="menu-time">25:00</b><span>14:00</span></div>
+          <div class="lock-clock">14:00</div>
+          <div class="tiles">
+            <button class="tile active" data-tile="rules">
+              <span>Active rules</span><strong>Work</strong><span>Until 5 PM</span><span class="next-rule">Next · Bedtime</span>
+            </button>
+            <button class="tile" data-tile="focus">
+              <span>Focus</span><span class="mini"><b id="remaining">25 min</b></span>
+            </button>
+            <button class="tile" data-tile="goals">
+              <span>Today’s goals <b>2 of 3</b></span>
+              <span class="check">Language lesson</span><span class="check">Stretching</span><span class="pending">Meditation</span>
+            </button>
+            <button class="tile" data-tile="day">
+              <span>Screen Time</span><strong>1 h 56 min</strong>
+              <span><img src="assets/day-documents.svg" alt="">Documents <b>44 min</b></span>
+            </button>
+          </div>
+        </div>
       </div>
-    </article>
+    </div>
   </section>
   <details class="deeper" id="settings-guide">
     <summary class="wrap">Try more rule settings</summary>
@@ -428,7 +486,7 @@
       <li>Review time before bed and Focus activity. Usage reports are separate for each device.</li>
     </ul></details>
     <details><summary>Widgets, Mac controls and preferences</summary><ul>
-      <li>iPhone widgets for active rules, Focus, today’s goals and your day.</li>
+      <li>On iPhone and Mac, add widgets for active rules, Focus, today’s goals and your day. <a class="link" href="#widgets">Explore the widgets ↑</a></li>
       <li>On Mac, use the menu bar, launch at login and choose whether to show the Dock icon.</li>
       <li>Use Apple Shortcuts to open your morning routine or check Screen Time access.</li>
       <li>Adjust notifications, language and time format. Review access settings and sync status when a feature needs attention.</li>
@@ -440,6 +498,7 @@
     <img src="../assets/apps/blackscreen.webp" alt="" width="96">
     <h2>BlackScreen</h2>
     <p>For iPhone and Mac</p>
+    <a class="button" href="#features">Browse all features <span aria-hidden="true">↑</span></a>
   </section>
 </main>
 <footer class="wrap"><a href="../index.html#apps">← All apps</a><a href="../support.html">Support ↗</a><a href="#top">Back to top ↑</a></footer>

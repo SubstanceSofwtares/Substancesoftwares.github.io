@@ -38,7 +38,9 @@
     elapsed = 0;
     warning.hidden = room.hidden = shade.hidden = closed.hidden = true;
     resume.disabled = close.disabled = true;
-    one('.cue span').textContent = film.dataset.scene === 'desk' ? 'Stand up and stretch.' : 'Take three deep breaths.';
+    const desk = film.dataset.scene === 'desk';
+    frames[0].textContent = desk ? '20 min' : '30 min';
+    one('.cue span').textContent = desk ? 'Blink and look into the distance.' : 'Take three deep breaths.';
   }
   const fraction = x => Math.max(0, Math.min(1, x));
   const ease = x => (1 - Math.cos(Math.PI * fraction(x))) / 2;
@@ -255,8 +257,8 @@
       } else if (el.animate && !el.matches(':focus-within') && !entrances.has(el)) {
         const delay = el.matches('p,.rule-nav,.usage,.companion .widget') ? 95 : 0;
         const effect = el.animate([
-          {opacity:0,translate:'0 22px'},
-          {opacity:1,translate:'0 0'}
+          {opacity:0,translate:'0 22px',filter:el.matches('h2')?'blur(5px)':'none'},
+          {opacity:1,translate:'0 0',filter:'none'}
         ], {duration:680,delay,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
         entrances.set(el,effect);
       }
@@ -285,7 +287,7 @@
       '#recover > div','#rules-title','.choices','.cases','.signature','#sync > div','.lead > h2','.lead > p','.rule-nav','.film',
       '#moments > h2','#moments > p','#pick','.evening','.office-life',
       '#limits > h2','#limits > p','#limits .duo','.sharing-demo','.garden',
-      '#focus','.companion > div','.companion .widget','#timeline h2',
+      '#focus','.eye-rest','.showroom','#timeline h2',
       '#timeline > p','.day-scene','.usage','.guide-title','.guide-body > details'
     ].join(',')).forEach(el => reveal.observe(el));
   }
