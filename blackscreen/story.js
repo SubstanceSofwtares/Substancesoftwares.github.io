@@ -7,11 +7,13 @@
   const hour = get('hour');
   const track = hour.parentElement;
   // Session endpoints are minutes after midnight. Width encodes time spent.
+  const videoEnd = Number(hour.defaultValue);
+  const videoStart = videoEnd - 30;
   const sessions = [
     ['Mail', '#789681', [[484,503],[511,530]]],
     ['Safari', '#a69bf4', [[612,631],[642,657]]],
     ['Documents', '#e9a945', [[663,707]]],
-    ['YouTube', '#fa524a', [[840,870]]],
+    ['YouTube', '#fa524a', [[videoStart,videoEnd]]],
     ['Calendar', '#69bf7a', [[930,950]]]
   ].map(([name,color,intervals]) => {
     const row = document.createElement('div');
@@ -66,24 +68,10 @@
     }
     draw(start);
   }
-  show(840);
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) travel(470,840,2500);
-    else cancelAnimationFrame(frame);
-  },{threshold:.5});
-  const report = document.querySelector('.report');
-  observer.observe(report);
-  function takeControl() {
-    observer.unobserve(report);
-    cancelAnimationFrame(frame);
-  }
-  hour.oninput = () => {takeControl();show(+hour.value);};
-  hour.onpointerdown = takeControl;
-  hour.onpointermove = e => {
-    if (seeking || e.pointerType !== 'mouse' || e.buttons) return;
-    takeControl();
-    show(Math.min(1439,Math.max(0,Math.round(1439*e.offsetX/hour.clientWidth))));
-  };
+  // Keep the full session visible until the visitor actually scrubs.
+  show(videoEnd);
+  hour.oninput = () => {interrupt();show(+hour.value);};
+
   // A new gesture must be able to interrupt the trip back to the phone.
   let seeking = false;
   function interrupt() {
@@ -98,14 +86,14 @@
   get('rewind').onclick = e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    takeControl();
+    interrupt();
     seeking = true;
-    const rewind = () => travel(+hour.value,840,850,() => {
+    const rewind = () => travel(videoEnd,videoStart,850,() => {
       seeking = false;
-      guideToPhone();
       location.hash='recover';
+      guideToPhone();
     });
-    if (+hour.value < 870) travel(+hour.value,870,950,rewind);
+    if (+hour.value !== videoEnd) travel(+hour.value,videoEnd,550,rewind);
     else rewind();
   };
 
@@ -116,9 +104,21 @@
 
   // Carry the playhead light to the YouTube icon during native scrolling.
   function guideToPhone() {
-    if (reduced.matches) return;
+    if (phone.querySelector('.homescreen').hidden) setPhone(false);
+    if (matchMedia('(max-width: 850px)').matches) {
+      phone.scrollIntoView({block:'center'});
+    }
+    if (reduced.matches) return setPhone(true);
+    const cancel = () => {
+      light.remove();
+      controller.abort();
+    };
+    const controller = new AbortController();
+    for (const event of ['pointerdown','wheel','keydown']) {
+      window.addEventListener(event,cancel,{passive:true,signal:controller.signal});
+    }
     const source = track.getBoundingClientRect();
-    const x = source.left + source.width * 840/1440;
+    const x = source.left + source.width * videoStart/1440;
     const y = Math.min(innerHeight-12,Math.max(12,source.bottom));
     const light = document.createElement('span');
     light.className = 'guide-light';
@@ -126,13 +126,15 @@
     document.body.append(light);
     const start = performance.now();
     function move(now) {
+      if (controller.signal.aborted) return;
       const t = Math.min(1,(now-start)/930);
       if (t===1 || reduced.matches || location.hash!=='#recover') {
-        light.remove();
+        cancel();
+        if (location.hash==='#recover') setPhone(true);
         return;
       }
       const target = get('open-video').getBoundingClientRect();
-      if (!target.width) return light.remove();
+      if (!target.width) return cancel();
       const f = t*t*(3-2*t);
       const left = x + (target.left+target.width/2-x)*f;
       const top = y + (target.top+target.width*.35-y)*f;
@@ -152,7 +154,7 @@
     get(blocked?'close-video':'open-video').focus({preventScroll:true});
     intro.innerHTML = blocked ? 'Keep those<br><em>30 minutes.</em>' : startTitle;
     prompt.textContent = blocked ?
-      'Your work rule is protecting this time. Close YouTube to return to the home screen.' : startCopy;
+      'BlackScreen blocks YouTube at 2 PM. Those next 30 minutes are yours to spend another way.' : startCopy;
     if (!reduced.matches) intro.animate([{opacity:.3,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:380,easing:'ease-out'});
   }
   get('open-video').onclick = () => setPhone(true);
