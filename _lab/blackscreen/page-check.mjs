@@ -10,8 +10,8 @@ for (const [, path] of (html + css).matchAll(/(?:src="|href="|url\()([^")]+)/g))
 assert.equal(html.match(/<details/g).length, 9);
 assert.equal(html.match(/<input type="radio"/g).length, 3);
 assert(!/pricing|subscription|student|[€$]|premium|plan\b/i.test(html));
-assert(readFileSync(new URL("../index.html", page), "utf8").includes('href="./blackscreen/index.html?v=story3"'));
-assert(html.includes('href="crt/intro.css?v=story3"') && html.indexOf('id="hero"') >= 0 && html.indexOf('id="hero"') < html.indexOf('id="sync"'));
+assert(readFileSync(new URL("../index.html", page), "utf8").includes('href="./blackscreen/index.html?v=native4"'));
+assert(html.includes('href="crt/intro.css?v=native4"') && html.indexOf('id="hero"') >= 0 && html.indexOf('id="hero"') < html.indexOf('id="sync"'));
 assert(html.includes("Take your time.") && !html.includes("Read before you scroll"));
 assert(html.indexOf('id="sync"') < html.indexOf('id="examples"'));
 assert(html.includes("iOS") && html.includes("macOS"));
@@ -24,3 +24,9 @@ for (const id of tour) {
 }
 assert(html.includes('id="work" checked'));
 assert(html.includes('aria-valuenow="25"'));
+assert(html.includes('aria-valuemin="1" aria-valuemax="120"'));
+assert(!html.includes('type="range" id="limit"'));
+for (const name of ["rive.js", "rive.wasm", "focus.riv", "LICENSE"]) {
+  accessSync(new URL("rive/" + name, page));
+}
+assert.equal(readFileSync(new URL("rive/focus.riv",page)).subarray(0,4).toString(),"RIVE");

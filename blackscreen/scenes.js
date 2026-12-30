@@ -93,9 +93,7 @@
       return icon;
     });
     get('selection').replaceChildren(...icons);
-    get('limit').disabled = !icons.length;
-    document.querySelector('[for="limit"] + output').textContent =
-      icons.length ? get('limit').value + ' min' : 'Select apps';
+    if (!icons.length) get("selection").textContent = "Select apps";
   }
   get('social').onchange = event => {
     updateGroup();
@@ -103,9 +101,33 @@
     if (event.target.checked) trace(icon, get('selection'));
     else trace(get('selection'), icon);
   };
-  get('limit').oninput = () => {
-    document.querySelector('output[for=limit]').textContent = get('limit').value + ' min';
-  };
+  // UsageQuotaPicker and UsageQuota (BlackScreen 5dffc80).
+  const duration = m => [m >= 60 && Math.floor(m/60) + ' h', (m%60 || !m) && m%60 + ' min'].filter(Boolean).join(' ');
+  let allowance = 60;
+  function setAllowance(next) {
+    const before = allowance;
+    allowance = Math.max(5, Math.min(720, next));
+    const label = get('limit');
+    label.textContent = duration(allowance);
+    if (!reduced.matches && before !== allowance) {
+      label.getAnimations().forEach(a => a.cancel());
+      label.animate([{opacity:0,translate:'0 ' + (before < allowance ? '35%' : '-35%')},{opacity:1,translate:'0 0'}],
+        {duration:500,easing:'cubic-bezier(.2,.85,.25,1.05)'});
+    }
+    get('less').disabled = allowance === 5;
+    get('more').disabled = allowance === 720;
+    for (const button of get('presets').children) button.setAttribute('aria-pressed', Number(button.value) === allowance);
+  }
+  for (const m of [15,30,60,90,120,180]) {
+    const button = document.createElement('button');
+    button.value = m;
+    button.textContent = duration(m);
+    button.onclick = () => setAllowance(m);
+    get('presets').append(button);
+  }
+  get('less').onclick = () => setAllowance(allowance - (allowance <= 60 ? 5 : 15));
+  get('more').onclick = () => setAllowance(allowance + (allowance < 60 ? 5 : 15));
+  setAllowance(60);
   updateGroup();
 
   get('office').onclick = function () {
@@ -114,100 +136,252 @@
     this.textContent = on ? 'Leave the office' : 'Return to the office';
     get('rule-state').textContent = on ? 'Active' : 'Away · Off';
   };
-  get('bed').oninput = function () {
-    const time = this.value === '24' ? '12 AM' : (Number(this.value) - 12) + ' PM';
-    this.setAttribute('aria-valuetext',time);
-    this.closest('.sleep').style.setProperty('--shift', (Number(this.value)-19)*5+'%');
-    document.querySelector('output[for=bed]').textContent = time + ' – 7 AM';
+  // SleepProtectionWindow and SleepBlockingStop, using the example work night.
+  const clock = m => String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0');
+  for (const m of [10,15,30,45,60,90,120]) get('bed').add(new Option(m+' min before',m,false,m===30));
+  for (const m of [30,60,90,120,180,240]) get('after-bed').add(new Option(duration(m),m,false,m===60));
+  function updateSleep() {
+    const mode = get('stop-mode').value;
+    get('stop-time').hidden = mode !== 'clock';
+    get('after-bed').hidden = mode !== 'after';
+    const bedtime = 22*60+30, wake = 7*60;
+    const start = bedtime - Number(get('bed').value);
+    const stop = mode === 'after' ? (bedtime + Number(get('after-bed').value))%1440 :
+      mode === 'clock' ? get('stop-time').valueAsNumber/60000 : wake;
+    const offset = (stop-start+1440)%1440;
+    const valid = offset > 0 && offset < (wake-start+1440)%1440;
+    const end = valid ? stop : wake;
+    get('window').textContent = clock(start)+' → '+clock(end)+' · Blocked '+duration((end-start+1440)%1440)
+      + (!valid && mode !== 'wake' ? ' (until wake-up)' : '');
+  }
+  get('stop-mode').onchange = () => {
+    get('stop-time').value = '02:00';
+    get('after-bed').value = '60';
+    updateSleep();
   };
-  get('bed').oninput();
+  for (const id of ['bed','stop-time','after-bed']) get(id).oninput = updateSleep;
+  updateSleep();
 
+  // FocusDurationDial: one revolution is two hours, with fine steps below 10 min.
   const dial = get('dial');
   const start = get('start');
-  let minutes = 25;
-  let focusTimer;
+  let minutes = 25, launchFrame, focusTimer, progress = 25/120;
+  let player, model;
+  function paint(value) {
+    progress = value;
+    dial.style.setProperty('--angle', value * 360 + 'deg');
+    document.querySelector('.mini').style.setProperty('--arc', value * 360 + 'deg');
+    if (model) model.number('progress').value = value;
+  }
+  function bindRing() {
+    if (!model) return;
+    model.enum('phase').value = dial.classList.contains('running') ? 'running' : 'setting';
+    model.boolean('isDragging').value = dial.classList.contains('dragging');
+    model.number('progress').value = progress;
+  }
+  // Load the app's original Rive state machine only near the Focus chapter.
+  const canvas = dial.querySelector('canvas');
+  new ResizeObserver(() => {
+    dial.querySelector('circle').setAttribute('r',Math.max(1,dial.clientWidth/2-36));
+    if (model && dial.classList.contains("loaded")) player.resizeDrawingSurfaceToCanvas();
+  }).observe(dial);
+  let requested = false;
+  function loadRing() {
+    if (requested || reduced.matches) return;
+    requested = true;
+    const script = document.createElement('script');
+    script.src = 'rive/rive.js';
+    script.onload = () => {
+      rive.RuntimeLoader.setWasmUrl(new URL('rive/rive.wasm', document.baseURI).href);
+      canvas.width = dial.clientWidth * devicePixelRatio;
+      canvas.height = dial.clientHeight * devicePixelRatio;
+      player = new rive.Rive({
+        src:'rive/focus.riv', canvas, autoplay:true, autoBind:true, enableSettling:false,
+        artboard:'FocusRing', stateMachine:'FocusRingSM', shouldDisableRiveListeners:true,
+        onLoad() {
+          model = player.viewModelInstance;
+          if (!model) return;
+
+          bindRing();
+          dial.classList.add('loading-ring');
+          // The bundled file plays a two-second Rive intro before the ring.
+          // A slow frame or a background tab can extend the artboard intro.
+          // Keep the CSS ring usable until the animated canvas is transparent.
+          const context = canvas.getContext('2d');
+          function revealRing() {
+            if (context.getImageData(0,0,1,1).data[3] !== 0) {
+              setTimeout(revealRing, 150);
+              return;
+            }
+            dial.classList.remove('loading-ring');
+            dial.classList.add('loaded');
+            if (canvas.width !== Math.round(dial.clientWidth * devicePixelRatio)) {
+              player.resizeDrawingSurfaceToCanvas();
+            }
+            updatePlayback();
+          }
+          setTimeout(revealRing, 2100);
+          updatePlayback();
+        }
+      });
+    };
+    document.head.append(script);
+  }
+  function updatePlayback() {
+    const rect = dial.getBoundingClientRect();
+    const visible = !reduced.matches && rect.top < innerHeight + 2200 && rect.bottom > -2200;
+    if (visible) loadRing();
+    if (model && dial.classList.contains('loaded')) visible ? player.play() : player.pause();
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(updatePlayback, {rootMargin:'2200px'}).observe(dial);
+  } else loadRing();
+  reduced.addEventListener('change', updatePlayback);
   function showDuration(text) {
     dial.querySelector('strong').textContent = text;
     get('remaining').textContent = text;
-    get('menu-time').textContent = text.replace(' min', ':00');
-    document.querySelector('.mini').style.setProperty('--arc', parseInt(text,10)*6 + 'deg');
+    get('menu-time').textContent = text.includes(':') ? text : String(minutes).padStart(2,'0') + ':00';
   }
   function setDial(value) {
-    minutes = Math.max(5, Math.min(60, Math.round(value / 5) * 5));
+    minutes = Math.max(1, Math.min(120, value));
     dial.setAttribute('aria-valuenow',minutes);
-    dial.style.setProperty('--angle',minutes * 6 + 'deg');
-    showDuration(minutes + ' min');
+    paint(minutes/120);
+    showDuration(duration(minutes));
   }
   function turn(event) {
-    if (focusTimer) return;
     const rect = dial.getBoundingClientRect();
     const x = event.clientX - rect.left - rect.width / 2;
     const y = event.clientY - rect.top - rect.height / 2;
-    if (Math.hypot(x,y) < rect.width * .16) return;
-    const position = (Math.atan2(x,-y) / (2 * Math.PI) + 1) % 1;
-    setDial(position < .04 ? 60 : position * 60);
+    const raw = ((Math.atan2(x,-y) / (2*Math.PI)+1)%1)*120;
+    let next = raw < 9.5 ? Math.round(raw) : Math.round(raw/5)*5;
+    if (minutes >= 90 && next <= 30) next = 120;
+    else if (minutes <= 30 && next >= 90) next = 1;
+    setDial(next);
   }
   dial.onpointerdown = event => {
+    if (dial.ariaDisabled === 'true' || event.button || !event.isPrimary) return;
+    const rect = dial.getBoundingClientRect();
+    const radius = Math.hypot(event.clientX-rect.x-rect.width/2,event.clientY-rect.y-rect.height/2);
+    if (Math.abs(radius - (rect.width/2-36)) > 32) return;
     dial.setPointerCapture(event.pointerId);
+    dial.classList.add('dragging');
+    bindRing();
     turn(event);
   };
   dial.onpointermove = event => {
-    if (dial.hasPointerCapture(event.pointerId)) turn(event);
+    if (dial.hasPointerCapture(event.pointerId) && dial.ariaDisabled !== 'true') turn(event);
   };
+  dial.onlostpointercapture = () => { dial.classList.remove('dragging'); bindRing(); };
   dial.onkeydown = event => {
-    const keys = {ArrowLeft:minutes-5, ArrowDown:minutes-5, ArrowRight:minutes+5, ArrowUp:minutes+5, Home:5, End:60};
-    if (!(event.key in keys) || focusTimer) return;
+    const up = minutes + (minutes < 10 ? 1 : 5);
+    const down = minutes - (minutes <= 10 ? 1 : 5);
+    const keys = {ArrowLeft:down,ArrowDown:down,ArrowRight:up,ArrowUp:up,Home:1,End:120};
+    if (!(event.key in keys) || dial.ariaDisabled === 'true') return;
     event.preventDefault();
     setDial(keys[event.key]);
   };
   setDial(minutes);
   function stopFocus() {
     clearInterval(focusTimer);
-    focusTimer = null;
+    cancelAnimationFrame(launchFrame);
     dial.removeAttribute('aria-disabled');
+    dial.classList.remove('running');
+    dial.classList.add('idle');
     start.textContent = 'Start preview';
     setDial(minutes);
+    bindRing();
   }
   start.onclick = () => {
-    if (focusTimer) return stopFocus();
-    const end = performance.now() + minutes * 60000;
+    if (dial.ariaDisabled === 'true') return stopFocus();
+    const from = progress, began = performance.now(), launch = reduced.matches ? 200 : 1200;
+    const seconds = minutes * 60;
+    const end = began + launch + seconds*1000;
     start.textContent = 'Stop preview';
     dial.setAttribute('aria-disabled','true');
+    dial.classList.remove('idle');
+    dial.classList.add('running');
+    bindRing();
     function tick() {
-      const left = Math.ceil((end - performance.now()) / 1000);
-      if (left <= 0) return stopFocus();
-      showDuration(Math.floor(left / 60) + ':' + String(left % 60).padStart(2,'0'));
-      dial.style.setProperty('--angle',left / 10 + 'deg');
+      const left = Math.min(seconds,Math.ceil((end - performance.now()) / 1000));
+      if (left <= 0) {
+        model?.trigger('sessionCompleted').trigger();
+        return stopFocus();
+      }
+      showDuration(String(Math.floor(left/60)).padStart(2,'0') + ':' + String(left%60).padStart(2,'0'));
+      paint(left/seconds);
     }
-    focusTimer = setInterval(tick,1000);
-    tick();
+    function sweep(now) {
+      const t = Math.max(0, Math.min(1,(now-began)/launch));
+      const eased = t < .5 ? 4*t*t*t : 1-(-2*t+2)**3/2;
+      if (!reduced.matches) paint(from+(1-from)*eased);
+      if (t < 1) launchFrame = requestAnimationFrame(sweep);
+      else {tick(); focusTimer = setInterval(tick,1000);}
+    }
+    showDuration(String(minutes).padStart(2,'0') + ':00');
+    launchFrame = requestAnimationFrame(sweep);
   };
+
+  // MindfulBreakPreferences. Preview the first pause and show the progression.
+  const breaks = {threshold:15,first:30,extra:15,reset:2};
+  function showSequence() {
+    const times = [0,1,2].map(n => Math.min(600,breaks.first+n*breaks.extra)+' s');
+    get('sequence').textContent = 'Every '+breaks.threshold+' min · '+times.join(' → ')+
+      ' · Resets after '+breaks.reset+' h away';
+    get('take').textContent = 'Preview a '+breaks.first+'-second break';
+  }
+  for (const [key,label,choices] of [
+    ['threshold','Pause after (min)',[5,10,15,20,30,45]],
+    ['first','First break (s)',[30,60,120]],
+    ['extra','Add each time (s)',[0,15,30,60]],
+    ['reset','Reset after (h)',[1,2,3,4]]
+  ]) {
+    const group = document.createElement('fieldset');
+    const legend = document.createElement('legend');
+    legend.textContent = label;
+    group.append(legend);
+    for (const value of choices) {
+      const button = document.createElement('button');
+      button.textContent = value;
+      button.setAttribute('aria-pressed',breaks[key] === value);
+      button.onclick = () => {
+        group.querySelector('[aria-pressed=true]').setAttribute('aria-pressed','false');
+        button.setAttribute('aria-pressed','true');
+        breaks[key] = value;
+        showSequence();
+      };
+      group.append(button);
+    }
+    get('timing').append(group);
+  }
+  showSequence();
   let pauseTimer;
+  const rest = document.querySelector('.rest-ring');
   get('take').onclick = function () {
     const panel = this.closest('.settings');
     const title = get('break-title');
     const stop = () => {
       panel.classList.remove('resting');
+      rest.hidden = true;
       title.textContent = 'Long-session breaks';
       clearInterval(pauseTimer);
       pauseTimer = null;
-      this.textContent = 'Try a 30-second break';
+      showSequence();
     };
-    if (pauseTimer) {
-      get('rest').value = 0;
-      return stop();
-    }
+    if (pauseTimer) return stop();
     const began = performance.now();
-    get('rest').value = 0;
     panel.classList.add('resting');
-    title.textContent = 'Take a break · 30 s';
-    this.textContent = 'Resume';
-    pauseTimer = setInterval(() => {
-      get('rest').value = (performance.now() - began) / 1000;
-      const remaining = Math.ceil(30 - get('rest').value);
-      title.textContent = 'Take a break · ' + remaining + ' s';
-      if (remaining <= 0) stop();
-    },250);
+    rest.hidden = false;
+    title.textContent = 'Take a break';
+    this.textContent = 'Close preview';
+    function beat() {
+      const elapsed = (performance.now()-began)/1000;
+      if (elapsed >= breaks.first) return stop();
+      rest.querySelector('strong').textContent = ['Breathe in','Hold','Breathe out','Hold'][Math.floor(elapsed/5)%4];
+      rest.querySelector('span').textContent = Math.floor(Math.ceil(breaks.first-elapsed)/60) + ':' + String(Math.ceil(breaks.first-elapsed)%60).padStart(2,'0');
+      rest.style.setProperty('--left', (1-elapsed/breaks.first)*360+'deg');
+    }
+    beat();
+    pauseTimer = setInterval(beat,500);
   };
   get('goal').onclick = function () {
     const done = this.dataset.done !== 'yes';
@@ -237,12 +411,12 @@
       bar.style.left = start/1440*100 + '%';
       bar.style.height = (4 + (end-start)/6) + 'cqw';
       bar.style.background = app.color;
-      bar.style.animationDelay = start/1100 + 's';
+      bar.style.width = 'max(1.7cqw,' + (end-start)/14.4 + '%)';
       events.append(bar);
       return bar;
     });
   });
-  const duration = m => (m >= 60 ? Math.floor(m/60) + ' h ' : '') + m%60 + ' min';
+
   function showUsage(value) {
     let total = 0;
     for (const app of apps) {
@@ -265,19 +439,72 @@
         else if (entry.intersectionRatio >= .35) entry.target.classList.add('in-view');
       }
     }, {threshold:[0,.35]});
-    document.querySelectorAll('.work,.report,#dial,.settings').forEach(el => scenes.observe(el));
+    document.querySelectorAll('.work,.report').forEach(el => scenes.observe(el));
   }
-  get('hour').oninput = function () {
-    const value = Number(this.value);
-    const daylight = Math.max(0, Math.min(1, (value-360)/120, (1200-value)/120));
-    this.closest('.day-scene').style.setProperty('--darkness', 1-daylight);
-    const two = n => String(n).padStart(2, '0');
-    const time = two(Math.floor(value/60)) + ':' + two(value%60);
-    this.setAttribute('aria-valuetext', time + ', ' + showUsage(value) + ' of screen time');
-    this.parentNode.querySelector('output').textContent = time;
-    this.parentNode.style.setProperty('--cursor', value / 1440 * 100 + '%');
+  // TodayUsageTimelineCanvas: the playhead stays put while inspecting sessions.
+  const hour = get('hour');
+  const track = hour.parentElement;
+  const bubble = track.querySelector('output');
+  const now = 1350;
+  showUsage(now);
+  hour.value = now;
+  function clearSelection() {
+    bubble.hidden = true;
+    track.classList.remove('inspecting');
+    hour.value = now;
+    hour.setAttribute('aria-valuetext',clock(now));
+  }
+  function inspect(minute, x) {
+    let description = clock(minute);
+    for (const app of apps) {
+      const index = app.sessions.findIndex(([a,b],i) => {
+        if (x == null) return minute >= a && minute < b;
+        const rect = app.bars[i].getBoundingClientRect();
+        return x >= rect.left && x <= rect.right;
+      });
+      if (index < 0) continue;
+      const [a,b] = app.sessions[index];
+      if (x != null) minute = (a+b)/2;
+      description = app.name + ' · ' + (b-a) + ' min · ' + clock(a) + ' – ' + clock(b);
+      break;
+    }
+    hour.value = Math.floor(minute);
+    hour.setAttribute('aria-valuetext',description);
+    track.style.setProperty('--cursor',minute/14.4+'%');
+    bubble.textContent = description;
+    bubble.hidden = false;
+    track.classList.add('inspecting');
+  }
+  function selectX(x) {
+    const rect = track.getBoundingClientRect();
+    inspect(Math.max(0,Math.min(1439,Math.floor((x-rect.left)/rect.width*1440))),x);
+  }
+  let hold, origin, scrubbing = false;
+  function cancelHold() {
+    clearTimeout(hold);
+    origin = null;
+    scrubbing = false;
+  }
+  hour.onpointerdown = e => {
+    e.preventDefault();
+    if (!e.isPrimary || e.pointerType === 'mouse') return;
+    origin = e;
+    hold = setTimeout(() => { scrubbing = true; selectX(e.clientX); },250);
   };
-  get('hour').oninput();
+  hour.onpointermove = e => {
+    if (e.pointerType === 'mouse' || scrubbing) selectX(e.clientX);
+    else if (origin && Math.hypot(e.clientX-origin.clientX,e.clientY-origin.clientY)>12) cancelHold();
+  };
+  hour.onpointerup = e => {
+    if (origin && !scrubbing) bubble.hidden ? selectX(e.clientX) : clearSelection();
+    cancelHold();
+  };
+  hour.onpointercancel = cancelHold;
+  hour.onpointerleave = e => { if (e.pointerType === 'mouse') clearSelection(); };
+  hour.oninput = () => inspect(Number(hour.value));
+  hour.onblur = clearSelection;
+  hour.onkeydown = e => {if (e.key === 'Escape') clearSelection();};
+  clearSelection();
   get('locked').onclick = () => {
     get('blocked').textContent = 'Blocked';
     feedback(document.querySelector('.strict > .padlock'));
