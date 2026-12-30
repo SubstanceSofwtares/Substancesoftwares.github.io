@@ -7,12 +7,12 @@
   <meta name="description" content="Set app limits around your work hours, location and goals. Share rules between iPhone and Mac with iCloud and take breaks after long stretches of screen time.">
   <meta name="theme-color" content="#0b181a">
   <link rel="icon" href="../assets/apps/blackscreen.webp">
-  <link rel="stylesheet" href="style.css?v=story3">
-  <link rel="stylesheet" href="crt/intro.css?v=story3">
-  <link rel="stylesheet" href="scenes.css?v=story3">
-  <link rel="stylesheet" href="presentation.css?v=story3">
-  <script defer src="scenes.js?v=story3"></script>
-  <script defer src="experience.js?v=story3"></script>
+  <link rel="stylesheet" href="style.css?v=native4">
+  <link rel="stylesheet" href="crt/intro.css?v=native4">
+  <link rel="stylesheet" href="scenes.css?v=native4">
+  <link rel="stylesheet" href="presentation.css?v=native4">
+  <script defer src="scenes.js?v=native4"></script>
+  <script defer src="experience.js?v=native4"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -113,12 +113,12 @@
       </article>
       <article class="work">
         <div><small>During work hours</small><h2>At work.<br><em>On task.</em></h2>
-          <p>Block distractions only while you’re at the office during work hours. Try leaving the office to see the rule switch off.</p>
+          <p>Block distractions only while you’re at the office during work hours. In this example, it’s 10 AM. Leave the office to see the rule switch off.</p>
           <a class="link" href="assets/rules.webp">See rules on Mac</a>
         </div>
         <div class="rule office">
           <div class="beacon" aria-hidden="true"><i></i></div>
-          <strong>Work <em id="rule-state" aria-live="polite">Active</em></strong><span>Group <b>Distractions</b></span><span>Moment <b>9 AM – 5 PM</b></span><span>Condition <b>At work</b></span><button class="try" id="office" aria-pressed="true">Leave the office</button></div>
+          <strong>Work <em id="rule-state" aria-live="polite">Active</em></strong><span>Group <b>Distractions</b></span><span>Moment <b>9 AM – 5 PM</b></span><span>Condition <b>At work</b></span><button class="try" id="office" aria-label="At the office" aria-pressed="true">Leave the office</button></div>
       </article>
       <article class="night">
         <div><small>Before a workday</small><h2>Make room for sleep.</h2>
@@ -126,8 +126,14 @@
           <a class="link" href="assets/block-strict.webp">See strict protection on iPhone</a>
         </div>
         <div class="rule sleep"><strong>Bedtime</strong><span>Group <b>Social apps</b></span><span>Moment <b>Before bed</b></span><span>Condition <b>Work tomorrow</b></span>
-          <label for="bed">Bedtime</label><output for="bed">10 PM – 7 AM</output>
-          <input type="range" id="bed" min="19" max="24" value="22"></div>
+          <span>Bedtime 22:30 · Wake-up 07:00</span>
+          <label>Start blocking <select id="bed"></select></label>
+          <label>Stop blocking <select id="stop-mode">
+            <option value="wake">At wake-up</option><option value="clock">At a set time</option><option value="after">After bedtime</option>
+          </select></label>
+          <input type="time" aria-label="Stop time" id="stop-time" value="02:00" required hidden>
+          <select id="after-bed" aria-label="Time after bedtime" hidden></select>
+          <output id="window" for="bed stop-mode stop-time after-bed"></output></div>
       </article>
     </fieldset>
     <p class="note">Illustrative examples. Links open test screenshots in French or English.</p>
@@ -135,7 +141,7 @@
   <section id="limits" class="wrap lab" aria-labelledby="limits-title">
     <small>App limits</small>
     <h2 id="limits-title">One limit for the <em>whole group.</em></h2>
-    <p>Pick a few apps and set the time they share. Try it here without changing your settings.</p>
+    <p>Choose how much time these apps share. Once it runs out, they stay blocked until the period ends.</p>
     <div class="duo">
       <div class="panel" id="social">
         <h3>Social</h3>
@@ -145,9 +151,12 @@
       </div>
       <div class="panel" id="budget">
         <div id="selection" aria-hidden="true"></div>
-        <label for="limit">Daily limit</label>
-        <output for="limit">30 min</output>
-        <input type="range" id="limit" min="5" max="60" step="5" value="30">
+        <div class="quota" role="group" aria-label="Time allowance">
+          <button id="less" aria-label="Less time">−</button>
+          <div><output id="limit">1 h</output>per period</div>
+          <button id="more" aria-label="More time">+</button>
+        </div>
+        <div id="presets"></div>
       </div>
     </div>
   </section>
@@ -171,7 +180,7 @@
   <section class="wrap" id="timeline">
     <small>Screen time · Daily timeline</small>
     <h2>See your day <em>unfold.</em></h2>
-    <p>Drag through a sample day to see where your time went. Usage reports are separate for each device.</p>
+    <p>Hover or tap to inspect a session. Hold and drag to explore the day. Usage reports are separate for each device.</p>
     <div class="report">
       <div class="day-scene vignette">
         <div class="chart">
@@ -180,8 +189,8 @@
             <div class="sky" aria-hidden="true"><i>☾</i><i>☀</i><i>☾</i></div>
             <div class="events" aria-hidden="true">
             </div>
-            <output for="hour">14:20</output>
-            <input id="hour" aria-label="Explore the example day by minute" type="range" min="0" max="1439" value="860">
+            <span class="now">22:30</span><output for="hour" hidden></output>
+            <input id="hour" aria-label="Explore the example day by minute" type="range" min="0" max="1439" value="1350" aria-describedby="total">
           </div>
           <div class="ticks" aria-hidden="true"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span></div>
         </div>
@@ -198,15 +207,15 @@
     <div>
       <small>During a long session</small>
       <h2>Break the <em>scroll.</em></h2>
-      <p>Even when you switch apps, a long session can turn into doomscrolling. Try a 30-second pause after 20 minutes, with 15 seconds added to each new break.</p>
+      <p>Even when you switch apps, a long session can turn into doomscrolling. Choose when to pause and how much longer each break lasts. Music and excluded apps don’t count.</p>
       <a class="link" href="assets/break.webp">See a break on iPhone</a>
     </div>
     <div class="settings">
       <svg class="cup" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10h19v10a8 8 0 0 1-8 8h-3a8 8 0 0 1-8-8zM23 12h2a5 5 0 0 1 0 10h-2M9 6V3m6 3V1"/></svg>
-      <b id="break-title">Long-session breaks</b><progress id="rest" max="30" value="0" aria-label="Break progress"></progress>
-      <div>Pause after <strong>20 min</strong></div>
-      <div>First break <strong>30 s</strong></div>
-      <div>Each next break <strong>+15 s</strong></div><button class="try" id="take">Try a 30-second break</button>
+      <b id="break-title">Long-session breaks</b><section class="rest-ring" hidden><strong></strong><span></span></section>
+      <div id="timing"></div>
+      <output id="sequence"></output>
+      <button class="try" id="take">Preview a 30-second break</button>
     </div>
   </section>
   <section class="wrap lake" id="focus">
@@ -215,7 +224,8 @@
       <a class="link" href="assets/focus.webp">See Focus on Mac</a>
     </div>
     <div class="console">
-      <div id="dial" role="slider" tabindex="0" aria-label="Focus duration in minutes" aria-valuemin="5" aria-valuemax="60" aria-valuenow="25"><strong>25 min</strong><i aria-hidden="true"></i></div>
+      <div id="dial" role="slider" tabindex="0" aria-label="Focus duration in minutes" aria-valuemin="1" aria-valuemax="120" aria-valuenow="25"><canvas aria-hidden="true"></canvas><span class="ripple" aria-hidden="true"></span>
+        <svg class="hit" aria-hidden="true"><circle cx="50%" cy="50%"/></svg><strong>25 min</strong><i aria-hidden="true"></i></div>
       <button class="try" id="start">Start preview</button>
     </div>
   </section>
