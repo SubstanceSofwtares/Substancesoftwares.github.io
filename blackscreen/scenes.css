@@ -23,7 +23,7 @@ output {display:block; font-variant-numeric:tabular-nums; margin-top:.7rem; colo
 #social img,#selection img{width:34px;padding:6px;border-radius:10px;filter:invert(1);background:#00dede}
 #social label:nth-of-type(2) img,#selection .pink{background:linear-gradient(45deg,#0036e2,#36d37e,#b59222)}
 #social label:last-child img,#selection .black{background:#eee}
-#budget,.strict,.widget,.console {display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#budget,.strict,.console {display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 #budget {background:linear-gradient(#060d09aa,#0a0c0ebf),url(assets/morning.webp) 83% center/cover}
 #selection {display:flex;gap:.6rem;min-height:34px;margin-bottom:1.2rem}
 #budget output,.strict strong {font-size:clamp(2.35rem,4vw,4rem);line-height:1.15;font-weight:650;letter-spacing:-.05em;color:white}
@@ -76,7 +76,7 @@ fieldset .pause {background:transparent;padding-inline:0}
   text-shadow:0 2px 12px #000; backdrop-filter:none;
 }
 .breathing {background-position:center,15% 68%;background-size:cover,138% auto}
-.breathing strong,.strict h2,.widget h2 {margin:5cqw 0 0;font:600 clamp(1.1rem,6cqw,2.4rem)/1.1 system-ui;letter-spacing:-.04em}
+.breathing strong,.strict h2 {margin:5cqw 0 0;font:600 clamp(1.1rem,6cqw,2.4rem)/1.1 system-ui;letter-spacing:-.04em}
 .orb {
   position:relative; width:38%;aspect-ratio:1;border-radius:50%;
   border:1px solid #c2dcbac9;background:radial-gradient(#91b69229,#07101366);
@@ -89,11 +89,11 @@ fieldset .pause {background:transparent;padding-inline:0}
 .orb button::before {content:"";position:absolute;top:31%;left:44%;width:13%;height:15%;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
 .orb[data-step] button::before {clip-path:none;background:linear-gradient(90deg,currentColor 32%,transparent 32% 68%,currentColor 68%)}
 .orb span {position:absolute;top:54%;font-size:clamp(.88rem,4cqw,1.55rem);font-weight:550;pointer-events:none;font-variant-numeric:tabular-nums}
-.app-strip,.menu-preview {
+.app-strip {
   background:linear-gradient(115deg,#181d20ed,#0b0e11e6);border:1px solid #ffffff27;
   box-shadow:0 8px 26px #0006;backdrop-filter:blur(16px);
 }
-.app-strip,.menu-preview {
+.app-strip {
   width:75%;min-height:44px;margin:0 auto 4cqw;display:flex;align-items:center;
   gap:2.5cqw;padding:2.5cqw 3.6cqw;color:white;border-radius:3cqw;
   font:600 clamp(.78rem,3.55cqw,1.3rem)/1.25 system-ui;
@@ -107,27 +107,11 @@ fieldset .pause {background:transparent;padding-inline:0}
 .strict em {background:#fbb34221;border-radius:3rem;padding:1cqw 2cqw}
 .strict em svg {stroke:currentColor;width:1em;height:1em}
 .strict .app-strip:hover,.orb:hover {border-color:var(--accent)}
-.widget {display:block;text-align:left;background:linear-gradient(#01081042,#03101755),url(assets/lake.webp) center 46%/cover}
-.menu-preview {width:91%;margin:7cqw auto 0;min-height:0;padding:1.6cqw 3cqw;font-size:3.3cqw;border-radius:6cqw}
-.menu-preview img {width:4cqw;border-radius:23%}
-.menu-preview b {margin-left:auto;color:var(--accent);border:1px solid #adc6b96b;border-radius:3rem;padding:.45cqw 2cqw}
-.menu-preview svg {stroke:white}
-.widget h2 {margin:4cqw 0 0 7cqw;text-shadow:0 2px 10px #000}
-.widget-controls {display:flex;align-items:center;justify-content:space-around;margin:2cqw 4cqw}
-.mini {width:31cqw;aspect-ratio:1;display:grid;place-items:center;position:relative;background:#050d10b8;border-radius:50%;font-size:5.3cqw;letter-spacing:-.04em}
-.mini::before {content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#cee5c5 var(--arc),#475b50 0);mask:radial-gradient(closest-side,transparent 89%,black 91%)}
-#device {display:flex;align-items:center;gap:1.6cqw;border:0;border-radius:5rem;background:var(--accent);color:#101712;font:600 clamp(.76rem,3.5cqw,1.25rem) system-ui;min-height:44px;padding:2.2cqw 4cqw;cursor:pointer}
-#device svg {stroke:currentColor}
-.phone .menu-preview {width:74%;border-radius:2cqw}
-.phone .mini {border-radius:25%;box-shadow:0 0 0 2cqw #0b1115cc}
 @media(max-width:480px){
   .vignette {aspect-ratio:1.28}
   .app-strip {width:88%}
-  .widget-controls {margin-top:7cqw}
-  .mini {width:36cqw}
   .orb {width:43%}
 }
 @media(prefers-reduced-motion:no-preference){
   .orb::after {transition:transform 1s linear}
-  .menu-preview,.mini {transition:width .5s,border-radius .5s,box-shadow .45s}
 }

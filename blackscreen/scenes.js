@@ -367,13 +367,4 @@
     feedback(document.querySelector('.strict > .padlock'));
     feedback(get('blocked'));
   };
-  get('device').onclick = function () {
-    const phone = this.closest('.widget').classList.toggle('phone');
-    const name = phone ? 'iPhone' : 'MacBook';
-    this.querySelector('span').textContent = name;
-    this.setAttribute('aria-label','Switch device preview, currently ' + name);
-    this.querySelector('rect').setAttribute('width', phone ? 10 : 18);
-    this.querySelector('rect').setAttribute('x', phone ? 7 : 3);
-    feedback(get('remaining'));
-  };
 })();
