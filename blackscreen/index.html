@@ -7,14 +7,14 @@
   <meta name="description" content="Set app limits around your work hours, location and goals. Share rules between iPhone and Mac with iCloud and take breaks after long stretches of screen time.">
   <meta name="theme-color" content="#0b181a">
   <link rel="icon" href="../assets/apps/blackscreen.webp">
-  <link rel="stylesheet" href="style.css?v=life5">
-  <link rel="stylesheet" href="crt/intro.css?v=life5">
-  <link rel="stylesheet" href="scenes.css?v=life5">
-  <link rel="stylesheet" href="presentation.css?v=life5">
-  <link rel="stylesheet" href="moments.css?v=life5">
-  <script defer src="moments.js?v=life5"></script>
-  <script defer src="scenes.js?v=life5"></script>
-  <script defer src="experience.js?v=life5"></script>
+  <link rel="stylesheet" href="style.css?v=glide8">
+  <link rel="stylesheet" href="crt/intro.css?v=glide8">
+  <link rel="stylesheet" href="scenes.css?v=glide8">
+  <link rel="stylesheet" href="presentation.css?v=glide8">
+  <link rel="stylesheet" href="moments.css?v=glide8">
+  <script defer src="moments.js?v=glide8"></script>
+  <script defer src="scenes.js?v=glide8"></script>
+  <script defer src="experience.js?v=glide8"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -30,7 +30,6 @@
 <h1 id="name">BlackScreen</h1>
 <p>Protect your focus and set boundaries around distracting apps.</p>
 <a class="cta" href="#sync">Explore features <span aria-hidden="true">↓</span></a>
-<button id="replay" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>Replay intro</button>
 </div>
 <div class="art" aria-hidden="true">
 <div class="screen">
@@ -89,7 +88,6 @@
           <path pathLength="100" d="M24 42 Q42 55 59 38"/>
         </svg>
       </div>
-      <button class="try" id="sync-demo" hidden>↻ Replay sync</button>
       <a class="link" href="#sharing">What stays on each device? ↓</a>
     </figure>
   </section>
@@ -110,19 +108,23 @@
         <div class="desk-copy"><h3>Look up from<br>the screen.</h3>
         <p>After 30 minutes across work apps, step away from the desk, stretch or rest your eyes. Your work can wait a moment.</p></div>
         <div class="transport">
-          <button id="play-film" aria-label="Replay preview">↻</button>
-          <div class="steps" role="group" aria-label="Preview moment">
-            <button data-frame="0">30 min</button><button data-frame="1" aria-pressed="true">Pause</button><button data-frame="2">Resume</button>
-          </div>
+          <div class="steps" aria-label="Preview sequence"><span>30 min</span><span aria-current="step">Pause</span><span>Resume</span></div>
+          <button id="play-film" aria-label="Pause preview" hidden></button>
         </div>
-        <span class="caption">Time-lapse preview · Example settings</span>
+        <span class="caption">Time-lapse preview · Choose whether to resume</span>
       </div>
-      <div class="computer" aria-hidden="true">
+      <div class="computer" role="group" aria-label="Mac break simulation">
         <div class="display">
           <div class="watch-copy player"><b><img src="crt/icons/youtube.svg" alt=""> YouTube</b><i></i><span>30 min</span></div>
           <div class="desk-copy doc"><b>Project notes</b><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="interlude"><span>30 minutes on screen</span><strong>Take a breath</strong><div class="air">0:30</div></div>
-          <div class="resumed">Ready when you are</div>
+          <div class="warning" hidden><div><b></b>The screen is switching off</div></div>
+          <div class="interlude">
+            <div class="cue"><strong>Take a break</strong><span>Take three deep breaths.</span></div>
+            <div class="air"><b>Breathe in</b><span>0:30</span></div>
+            <div class="decision"><button id="leave-app">Close app</button><button id="resume-app" disabled>Resume</button></div>
+          </div>
+          <div class="blackout" hidden><i></i></div>
+          <div class="closed" hidden>App closed</div>
         </div>
       </div>
     </div>
@@ -228,12 +230,12 @@
     <p>Make time for a language lesson, meditation or a workout before opening social apps. Pick one goal or a whole morning routine.</p></div>
     <div class="garden">
       <div><small>Morning routine · Example</small><h3>First things first.</h3>
-      <p>Finish a lesson in Duolingo, meditate, then stretch with a yoga app. Try all three below to unlock Instagram. On iPhone, a workout recorded in Apple Health can count as a goal too.</p>
+      <p>Finish a lesson in Duolingo, meditate, then stretch with a yoga app. Complete all three to unlock Instagram. On iPhone, a workout recorded in Apple Health can count as a goal too.</p>
       <a class="link" href="assets/block-goal.webp">See goals on iPhone</a></div>
       <div class="routine">
-        <button aria-pressed="false">Language lesson <span>5 min</span></button>
-        <button aria-pressed="false">Meditation <span>4 min</span></button>
-        <button aria-pressed="false">Yoga &amp; stretching <span>10 min</span></button>
+        <button aria-pressed="false"><img src="assets/lesson.svg" alt="">Language lesson <span>5 min</span></button>
+        <button aria-pressed="false"><img src="assets/meditation.svg" alt="">Meditation <span>4 min</span></button>
+        <button aria-pressed="false"><img src="assets/yoga.svg" alt="">Yoga &amp; stretching <span>10 min</span></button>
         <output id="routine-result"><img src="crt/icons/instagram.svg" alt="">Instagram <b>Locked · 0/3</b></output>
       </div>
     </div>

@@ -1,5 +1,5 @@
 /* A continuous display surface, with interactive examples framed by the app's landscapes. */
-:root {--space:clamp(4.5rem,9vw,9rem);--edge:clamp(1rem,3vw,2.4rem)}
+:root {--space:clamp(3rem,5.25vw,5rem);--edge:clamp(1rem,3vw,2.4rem)}
 body {font-family:system-ui,-apple-system,sans-serif}
 section[id],#sharing {scroll-margin-top:1.5rem}
 header .studio {font-size:clamp(1rem,1.5vw,1.25rem);letter-spacing:-.05em}
@@ -20,9 +20,6 @@ small,.platform,legend {font-size:.77rem;letter-spacing:.15em;font-weight:650;co
 }
 #hero .cta,.button {background:var(--accent);border:0;border-radius:3rem;color:var(--night);gap:1.2em;line-height:1.5;padding:.92em 1.45em;font-size:1.04rem}
 #hero .cta:hover,.button:hover {background:#e2f0df;text-decoration:none}
-#replay:not([hidden]) {display:inline-flex;align-items:center;vertical-align:middle;gap:.45rem;margin-left:.65rem;background:none;color:var(--muted);padding:.8rem;border:0;cursor:pointer;font:550 .98rem system-ui}
-#replay:hover {color:white}
-#replay svg {width:1.15em}
 .topics a {flex:1}
 .topics a+a {border-left:1px solid var(--line)}
 .topics a:hover {color:var(--accent);text-decoration:none}
@@ -49,7 +46,7 @@ p {line-height:1.56;letter-spacing:-.018em}
 #focus {margin-top:0;min-height:clamp(520px,46vw,700px);border-radius:var(--edge)}
 #dial {width:min(100%,330px);box-shadow:0 22px 65px #020508a1,inset 0 1px 5px #fff5}
 #start {min-width:12rem}
-#breaks {padding-block:var(--space)}
+#breaks {padding-top:0}
 .settings {background:linear-gradient(#0b1014a1,#090d0fee),url(assets/room.webp) center/cover;text-align:center}
 .settings .cup {width:2.4rem;height:2.4rem;margin-bottom:.6rem}
 .settings div {color:var(--muted);font-size:.95rem;padding:.75rem 0}
@@ -88,19 +85,43 @@ footer {margin-top:0}
   .gallery,.extras {gap:4rem}
   #focus {background-position:66% 46%;min-height:0;padding:3rem 6%}
   #hero .art:after {inset:-15% -3%}
-  #replay:not([hidden]) {padding:.6rem .3rem;font-size:.85rem}
   #hero .cta {font-size:.95rem;gap:.7em}
 }
 @media(max-width:370px) {
   #hero .cta {font-size:.87rem;padding:.85rem 1rem}
-  #replay:not([hidden]) {margin-left:.25rem;font-size:.8rem}
   .topics span {gap:.4em}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .topics a:hover svg,#replay:hover svg {transform:rotate(-22deg)}
-  .topics svg,#replay svg,.settings :is(b,.cup,progress) {transition:transform .5s ease}
-  .guide-body details[open] ul {animation:open-copy .32s ease-out}
-  @keyframes open-copy {from {opacity:0;transform:translateY(-.35rem)}}
+  .topics a:hover svg {transform:rotate(-22deg)}
+  .topics svg,.settings :is(b,.cup,progress) {transition:transform .5s ease}
+  /* Native anchor navigation preserves URL, focus, history and user interruption. */
+  html {scroll-behavior:smooth}
+  a[href^="#"],summary {
+    transition:color .24s ease,background-color .24s ease,border-color .24s ease,
+      text-decoration-color .24s ease,scale .24s cubic-bezier(.15,.83,.3,1.04);
+  }
+  a[href^="#"]:active {scale:.98}
+  .topics span:after,.button span,.cta span {transition:translate .32s cubic-bezier(.2,.8,.2,1)}
+  .topics a:is(:hover,:focus-visible) span:after,
+  :is(.button,.cta):is(:hover,:focus-visible) span {translate:0 .2rem}
+  .guide-body summary:after {transition:rotate .32s cubic-bezier(.2,.8,.2,1)}
+  .guide-body details[open] summary:after {rotate:180deg}
+
+  @supports (interpolate-size:allow-keywords) and selector(details::details-content) {
+    details::details-content {
+      interpolate-size:allow-keywords;
+      height:0;
+      opacity:0;
+      overflow:clip;
+      transition:height .42s cubic-bezier(.22,.8,.24,1),opacity .24s ease,
+        content-visibility .42s allow-discrete;
+    }
+    details[open]::details-content {height:auto;opacity:1}
+  }
+  @supports not (interpolate-size:allow-keywords) {
+    details[open] > :not(summary) {animation:open-copy .32s ease-out}
+    @keyframes open-copy {from {opacity:0;transform:translateY(-.35rem)}}
+  }
 }
 
 /* The timeline follows the selected sample time. */
@@ -119,7 +140,7 @@ footer {margin-top:0}
   .day-scene::after {transition:opacity .45s}
   .goals.completed::before {transform:scale(1.08)}
   .goals::before {transition:transform .7s ease}
-  #hero .art:after {animation:signal-field 2s ease-out}
+  #hero .art:after {animation:signal-field 2s ease-out forwards}
   @keyframes signal-field {
     0%,40% {opacity:.25; transform:rotate(-25deg) scale(1.16,.85)}
     72% {opacity:1; transform:rotate(-25deg) scale(1.39,1.04)}
@@ -186,8 +207,6 @@ footer {margin-top:0}
 .sync-signal {position:absolute;inset:0;width:100%;height:100%;stroke:white;stroke-width:.7;filter:drop-shadow(0 0 .8cqw #baffcb);pointer-events:none}
 .sync-signal path {stroke-dasharray:1 110;stroke-dashoffset:2;opacity:0}
 .sync-signal path:first-child {stroke:var(--accent);stroke-width:.32;stroke-dasharray:42 110;stroke-dashoffset:43}
-#sync-demo {margin:1rem 1rem 0 0;background:transparent;color:var(--accent);border:1px solid #bcd5be55;font-size:.95rem}
-#sync-demo:hover {background:#bcd5be18}
 .pair .link {display:inline-block;margin-top:1rem;font-size:.9rem}
 @media(prefers-reduced-motion:no-preference) {
   .sync-playing .sync-mac,.sync-playing .sync-phone {animation:device-rise .85s cubic-bezier(.2,.8,.25,1) backwards}
@@ -211,8 +230,6 @@ footer {margin-top:0}
   .sync-stage {width:110%;margin-left:-5%}
   .sync-rule {font-size:2.7cqw;padding-inline:2cqw;width:38cqw}
   .sync-rule strong {font-size:3.75cqw}
-  #sync-demo {display:block;margin-inline:auto}
-  #sync-demo[hidden] {display:none}
 }
 
 /* Product tour */

@@ -61,10 +61,6 @@ output {display:block; font-variant-numeric:tabular-nums; margin-top:.7rem; colo
   position:absolute; pointer-events:none; z-index:5; width:5px; height:5px;
   opacity:0; border-radius:50%; background:#fff; box-shadow:0 0 9px 2px #c9b8ff;
 }
-@media (prefers-reduced-motion:no-preference) {
-  .lab,.lake,.extras,.settings {transition:opacity .55s,translate .65s cubic-bezier(.22,1,.36,1)}
-  .scene-entering {translate:0 20px}
-}
 
 /* Product scenes use the available column as their scale reference. */
 .vignette {
