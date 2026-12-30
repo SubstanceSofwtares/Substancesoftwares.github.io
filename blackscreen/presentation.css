@@ -74,8 +74,8 @@ p {line-height:1.56;letter-spacing:-.018em}
 .gallery article,.extras>div {display:flex;flex-direction:column;min-width:0;align-items:start}
 .gallery h2,.extras>div>h2 {font-size:clamp(1.95rem,3.05vw,3rem)}
 .gallery p,.extras p {max-width:46ch}
-.gallery .goals,.extras .vignette {width:100%;margin-top:2rem}
-.gallery .goals {padding:clamp(5rem,8vw,8rem) 6% 5%;border-radius:1.5rem}
+.goal-preview .goals,.extras .vignette {width:100%;margin-top:2rem}
+.goal-preview .goals {padding:clamp(5rem,8vw,8rem) 6% 5%;border-radius:1.5rem}
 .goals:before {background:linear-gradient(transparent 10%,#101316 39%),var(--art) 83% top/auto 43% no-repeat}
 .goals.completed #unlock {color:#dcffd9;text-shadow:0 0 12px #bcd5be77}
 #unlock {display:inline-block;margin-left:1rem}
@@ -92,8 +92,8 @@ footer {margin-top:0}
 @media(min-width:851px) {
   .gallery,.extras {grid-template-columns:repeat(2,minmax(0,1fr))}
   .gallery p,.extras p {min-height:5.4em}
-  .gallery .goals,.gallery .day-scene {aspect-ratio:auto;min-height:clamp(370px,30vw,420px)}
-  .gallery .day-scene {background-size:cover,auto 48%}
+  .goal-preview .goals {aspect-ratio:auto;min-height:clamp(370px,30vw,420px)}
+  #timeline .day-scene {background-size:cover,auto 48%}
   #breaks .settings {grid-row:1;grid-column:1}
 }
 @media(max-width:850px) {
@@ -122,7 +122,7 @@ footer {margin-top:0}
 }
 
 /* The timeline follows the selected sample time. */
-.gallery .day-scene {
+#timeline .day-scene {
   position:relative; isolation:isolate; background:#0b0f11;
 }
 .day-scene::before,.day-scene::after {
@@ -231,4 +231,83 @@ footer {margin-top:0}
   .sync-rule strong {font-size:3.75cqw}
   #sync-demo {display:block;margin-inline:auto}
   #sync-demo[hidden] {display:none}
+}
+
+/* Product tour */
+.topics {gap:0}
+.topics a {padding-block:.65rem}
+#examples .work {
+  position:relative;isolation:isolate;overflow:hidden;padding:clamp(2rem,5vw,5rem);
+  background:#080d13;box-shadow:inset 0 0 0 1px #ffffff18;
+}
+.work:before {
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,#090e14ed,transparent 90%),url(assets/work.webp) 90% center/cover;
+}
+.work h2 {font-size:clamp(3rem,6vw,6rem)}
+.work p {color:#ebeced;max-width:31ch}
+#examples .office {
+  margin-top:clamp(9rem,16vw,14rem);overflow:visible;
+  background:linear-gradient(120deg,#1d2024e8,#090e13eb);backdrop-filter:blur(20px);
+  border:1px solid #ffffff36;border-radius:1.55rem;padding:clamp(1.2rem,3vw,2.4rem);
+  box-shadow:0 20px 50px #0006;
+}
+#examples .office:before {display:none}
+.office strong {display:flex;align-items:center;justify-content:space-between}
+#rule-state {font-size:.92rem;letter-spacing:0}
+#rule-state:before {content:"";display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor;margin-right:.5rem}
+.beacon {position:absolute;bottom:calc(100% + 4rem);left:50%;color:#fff4d2}
+.beacon i,.beacon:before,.beacon:after {content:"";position:absolute;inset:-.45rem;border-radius:50%;background:currentColor;box-shadow:0 0 22px 4px #ffcd7d}
+.beacon:before,.beacon:after {inset:-2rem;background:none;border:1px solid #ffedc879;box-shadow:none}
+.beacon:after {inset:-3.35rem}
+.work:has([aria-pressed=false]):before {filter:grayscale(1) brightness(.46)}
+.office:has([aria-pressed=false]) :is(.beacon,#rule-state) {color:#bdc4ca}
+.office:has([aria-pressed=false]) .beacon {opacity:0}
+#examples .sleep:before {background-position:center,calc(85% + var(--shift,0%)) top}
+#limits {padding-bottom:0}
+#timeline {border-top:1px solid var(--line);padding-top:var(--space);text-align:center}
+#timeline h2 {font-size:clamp(2.6rem,5vw,5rem)}
+#timeline p {margin-inline:auto;max-width:55ch}
+.report {margin-top:3rem;display:grid;grid-template-columns:58% 1fr;align-items:center;gap:6%;text-align:left}
+#timeline .day-scene {aspect-ratio:1.3}
+#timeline .day-scene:before {background:linear-gradient(transparent 8%,#0b0f11 46%),url(assets/morning.webp) 83% top/auto 45% no-repeat}
+.usage {padding-right:6%;font-variant-numeric:tabular-nums}
+#total {display:block;font-size:clamp(2.3rem,4vw,4rem);letter-spacing:-.06em}
+#by-app div {display:flex;position:relative;align-items:center;gap:.7rem;margin-top:1.35rem;padding-bottom:1rem}
+#by-app img {width:1.6rem;border-radius:.42rem;padding:4px}
+#by-app b {margin-left:auto;color:var(--tone);font-weight:550}
+#by-app div:before,#by-app div:after {content:"";position:absolute;bottom:0;left:0;width:100%;height:.35rem;border-radius:1rem;background:#ffffff16}
+#by-app div:after {background:var(--tone);transform:scaleX(var(--amount));transform-origin:left}
+.events i {transform-origin:bottom}
+@media(max-width:850px) {
+  .report {grid-template-columns:1fr;gap:2rem}
+  .usage {padding:0 3%}
+  .topics span {font-size:clamp(.76rem,2.5vw,1rem)}
+  .topics span:after {display:none}
+  .topics a:nth-child(3) {flex:1.65}
+  #examples .work {padding:1.4rem}
+  .work:before {background:linear-gradient(#080d13 28%,transparent 65%,#080d13),url(assets/work.webp) 88% 62%/auto 55% no-repeat}
+  #examples .office {margin-top:8rem}
+  .track output {line-height:1.4}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .work:before {transition:filter .8s}
+  .work.in-view:before {animation:desk-light 1.65s ease-out}
+  .beacon {transition:opacity .55s}
+  .in-view .beacon:before,.in-view .beacon:after {animation:locate 1.5s cubic-bezier(.15,.7,.25,1) backwards}
+  .in-view .beacon:after {animation-delay:.24s}
+  .work.in-view .office span {animation:show-condition .72s .25s backwards}
+  .work.in-view .office span:nth-of-type(2) {animation-delay:.42s}
+  .work.in-view .office span:nth-of-type(3) {animation-delay:.59s}
+  .report.in-view .events i {animation:grow-event .5s ease-out backwards}
+  .report.in-view #by-app div:after {animation:measure 1.5s cubic-bezier(.2,.8,.2,1) backwards}
+  .settings.in-view .cup {animation:cup-rise 1.2s ease-out}
+  #dial.in-view:before {animation:clockwise 1.45s cubic-bezier(.2,.7,.25,1)}
+  @keyframes desk-light {from {opacity:.25;transform:scale(1.08)}}
+  @keyframes locate {from {opacity:0;transform:scale(.1)} 50% {opacity:1;border-color:#fff}}
+  @keyframes show-condition {from {opacity:0;transform:translateY(.8rem)}}
+  @keyframes grow-event {from {transform:scaleY(0)}}
+  @keyframes measure {from {transform:scaleX(0)}}
+  @keyframes cup-rise {from {opacity:0;translate:0 1rem}}
+  @keyframes clockwise {from {opacity:0;transform:rotate(-150deg)}}
 }

@@ -111,7 +111,8 @@
   get('office').onclick = function () {
     const on = this.getAttribute('aria-pressed') !== 'true';
     this.setAttribute('aria-pressed', on);
-    this.textContent = on ? 'At the office · On' : 'Away · Off';
+    this.textContent = on ? 'Leave the office' : 'Return to the office';
+    get('rule-state').textContent = on ? 'Active' : 'Away · Off';
   };
   get('bed').oninput = function () {
     const time = this.value === '24' ? '12 AM' : (Number(this.value) - 12) + ' PM';
@@ -218,13 +219,61 @@
     if (done) trace(get('minutes'), get('unlock'));
     feedback(get('unlock'));
   };
+  // Illustrative iPhone sessions, in minutes since midnight.
+  const apps = [
+    {name:'YouTube', color:'#bcd5be', sessions:[[405,430],[668,688],[810,830],[1110,1140]]},
+    {name:'Instagram', color:'#c0b9ff', sessions:[[447,462],[600,610],[768,775],[1000,1020],[1280,1290]]},
+    {name:'TikTok', color:'#ffc967', sessions:[[505,515],[713,735],[1160,1180]]}
+  ];
+  const events = document.querySelector('.events');
+  apps.forEach(app => {
+    const row = document.createElement('div');
+    row.style.setProperty('--tone',app.color);
+    row.innerHTML = '<img alt="" src="crt/icons/' + app.name.toLowerCase() + '.svg">' + app.name + '<b></b>';
+    get('by-app').append(row);
+    app.row = row;
+    app.bars = app.sessions.map(([start,end]) => {
+      const bar = document.createElement('i');
+      bar.style.left = start/1440*100 + '%';
+      bar.style.height = (4 + (end-start)/6) + 'cqw';
+      bar.style.background = app.color;
+      bar.style.animationDelay = start/1100 + 's';
+      events.append(bar);
+      return bar;
+    });
+  });
+  const duration = m => (m >= 60 ? Math.floor(m/60) + ' h ' : '') + m%60 + ' min';
+  function showUsage(value) {
+    let total = 0;
+    for (const app of apps) {
+      let minutes = 0;
+      app.sessions.forEach(([start,end],i) => {
+        app.bars[i].style.opacity = start < value ? 1 : .16;
+        minutes += Math.max(0, Math.min(value,end) - start);
+      });
+      app.row.querySelector('b').textContent = duration(minutes);
+      app.row.style.setProperty('--amount',minutes/95);
+      total += minutes;
+    }
+    get('total').textContent = duration(total);
+    return duration(total);
+  }
+  if ('IntersectionObserver' in window) {
+    const scenes = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) entry.target.classList.remove('in-view');
+        else if (entry.intersectionRatio >= .35) entry.target.classList.add('in-view');
+      }
+    }, {threshold:[0,.35]});
+    document.querySelectorAll('.work,.report,#dial,.settings').forEach(el => scenes.observe(el));
+  }
   get('hour').oninput = function () {
     const value = Number(this.value);
     const daylight = Math.max(0, Math.min(1, (value-360)/120, (1200-value)/120));
     this.closest('.day-scene').style.setProperty('--darkness', 1-daylight);
     const two = n => String(n).padStart(2, '0');
     const time = two(Math.floor(value/60)) + ':' + two(value%60);
-    this.setAttribute('aria-valuetext', time);
+    this.setAttribute('aria-valuetext', time + ', ' + showUsage(value) + ' of screen time');
     this.parentNode.querySelector('output').textContent = time;
     this.parentNode.style.setProperty('--cursor', value / 1440 * 100 + '%');
   };
