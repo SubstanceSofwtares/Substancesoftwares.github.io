@@ -45,16 +45,7 @@ p {line-height:1.56;letter-spacing:-.018em}
 #social input:checked:after {content:"";width:9px;height:5px;border:solid var(--night);border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
 #budget {text-align:center}
 #examples {padding:0 0 var(--space)}
-#examples fieldset {border-top:1px solid var(--line);padding-top:2rem}
-#examples legend {padding-right:1.5rem}
 #examples fieldset>label {font-weight:600;letter-spacing:-.025em}
-#examples input:checked+label {background:var(--accent)}
-#examples article {padding:3rem 0 0;background:none;min-height:0}
-#examples .note {font-size:.81rem;margin-top:2rem;color:#a9aeaa}
-#examples .rule {padding-top:clamp(9rem,15vw,14rem);border-radius:var(--edge)}
-#examples .rule:before {background:linear-gradient(transparent 22%,#101316 51%),var(--art) 85% top/auto 53% no-repeat}
-#examples .rule:after,.goals:after {display:none}
-#examples .office span,.goals span {justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:.55rem}
 #focus {margin-top:0;min-height:clamp(520px,46vw,700px);border-radius:var(--edge)}
 #dial {width:min(100%,330px);box-shadow:0 22px 65px #020508a1,inset 0 1px 5px #fff5}
 #start {min-width:12rem}
@@ -87,7 +78,6 @@ footer {margin-top:0}
   .gallery p,.extras p {min-height:5.4em}
   .goal-preview .goals {aspect-ratio:auto;min-height:clamp(370px,30vw,420px)}
   #timeline .day-scene {background-size:cover,auto 48%}
-  #breaks .settings {grid-row:1;grid-column:1}
 }
 @media(max-width:850px) {
   #sync>div {display:block}
@@ -96,7 +86,6 @@ footer {margin-top:0}
   #features {display:block}
   .guide-title {position:static}
   .gallery,.extras {gap:4rem}
-  #examples article {padding-top:1rem}
   #focus {background-position:66% 46%;min-height:0;padding:3rem 6%}
   #hero .art:after {inset:-15% -3%}
   #replay:not([hidden]) {padding:.6rem .3rem;font-size:.85rem}
@@ -229,33 +218,6 @@ footer {margin-top:0}
 /* Product tour */
 .topics {gap:0}
 .topics a {padding-block:.65rem}
-#examples .work {
-  position:relative;isolation:isolate;overflow:hidden;padding:clamp(2rem,5vw,5rem);
-  background:#080d13;box-shadow:inset 0 0 0 1px #ffffff18;
-}
-.work:before {
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(90deg,#090e14ed,transparent 90%),url(assets/work.webp) 90% center/cover;
-}
-.work h2 {font-size:clamp(3rem,6vw,6rem)}
-.work p {color:#ebeced;max-width:31ch}
-#examples .office {
-  margin-top:clamp(9rem,16vw,14rem);overflow:visible;
-  background:linear-gradient(120deg,#1d2024e8,#090e13eb);backdrop-filter:blur(20px);
-  border:1px solid #ffffff36;border-radius:1.55rem;padding:clamp(1.2rem,3vw,2.4rem);
-  box-shadow:0 20px 50px #0006;
-}
-#examples .office:before {display:none}
-.office strong {display:flex;align-items:center;justify-content:space-between}
-#rule-state {font-size:.92rem;letter-spacing:0}
-#rule-state:before {content:"";display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor;margin-right:.5rem}
-.beacon {position:absolute;bottom:calc(100% + 4rem);left:50%;color:#fff4d2}
-.beacon i,.beacon:before,.beacon:after {content:"";position:absolute;inset:-.45rem;border-radius:50%;background:currentColor;box-shadow:0 0 22px 4px #ffcd7d}
-.beacon:before,.beacon:after {inset:-2rem;background:none;border:1px solid #ffedc879;box-shadow:none}
-.beacon:after {inset:-3.35rem}
-.work:has([aria-pressed=false]):before {filter:grayscale(1) brightness(.46)}
-.office:has([aria-pressed=false]) :is(.beacon,#rule-state) {color:#bdc4ca}
-.office:has([aria-pressed=false]) .beacon {opacity:0}
 #limits {padding-bottom:0}
 #timeline {border-top:1px solid var(--line);padding-top:var(--space);text-align:center}
 #timeline h2 {font-size:clamp(2.6rem,5vw,5rem)}
@@ -277,23 +239,7 @@ footer {margin-top:0}
   .topics span {font-size:clamp(.76rem,2.5vw,1rem)}
   .topics span:after {display:none}
   .topics a:nth-child(3) {flex:1.65}
-  #examples .work {padding:1.4rem}
-  .work:before {background:linear-gradient(#080d13 28%,transparent 65%,#080d13),url(assets/work.webp) 88% 62%/auto 55% no-repeat}
-  #examples .office {margin-top:8rem}
   .track output {line-height:1.4}
-}
-@media(prefers-reduced-motion:no-preference) {
-  .work:before {transition:filter .8s}
-  .work.in-view:before {animation:desk-light 1.65s ease-out}
-  .beacon {transition:opacity .55s}
-  .in-view .beacon:before,.in-view .beacon:after {animation:locate 1.5s cubic-bezier(.15,.7,.25,1) backwards}
-  .in-view .beacon:after {animation-delay:.24s}
-  .work.in-view .office span {animation:show-condition .72s .25s backwards}
-  .work.in-view .office span:nth-of-type(2) {animation-delay:.42s}
-  .work.in-view .office span:nth-of-type(3) {animation-delay:.59s}
-  @keyframes desk-light {from {opacity:.25;transform:scale(1.08)}}
-  @keyframes locate {from {opacity:0;transform:scale(.1)} 50% {opacity:1;border-color:#fff}}
-  @keyframes show-condition {from {opacity:0;transform:translateY(.8rem)}}
 }
 
 /* SwiftUI controls · UsageQuotaPicker, AppPressButtonStyle, DatePicker */

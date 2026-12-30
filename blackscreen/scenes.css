@@ -28,9 +28,6 @@ output {display:block; font-variant-numeric:tabular-nums; margin-top:.7rem; colo
 #selection {display:flex;gap:.6rem;min-height:34px;margin-bottom:1.2rem}
 #budget output,.strict strong {font-size:clamp(2.35rem,4vw,4rem);line-height:1.15;font-weight:650;letter-spacing:-.05em;color:white}
 #budget input {max-width:320px}
-.office,.night .sleep,.goals {padding-top:8.5rem}
-:is(.office,.night .sleep,.goals)::before {background:linear-gradient(transparent 35px,#101316 152px),var(--art) 90% top/auto 168px no-repeat}
-.office:has([aria-pressed=false])::before {filter:grayscale(1) brightness(.5)}
 .night label {display:block;margin-top:1rem;text-align:left}
 .night output {margin:0}
 .lake {
