@@ -7,12 +7,12 @@
   <meta name="description" content="Set app limits around your work hours, location and goals. Share rules between iPhone and Mac with iCloud and take breaks after long stretches of screen time.">
   <meta name="theme-color" content="#0b181a">
   <link rel="icon" href="../assets/apps/blackscreen.webp">
-  <link rel="stylesheet" href="style.css?v=sync2">
-  <link rel="stylesheet" href="crt/intro.css?v=sync2">
-  <link rel="stylesheet" href="scenes.css?v=sync2">
-  <link rel="stylesheet" href="presentation.css?v=sync2">
-  <script defer src="scenes.js?v=sync2"></script>
-  <script defer src="experience.js?v=sync2"></script>
+  <link rel="stylesheet" href="style.css?v=story3">
+  <link rel="stylesheet" href="crt/intro.css?v=story3">
+  <link rel="stylesheet" href="scenes.css?v=story3">
+  <link rel="stylesheet" href="presentation.css?v=story3">
+  <script defer src="scenes.js?v=story3"></script>
+  <script defer src="experience.js?v=story3"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
 <small class="platform">For iPhone and Mac</small>
 <h1 id="name">BlackScreen</h1>
 <p>Protect your focus and set boundaries around distracting apps.</p>
-<a class="cta" href="#features">Explore features <span aria-hidden="true">↓</span></a>
+<a class="cta" href="#sync">Explore features <span aria-hidden="true">↓</span></a>
 <button id="replay" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>Replay intro</button>
 </div>
 <div class="art" aria-hidden="true">
@@ -49,11 +49,17 @@
 </div>
 </div>
 </section>
-<div class="topics wrap"><a href="#focus"><span><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="4"/><path d="M16 1v7m0 16v7M1 16h7m16 0h7"/></svg>Focus</span></a><a href="#limits"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m2 10 14-7 14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7"/></svg>App limits</span></a></div>
+<nav class="topics wrap" aria-label="Product tour">
+  <a href="#sync"><span>Sync</span></a>
+  <a href="#examples"><span>Rules</span></a>
+  <a href="#timeline"><span>Screen time</span></a>
+  <a href="#breaks"><span>Breaks</span></a>
+  <a href="#focus"><span>Focus</span></a>
+</nav>
 </div>
   <section class="intro wrap" id="sync">
     <div>
-      <small>iCloud sync</small>
+      <small>iOS · macOS · iCloud sync</small>
       <h2>One rule.<br><em>Two devices.</em></h2>
       <p>Sync your rules and schedules across <strong>iPhone and Mac</strong> with iCloud. Choose which apps to block on each device.</p>
       <a class="button" href="#examples">Explore the app <span aria-hidden="true">↓</span></a>
@@ -85,6 +91,47 @@
       <a class="link" href="#sharing">What stays on each device? ↓</a>
     </figure>
   </section>
+  <section class="wrap examples" id="examples" aria-label="Simplified app examples">
+    <fieldset>
+      <legend>Contextual rules · Try a scenario</legend>
+      <input type="radio" name="moment" id="work" checked><label for="work">At work</label>
+      <input type="radio" name="moment" id="night"><label for="night">Bedtime</label>
+      <input type="radio" name="moment" id="pause"><label for="pause">Pause</label>
+      <article class="pause">
+        <div><small>Before you unlock</small><h2>Take your time.</h2>
+          <p>Take a breath. Notice the urge to open the app. Even if you still choose to go ahead, noticing is a win.</p>
+          <a class="link" href="assets/pause.webp">See the iPhone screen</a>
+        </div>
+        <div class="breathing vignette">
+          <strong aria-live="polite">Breathe in</strong>
+          <div class="orb">
+            <button type="button" aria-label="Try a 20-second pause" hidden></button>
+            <span>0:20</span>
+          </div>
+          <div class="app-strip"><img alt="" src="crt/icons/youtube.svg">YouTube<em>⊘ &nbsp;Blocked</em></div>
+        </div>
+      </article>
+      <article class="work">
+        <div><small>During work hours</small><h2>At work.<br><em>On task.</em></h2>
+          <p>Block distractions only while you’re at the office during work hours. Try leaving the office to see the rule switch off.</p>
+          <a class="link" href="assets/rules.webp">See rules on Mac</a>
+        </div>
+        <div class="rule office">
+          <div class="beacon" aria-hidden="true"><i></i></div>
+          <strong>Work <em id="rule-state" aria-live="polite">Active</em></strong><span>Group <b>Distractions</b></span><span>Moment <b>9 AM – 5 PM</b></span><span>Condition <b>At work</b></span><button class="try" id="office" aria-pressed="true">Leave the office</button></div>
+      </article>
+      <article class="night">
+        <div><small>Before a workday</small><h2>Make room for sleep.</h2>
+          <p>Put social apps away before bed when you have work tomorrow. Keep evenings before a day off flexible.</p>
+          <a class="link" href="assets/block-strict.webp">See strict protection on iPhone</a>
+        </div>
+        <div class="rule sleep"><strong>Bedtime</strong><span>Group <b>Social apps</b></span><span>Moment <b>Before bed</b></span><span>Condition <b>Work tomorrow</b></span>
+          <label for="bed">Bedtime</label><output for="bed">10 PM – 7 AM</output>
+          <input type="range" id="bed" min="19" max="24" value="22"></div>
+      </article>
+    </fieldset>
+    <p class="note">Illustrative examples. Links open test screenshots in French or English.</p>
+  </section>
   <section id="limits" class="wrap lab" aria-labelledby="limits-title">
     <small>App limits</small>
     <h2 id="limits-title">One limit for the <em>whole group.</em></h2>
@@ -104,99 +151,13 @@
       </div>
     </div>
   </section>
-  <section class="wrap examples" id="examples" aria-label="Simplified app examples">
-    <fieldset>
-      <legend>Try a moment from your day</legend>
-      <input type="radio" name="moment" id="pause" checked><label for="pause">Pause</label>
-      <input type="radio" name="moment" id="work"><label for="work">At work</label>
-      <input type="radio" name="moment" id="night"><label for="night">Bedtime</label>
-      <article class="pause">
-        <div><small>Before you unlock</small><h2>Take your time.</h2>
-          <p>Take a breath. Notice the urge to open the app. Even if you still choose to go ahead, noticing is a win.</p>
-          <a class="link" href="assets/pause.webp">See the iPhone screen ↗</a>
-        </div>
-        <div class="breathing vignette">
-          <strong aria-live="polite">Breathe in</strong>
-          <div class="orb">
-            <button type="button" aria-label="Try a 20-second pause" hidden></button>
-            <span>0:20</span>
-          </div>
-          <div class="app-strip"><img alt="" src="crt/icons/youtube.svg">YouTube<em>⊘ &nbsp;Blocked</em></div>
-        </div>
-      </article>
-      <article class="work">
-        <div><small>During work hours</small><h2>Leave work at work.</h2>
-          <p>Block distractions only while you’re at the office during work hours. When you leave, the rule steps aside.</p>
-          <a class="link" href="assets/rules.webp">See rules on Mac ↗</a>
-        </div>
-        <div class="rule office"><strong>Work</strong><span>Group <b>Distractions</b></span><span>Moment <b>9 AM – 5 PM</b></span><span>Condition <b>At work</b></span><button class="try" id="office" aria-pressed="true">At the office · On</button></div>
-      </article>
-      <article class="night">
-        <div><small>Before a workday</small><h2>Make room for sleep.</h2>
-          <p>Put social apps away before bed when you have work tomorrow. Keep evenings before a day off flexible.</p>
-          <a class="link" href="assets/block-strict.webp">See strict protection on iPhone ↗</a>
-        </div>
-        <div class="rule sleep"><strong>Bedtime</strong><span>Group <b>Social apps</b></span><span>Moment <b>Before bed</b></span><span>Condition <b>Work tomorrow</b></span>
-          <label for="bed">Bedtime</label><output for="bed">10 PM – 7 AM</output>
-          <input type="range" id="bed" min="19" max="24" value="22"></div>
-      </article>
-    </fieldset>
-    <p class="note">Illustrative examples. Links open test screenshots in French or English.</p>
-  </section>
-  <section class="wrap lake" id="focus">
-    <div><small>Focus session · Preview</small><h2>Make room<br> for <em>focus.</em></h2>
-      <p>Turn the dial to choose how long to pause distractions.</p>
-      <a class="link" href="assets/focus.webp">See Focus on Mac ↗</a>
-    </div>
-    <div class="console">
-      <div id="dial" role="slider" tabindex="0" aria-label="Focus duration in minutes" aria-valuemin="5" aria-valuemax="60" aria-valuenow="25"><strong>25 min</strong><i aria-hidden="true"></i></div>
-      <button class="try" id="start">Start preview</button>
-    </div>
-  </section>
-  <section class="wrap split" id="breaks">
-    <div>
-      <small>During a long session</small>
-      <h2>Time for a break.</h2>
-      <p>Choose when to take a break across apps. Start with 30 seconds after 20 minutes of use, for example, and add 15 seconds to each new break.</p>
-      <a class="link" href="assets/break.webp">See a break on iPhone ↗</a>
-    </div>
-    <div class="settings">
-      <svg class="cup" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10h19v10a8 8 0 0 1-8 8h-3a8 8 0 0 1-8-8zM23 12h2a5 5 0 0 1 0 10h-2M9 6V3m6 3V1"/></svg>
-      <b id="break-title">Long-session breaks</b><progress id="rest" max="30" value="0" aria-label="Break progress"></progress>
-      <div>Pause after <strong>20 min</strong></div>
-      <div>First break <strong>30 s</strong></div>
-      <div>Each next break <strong>+15 s</strong></div><button class="try" id="take">Try a 30-second break</button>
-    </div>
-  </section>
-  <section class="wrap gallery" aria-label="Goals and insights">
-    <article>
+  <section class="wrap duo extras" aria-label="Goals and strict protection">
+    <div class="goal-preview">
       <small>Goals</small><h2>Your priorities first.</h2>
       <p>Choose one goal or combine several. You decide whether any one is enough or all are required.</p>
       <div class="rule goals"><strong>Morning routine</strong><span>Learning app <b>1 / 1 min</b></span><span>Meditation <b id="minutes">0 / 4 min</b></span><button class="try" id="goal">Complete sample goal</button><output id="unlock">App locked</output></div>
-      <a class="link" href="assets/block-goal.webp">See goals on iPhone ↗</a>
-    </article>
-    <article>
-      <small>Daily timeline</small><h2>See your day unfold.</h2>
-      <p>Drag the time marker to explore a sample day. See how your app use fits around sleep.</p>
-      <div class="day-scene vignette">
-        <div class="chart">
-          <div class="chart-title">Your day <span>Today</span></div>
-          <div class="track">
-            <div class="sky" aria-hidden="true"><i>☾</i><i>☀</i><i>☾</i></div>
-            <div class="events" aria-hidden="true">
-              <i style="left:24%"></i><i style="left:27%"></i><i style="left:36%"></i>
-              <i style="left:39%"></i><i style="left:42%"></i><i style="left:57%"></i>
-            </div>
-            <output for="hour">14:20</output>
-            <input id="hour" aria-label="Explore the example day by minute" type="range" min="0" max="1439" value="860">
-          </div>
-          <div class="ticks" aria-hidden="true"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span></div>
-        </div>
-      </div>
-      <a class="link" href="assets/day.webp">See the timeline on Mac ↗</a>
-    </article>
-  </section>
-  <section class="wrap duo extras" aria-label="Protection and widgets · Examples">
+      <a class="link" href="assets/block-goal.webp">See goals on iPhone</a>
+    </div>
     <div><small>Strict protection</small><h2>When the urge hits.</h2>
     <p>Try opening YouTube while a strict rule is active and temporary access is off.</p>
     <article class="strict vignette" aria-label="Strict protection example">
@@ -206,8 +167,62 @@
       <button class="app-strip" id="locked" aria-label="Try opening YouTube under strict protection"><img alt="" src="crt/icons/youtube.svg">YouTube<em><svg class="padlock" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3" stroke-width="2.5"/><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M4 9h16v13H4z M11 16v3h2v-3a2 2 0 1 0-2 0"/></svg><span id="blocked" aria-live="polite">Strict</span> ›</em></button>
     </article>
     </div>
+  </section>
+  <section class="wrap" id="timeline">
+    <small>Screen time · Daily timeline</small>
+    <h2>See your day <em>unfold.</em></h2>
+    <p>Drag through a sample day to see where your time went. Usage reports are separate for each device.</p>
+    <div class="report">
+      <div class="day-scene vignette">
+        <div class="chart">
+          <div class="chart-title">Your day <span>iPhone</span></div>
+          <div class="track">
+            <div class="sky" aria-hidden="true"><i>☾</i><i>☀</i><i>☾</i></div>
+            <div class="events" aria-hidden="true">
+            </div>
+            <output for="hour">14:20</output>
+            <input id="hour" aria-label="Explore the example day by minute" type="range" min="0" max="1439" value="860">
+          </div>
+          <div class="ticks" aria-hidden="true"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span></div>
+        </div>
+      </div>
+      <div class="usage">
+        <small>Sample iPhone usage</small>
+        <strong id="total"></strong>
+        <div id="by-app"></div>
+      </div>
+    </div>
+      <a class="link" href="assets/day.webp">See the timeline on Mac</a>
+  </section>
+  <section class="wrap split" id="breaks">
+    <div>
+      <small>During a long session</small>
+      <h2>Break the <em>scroll.</em></h2>
+      <p>Even when you switch apps, a long session can turn into doomscrolling. Try a 30-second pause after 20 minutes, with 15 seconds added to each new break.</p>
+      <a class="link" href="assets/break.webp">See a break on iPhone</a>
+    </div>
+    <div class="settings">
+      <svg class="cup" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10h19v10a8 8 0 0 1-8 8h-3a8 8 0 0 1-8-8zM23 12h2a5 5 0 0 1 0 10h-2M9 6V3m6 3V1"/></svg>
+      <b id="break-title">Long-session breaks</b><progress id="rest" max="30" value="0" aria-label="Break progress"></progress>
+      <div>Pause after <strong>20 min</strong></div>
+      <div>First break <strong>30 s</strong></div>
+      <div>Each next break <strong>+15 s</strong></div><button class="try" id="take">Try a 30-second break</button>
+    </div>
+  </section>
+  <section class="wrap lake" id="focus">
+    <div><small>Focus session · Preview</small><h2>Make room<br> for <em>focus.</em></h2>
+      <p>Try a 25-minute Pomodoro session with distractions paused. Turn the dial to set your own pace.</p>
+      <a class="link" href="assets/focus.webp">See Focus on Mac</a>
+    </div>
+    <div class="console">
+      <div id="dial" role="slider" tabindex="0" aria-label="Focus duration in minutes" aria-valuemin="5" aria-valuemax="60" aria-valuenow="25"><strong>25 min</strong><i aria-hidden="true"></i></div>
+      <button class="try" id="start">Start preview</button>
+    </div>
+  </section>
+  <section class="wrap split companion" aria-label="Focus widgets">
     <div><small>Widgets &amp; menu bar</small><h2>Check in at a glance.</h2>
     <p>Switch between the iPhone widget and Mac menu bar to see your Focus timer.</p>
+    </div>
     <article class="widget vignette" aria-label="Widget and menu bar preview">
       <div class="menu-preview"><img src="../assets/apps/blackscreen.webp" alt="">BlackScreen <b id="menu-time">25:00</b>
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9Q12 0 22 9M5 13Q12 6 19 13M9 17Q12 14 15 17M12 20h.1"/></svg>
@@ -222,7 +237,6 @@
         </button>
       </div>
     </article>
-    </div>
   </section>
   <section class="wrap" id="features">
     <div class="guide-title"><small>Feature guide</small>
@@ -230,7 +244,7 @@
     <p>Availability depends on your device and permissions.</p></div>
     <div class="guide-body"><details id="sharing" open><summary>What syncs between iPhone and Mac?</summary>
     <ul>
-      <li><a class="link" href="assets/restore.webp">See iCloud setup on iPhone ↗</a></li>
+      <li><a class="link" href="assets/restore.webp">See iCloud setup on iPhone</a></li>
       <li><b>Shared through iCloud</b> — Rules, schedules, groups, websites, block screens, protection settings, sleep check-ins, profile and setup progress.</li>
       <li><b>Set up separately</b> — Apps, permissions, calendars, home and saved places. Each device keeps its own screen time, emergency allowance and unlock history. Raw Apple Health samples stay local.</li>
       <li><b>Manage changes</b> — Recover a configuration, review pending edits and conflicts, check the last successful sync, retry or turn sync off. A strict rule can delay an incoming change.</li>
@@ -257,7 +271,7 @@
       <li>Set a sleep schedule, start restrictions before bed and review evening screen use alongside sleep check-ins.</li>
     </ul></details>
     <details><summary>Focus sessions and long-session breaks</summary><ul>
-      <li>Choose apps, turn the timer dial, pick a blocking mode and start a Focus session. <a href="assets/focus.webp">See Focus on Mac ↗</a></li>
+      <li>Choose apps, turn the timer dial, pick a blocking mode and start a Focus session. <a href="assets/focus.webp">See Focus on Mac</a></li>
       <li>Take a break after 5, 10, 15, 20, 30 or 45 minutes of use. Keep the pause fixed or increase it with each break. Decide how long away resets the sequence.</li>
       <li>Exclude essential apps and optionally match the pause background to local daylight.</li>
     </ul></details>

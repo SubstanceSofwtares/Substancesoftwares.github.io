@@ -41,7 +41,7 @@
   const ring = examples.querySelector(".orb");
   const phase = examples.querySelector(".breathing strong");
   const timer = ring.querySelector("span");
-  const button = examples.querySelector("button");
+  const button = ring.querySelector("button");
   const phases = ["Breathe in", "Hold", "Breathe out", "Hold"];
   const initial = button.getAttribute("aria-label");
   let interval;
@@ -82,7 +82,7 @@
   const active = new Set();
   function reveal(scene) {
     if (reduced.matches || !Element.prototype.animate) return;
-    const items = scene.querySelectorAll(".shared, .devices > div, article > div, .settings > div, .gallery .rule, .day-scene");
+    const items = scene.querySelectorAll("article > div, .settings > div, .gallery .rule, .day-scene");
     [...items].filter(item => item.offsetWidth).forEach((item, index) => {
       const effect = item.animate([
         { opacity: .3, transform: "translateY(14px)" },
@@ -93,7 +93,8 @@
     });
   }
   reduced.addEventListener("change", () => active.forEach(effect => effect.cancel()));
-  examples.addEventListener("change", () => {
+  examples.addEventListener("change", event => {
+    if (event.target.name !== "moment") return;
     reset();
     reveal(examples);
   });
@@ -105,7 +106,7 @@
         observer.unobserve(entry.target);
       }
     });
-    document.querySelectorAll("#sync, #examples, #breaks, .gallery").forEach(scene => observer.observe(scene));
+    document.querySelectorAll("#examples, #breaks, .gallery").forEach(scene => observer.observe(scene));
     new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting && interval !== undefined) reset();
     }).observe(ring);
