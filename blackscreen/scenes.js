@@ -9,7 +9,7 @@
         reveal.unobserve(entry.target);
       }
     }, {rootMargin:"80px"});
-    document.querySelectorAll(".lab,.lake,.extras,.settings").forEach(scene => {
+    document.querySelectorAll(".lab,.lake,.settings").forEach(scene => {
       if (scene.getBoundingClientRect().top > innerHeight) scene.classList.add("scene-entering");
       reveal.observe(scene);
     });
@@ -93,6 +93,7 @@
       return icon;
     });
     get('selection').replaceChildren(...icons);
+    updateExample();
     if (!icons.length) get("selection").textContent = "Select apps";
   }
   get('social').onchange = event => {
@@ -104,11 +105,27 @@
   // UsageQuotaPicker and UsageQuota (BlackScreen 5dffc80).
   const duration = m => [m >= 60 && Math.floor(m/60) + ' h', (m%60 || !m) && m%60 + ' min'].filter(Boolean).join(' ');
   let allowance = 60;
+  function updateExample() {
+    const names = [...get("social").querySelectorAll("input:checked")].map(input => input.parentElement.textContent);
+    const used = Math.round(allowance * .75);
+    const bar = get('allowance-bar');
+    bar.replaceChildren();
+    get('quota-example').textContent = names.length ? duration(allowance) + (names.length > 1 ? " shared per day" : " per day") : "Choose at least one app to set a limit.";
+    const portions = names.map((name,i) => {
+      const minutes = Math.floor(used/names.length) + (i < used%names.length ? 1 : 0);
+      const segment = document.createElement('i');
+      segment.style.width = minutes/allowance*100+'%';
+      bar.append(segment);
+      return name + ' ' + duration(minutes);
+    });
+    get('used-time').textContent = names.length ? 'Example · ' + portions.join(' + ') + ' · ' + duration(allowance-used) + ' left' : '';
+  }
   function setAllowance(next) {
     const before = allowance;
     allowance = Math.max(5, Math.min(720, next));
     const label = get('limit');
     label.textContent = duration(allowance);
+    updateExample();
     if (!reduced.matches && before !== allowance) {
       label.getAnimations().forEach(a => a.cancel());
       label.animate([{opacity:0,translate:'0 ' + (before < allowance ? '35%' : '-35%')},{opacity:1,translate:'0 0'}],
@@ -130,22 +147,31 @@
   setAllowance(60);
   updateGroup();
 
-  get('office').onclick = function () {
-    const on = this.getAttribute('aria-pressed') !== 'true';
-    this.setAttribute('aria-pressed', on);
-    this.textContent = on ? 'Leave the office' : 'Return to the office';
-    get('rule-state').textContent = on ? 'Active' : 'Away · Off';
-  };
   // SleepProtectionWindow and SleepBlockingStop, using the example work night.
   const clock = m => String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0');
   for (const m of [10,15,30,45,60,90,120]) get('bed').add(new Option(m+' min before',m,false,m===30));
   for (const m of [30,60,90,120,180,240]) get('after-bed').add(new Option(duration(m),m,false,m===60));
+  // SleepNeedEstimator permits 5–11 h in 15-minute steps. This is a
+  // user-selected example, never an estimate inferred from visitor data.
+  let target = 510;
+  get('shorter').onclick = () => {target -= 15; updateSleep();};
+  get('longer').onclick = () => {target += 15; updateSleep();};
   function updateSleep() {
     const mode = get('stop-mode').value;
     get('stop-time').hidden = mode !== 'clock';
     get('after-bed').hidden = mode !== 'after';
-    const bedtime = 22*60+30, wake = 7*60;
-    const start = bedtime - Number(get('bed').value);
+    const wake = 7*60;
+    const bedtime = (wake-target+1440)%1440;
+    get('shorter').disabled = target <= 300;
+    get('longer').disabled = target >= 660;
+    get('sleep-time').textContent = duration(target);
+    get('lead-time').textContent = get('bed').value;
+    get('lights-out').textContent = clock(bedtime);
+    const start = (bedtime - Number(get('bed').value)+1440)%1440;
+    get('wind').textContent = clock(start);
+    if (!reduced.matches && get('wind').closest('.arrived')) {
+      get('wind').animate([{opacity:.3,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
+    }
     const stop = mode === 'after' ? (bedtime + Number(get('after-bed').value))%1440 :
       mode === 'clock' ? get('stop-time').valueAsNumber/60000 : wake;
     const offset = (stop-start+1440)%1440;
@@ -383,16 +409,6 @@
     beat();
     pauseTimer = setInterval(beat,500);
   };
-  get('goal').onclick = function () {
-    const done = this.dataset.done !== 'yes';
-    this.closest('.goals').classList.toggle('completed',done);
-    this.dataset.done = done ? 'yes' : 'no';
-    this.textContent = done ? 'Reset example' : 'Complete sample goal';
-    get('minutes').textContent = done ? '4 / 4 min' : '0 / 4 min';
-    get('unlock').textContent = done ? '✓ App unlocked' : 'App locked';
-    if (done) trace(get('minutes'), get('unlock'));
-    feedback(get('unlock'));
-  };
   // Illustrative iPhone sessions, in minutes since midnight.
   const apps = [
     {name:'YouTube', color:'#bcd5be', sessions:[[405,430],[668,688],[810,830],[1110,1140]]},
@@ -439,7 +455,7 @@
         else if (entry.intersectionRatio >= .35) entry.target.classList.add('in-view');
       }
     }, {threshold:[0,.35]});
-    document.querySelectorAll('.work,.report').forEach(el => scenes.observe(el));
+    document.querySelectorAll('.report').forEach(el => scenes.observe(el));
   }
   // TodayUsageTimelineCanvas: the playhead stays put while inspecting sessions.
   const hour = get('hour');

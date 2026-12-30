@@ -37,7 +37,7 @@
     visibility.observe(screen);
   }
 
-  const examples = document.querySelector("#examples");
+  const examples = document.querySelector("#protection");
   const ring = examples.querySelector(".orb");
   const phase = examples.querySelector(".breathing strong");
   const timer = ring.querySelector("span");
@@ -79,34 +79,7 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && interval !== undefined) reset();
   });
-  const active = new Set();
-  function reveal(scene) {
-    if (reduced.matches || !Element.prototype.animate) return;
-    const items = scene.querySelectorAll("article > div, .settings > div, .gallery .rule, .day-scene");
-    [...items].filter(item => item.offsetWidth).forEach((item, index) => {
-      const effect = item.animate([
-        { opacity: .3, transform: "translateY(14px)" },
-        { opacity: 1, transform: "translateY(0)" }
-      ], { duration: 480, delay: index * 75, fill: "backwards", easing: "cubic-bezier(.22,1,.36,1)" });
-      active.add(effect);
-      effect.oncancel = effect.onfinish = () => active.delete(effect);
-    });
-  }
-  reduced.addEventListener("change", () => active.forEach(effect => effect.cancel()));
-  examples.addEventListener("change", event => {
-    if (event.target.name !== "moment") return;
-    reset();
-    reveal(examples);
-  });
   if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        reveal(entry.target);
-        observer.unobserve(entry.target);
-      }
-    });
-    document.querySelectorAll("#examples, #breaks, .gallery").forEach(scene => observer.observe(scene));
     new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting && interval !== undefined) reset();
     }).observe(ring);
