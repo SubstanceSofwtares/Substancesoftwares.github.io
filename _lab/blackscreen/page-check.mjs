@@ -9,8 +9,8 @@ for (const [, path] of (html + css).matchAll(/(?:src="|href="|url\()([^")]+)/g))
 }
 assert.equal(html.match(/<details/g).length, 12);
 assert(!/pricing|subscription|student|[€$]|premium|plan\b/i.test(html));
-assert(readFileSync(new URL("../index.html", page), "utf8").includes('href="./blackscreen/index.html?v=reveal6"'));
-assert(html.includes('href="crt/intro.css?v=reveal6"') && html.indexOf('id="hero"') >= 0 && html.indexOf('id="hero"') < html.indexOf('id="sync"'));
+assert(readFileSync(new URL("../index.html", page), "utf8").includes('href="./blackscreen/index.html?v=pause7"'));
+assert(html.includes('href="crt/intro.css?v=pause7"') && html.indexOf('id="hero"') >= 0 && html.indexOf('id="hero"') < html.indexOf('id="sync"'));
 assert(html.includes("Take your time.") && !html.includes("Read before you scroll"));
 assert(html.indexOf('id="sync"') < html.indexOf('id="examples"'));
 assert(html.includes("iOS") && html.includes("macOS"));
@@ -30,3 +30,6 @@ for (const name of ["rive.js", "rive.wasm", "focus.riv", "LICENSE"]) {
 assert.equal(readFileSync(new URL("rive/focus.riv",page)).subarray(0,4).toString(),"RIVE");
 assert(!/replay|sync-demo|↻/i.test(html));
 assert(html.includes('id="play-film" aria-label="Pause preview" hidden'));
+assert(!html.includes('Ready when you are'));
+assert(html.includes('id="resume-app" disabled'));
+assert(html.includes('id="leave-app"'));

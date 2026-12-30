@@ -1,4 +1,5 @@
 /* A chapter stays legible at rest. Movement adds the change of state. */
+.companion {padding-block:var(--space) calc(var(--space) * .5)}
 .story {padding-bottom:var(--space)}
 .lead {text-align:center;margin:0 auto clamp(2rem,4vw,4rem)}
 .lead h2 {font-size:clamp(2.4rem,5.25vw,5rem)}
@@ -32,7 +33,7 @@
 .computer:after {content:"";position:absolute;inset:99% -7% -5%;background:linear-gradient(#fff4,transparent 33%,#000b),linear-gradient(90deg,#707779,#e7ebef 2%,#727980 42%,#464b51 44% 56%,#9ba4ab 58%,#adb5b9 96%,#f0f3f5 99%,#777);border-radius:.5cqw .5cqw 4cqw 4cqw}
 .display {position:absolute;inset:.5cqw;border:1.65cqw solid #040608;border-bottom-width:3cqw;border-radius:3.3cqw 3.3cqw 0 0;overflow:hidden;background:#080b0c}
 .display:after {content:"";position:absolute;left:43%;top:0;width:14%;height:4%;border-radius:0 0 1cqw 1cqw;background:#040608}
-.player,.interlude,.doc,.resumed {position:absolute;inset:0}
+.player,.interlude,.doc,.warning,.blackout {position:absolute;inset:0}
 .player {background:linear-gradient(#040a1199,transparent 30% 60%,#030607d9),url(assets/summit.webp) center/cover}
 .player b {display:flex;align-items:center;gap:1cqw;margin:4cqw;font-size:3.5cqw;letter-spacing:-.04em}
 .player img {width:5cqw;background:cyan;filter:invert(1);padding:0 .4cqw;border-radius:1cqw}
@@ -41,14 +42,7 @@
 .player i:before {content:"";display:block;width:94%;height:100%;background:#ff4545;transform-origin:left}
 .doc {margin:0;background:linear-gradient(90deg,#1d2630 20%,#111820 20%);padding:9cqw 10cqw 0 29cqw;font-size:5cqw}
 .doc i {display:block;margin:3cqw 0;background:#73838c88;border-radius:4cqw;height:1.4cqw}
-.film.playing .doc i:nth-child(3n) {width:60%;margin-bottom:6cqw}
-.interlude {background:linear-gradient(#04070a55,#04070a44),url(assets/moonlake.webp) center/cover;display:grid;align-content:center;justify-items:center;gap:1cqw;text-shadow:0 2px 6px black;font-size:3cqw}
-.interlude strong {font-size:5.2cqw;letter-spacing:-.045em}
-.air {display:grid;place-items:center;width:30cqw;aspect-ratio:1;border:1px solid #d6f1ce;border-radius:50%;font-size:4cqw;position:relative;margin-top:2cqw;font-variant-numeric:tabular-nums}
-.air:after {content:"";position:absolute;inset:16%;border-radius:50%;background:#dcffd722;border:1px solid #bcd5be99;box-shadow:0 0 4cqw #b6f1bf66}
-.film:not([data-frame="1"]) .interlude {opacity:0;clip-path:inset(49.8% 49.8% round 50%)}
-.resumed {display:grid;place-items:center;background:#03101599;font-size:5cqw;font-weight:600;letter-spacing:-.04em;opacity:0}
-.film[data-frame="2"] .resumed {opacity:1}
+.doc i:nth-child(3n) {width:60%;margin-bottom:6cqw}
 .tune {margin-top:1.25rem}
 .tune summary {font-size:1rem;color:var(--accent)}
 .tune p {max-width:55ch;margin-top:0}
@@ -102,7 +96,7 @@
 #routine-result {border:none;margin-top:1rem;padding-bottom:0;color:white;flex-wrap:wrap}
 .garden.complete #routine-result {text-shadow:0 0 1rem #c7ffaf}
 #protection {margin-bottom:var(--space)}
-#timeline {padding-bottom:var(--space)}
+#timeline {padding-block:calc(var(--space) * .5) var(--space)}
 #examples .tune {text-align:left}
 @media(min-width:851px) {
   #breaks .tune[open] {display:grid;grid-template-columns:1fr 1fr;column-gap:5%;align-items:center}
@@ -133,19 +127,6 @@
   .garden:before,.office-life:before {filter:brightness(.7)}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .interlude {clip-path:inset(0 round 0);transition:clip-path .85s cubic-bezier(.65,0,.35,1),opacity .45s}
-  .film[data-frame="1"] .interlude {animation:relight .86s cubic-bezier(.65,0,.35,1)}
-  @keyframes relight {
-    0% {clip-path:inset(49.7% 49.7%);filter:brightness(6)}
-    42% {clip-path:inset(49.6% 3%);filter:brightness(3)}
-    100% {clip-path:inset(0);filter:brightness(1)}
-  }
-  .film[data-frame="1"] .air:after {animation:inhale 5.2s .75s ease-in-out both;animation-play-state:paused}
-  .film.playing[data-frame="1"] .air:after {animation-play-state:running}
-  @keyframes inhale {0%,100% {scale:.68;opacity:.5} 40%,55% {scale:1.28;opacity:1}}
-  .film.playing[data-frame="0"] .player {animation:push-in 3s ease-out both}
-  @keyframes push-in {from {scale:1.06}}
-  .film.playing[data-frame="0"] .player i:before {animation:watching 2.8s linear both}
   .film.playing[data-frame="0"] .doc i {animation:typing .48s both}
   .film.playing .doc i:nth-child(3) {animation-delay:.4s}
   .film.playing .doc i:nth-child(4) {animation-delay:.8s}
@@ -154,8 +135,6 @@
   .film.playing .doc i:nth-child(7) {animation-delay:2s}
   @keyframes watching {from {transform:scaleX(.12)}}
   @keyframes typing {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
-  .film[data-frame="2"] .resumed {animation:return .85s .45s both}
-  @keyframes return {from {opacity:0;translate:0 6%}}
   .arrived .arc path {stroke-dasharray:1;animation:draw-night 1.65s cubic-bezier(.2,.7,.25,1) both}
   @keyframes draw-night {from {stroke-dashoffset:1}}
   .arrived #wind,.arrived .selection,.arrived .ends,.routine.arrived button {animation:settle .75s .38s both}
@@ -204,6 +183,48 @@
   .steps span {padding-inline:.15rem;font-size:.8rem}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .film:not(.playing)[data-frame='0'] .interlude {animation:none;transition:none}
   .arrived:focus-within :is(button,.selection) {animation:none}
+}
+
+/* Mac break preview. The closing shutter clips the current app to a beam. */
+.display [hidden] {display:none}
+.warning,.blackout,.interlude,.closed {position:absolute;inset:0;display:grid;place-items:center}
+.warning {align-items:end;padding-bottom:5%;font-size:3cqw;text-align:center}
+.warning:before {content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 18%,#000c 100%),#0009;opacity:var(--dim)}
+.warning div {position:relative;background:#0009;border-radius:3cqw;padding:1.6cqw 4cqw;font-weight:600}
+.warning b {display:block;font-size:10cqw;line-height:1.1;font-variant-numeric:tabular-nums}
+.blackout {overflow:hidden;pointer-events:none}
+.blackout i {box-shadow:0 0 0 100cqw black}
+.blackout.beam-only {background:black}
+.blackout.beam-only i {border-radius:8px;box-shadow:0 0 9px #d6f0fff2,0 0 30px #96ccff8c}
+.interlude {background:black;isolation:isolate;text-align:center;grid-template-rows:1fr 27cqw 1fr}
+.interlude:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#050e1644,#050e1688),url(assets/moonlake.webp) center/cover;opacity:var(--room,1)}
+.cue,.decision {opacity:var(--words,1)}
+.cue {font-size:3cqw;line-height:1.3}
+.cue strong {display:block;font-size:4.7cqw;letter-spacing:-.04em}
+.air {position:relative;display:grid;place-content:center;isolation:isolate;width:27cqw;aspect-ratio:1;scale:calc(.04 + .96 * var(--ring,1));opacity:var(--ring,1);font-size:3.6cqw;font-variant-numeric:tabular-nums}
+.air:before,.air:after {content:"";position:absolute;inset:0;z-index:-1;border-radius:50%}
+.air:before {background:radial-gradient(#a6d9bb33,#a5d4ba88);scale:var(--breath,.65)}
+.air:after {background:conic-gradient(#dbf0d7 var(--left,360deg),#fff2 0);mask:radial-gradient(closest-side,transparent 95%,black 96%)}
+.air span {font-size:3cqw}
+.decision {display:flex;gap:2cqw}
+.decision button {font-size:clamp(.75rem,3cqw,1.1rem);font-weight:600;border:1px solid #fff4;padding:1.25cqw 4cqw;border-radius:3rem;background:#0d141bee;min-height:32px}
+#leave-app {background:var(--accent);color:var(--night)}
+.decision button:disabled {opacity:.5;cursor:default}
+.closed {background:#080f14;font-size:4cqw}
+
+/* Each activity has its own illustration and completion state. */
+.routine button {display:grid;grid-template-columns:auto 1fr auto;column-gap:1rem;row-gap:.1rem;font-weight:600;line-height:1.35}
+.routine button img {grid-column:1;grid-row:1/3;width:clamp(3rem,4.6vw,4.25rem);border-radius:25%;box-shadow:0 6px 16px #0004}
+.routine button:before {grid-column:3;grid-row:1/3}
+.routine button span {grid-column:2;margin:0;font-size:.92rem;font-weight:450}
+.routine [aria-pressed=true] img {outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference) {
+  .routine button img {transition:scale .32s ease,rotate .32s ease}
+  .routine button:hover img {scale:1.06;rotate:-4deg}
+  .routine button[aria-pressed=true] img {scale:.92;rotate:0deg}
+}
+@media(max-width:550px) {
+  .routine button {column-gap:.7rem;font-size:.95rem}
+  .routine button img {width:2.6rem}
 }
