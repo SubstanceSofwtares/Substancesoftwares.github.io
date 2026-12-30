@@ -37,7 +37,7 @@
     seen = true;
     started = performance.now() - (resume ? elapsed : 0);
     film.classList.add('playing');
-    play.textContent = 'Ⅱ';
+    play.textContent = 'II';
     play.setAttribute('aria-label','Pause preview');
     timer = setInterval(tick, 50);
     tick();
@@ -45,11 +45,11 @@
   function pause() {
     clearInterval(timer);
     timer = null;
-    play.textContent = '▷';
+    play.textContent = '▶';
     play.setAttribute('aria-label','Continue preview');
     film.classList.remove('playing');
   }
-  play.onclick = () => timer ? pause() : run(play.textContent === '▷');
+  play.onclick = () => timer ? pause() : run(play.textContent === '▶');
   frames.forEach((button,index) => button.onclick = () => {
     seen = true;
     stop();
