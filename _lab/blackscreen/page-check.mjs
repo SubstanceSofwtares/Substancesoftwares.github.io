@@ -7,10 +7,11 @@ for (const [, path] of (html + css).matchAll(/(?:src="|href="|url\()([^")]+)/g))
   if (path.startsWith("#")) assert(html.includes('id="' + path.slice(1) + '"'));
   else accessSync(new URL(path, page));
 }
+assert.match(css, /@media\s*\(prefers-reduced-motion:\s*no-preference\)[^{]*\{[^@]*html\s*\{\s*scroll-behavior:\s*smooth/);
 assert.equal(html.match(/<details/g).length, 12);
 assert(!/pricing|subscription|student|[€$]|premium|plan\b/i.test(html));
-assert(readFileSync(new URL("../index.html", page), "utf8").includes('href="./blackscreen/index.html?v=pause7"'));
-assert(html.includes('href="crt/intro.css?v=pause7"') && html.indexOf('id="hero"') >= 0 && html.indexOf('id="hero"') < html.indexOf('id="sync"'));
+assert(readFileSync(new URL("../index.html", page), "utf8").includes('href="./blackscreen/index.html?v=glide8"'));
+assert(html.includes('href="crt/intro.css?v=glide8"') && html.indexOf('id="hero"') >= 0 && html.indexOf('id="hero"') < html.indexOf('id="sync"'));
 assert(html.includes("Take your time.") && !html.includes("Read before you scroll"));
 assert(html.indexOf('id="sync"') < html.indexOf('id="examples"'));
 assert(html.includes("iOS") && html.includes("macOS"));

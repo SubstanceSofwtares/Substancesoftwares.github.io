@@ -101,6 +101,13 @@
 @media(min-width:851px) {
   #breaks .tune[open] {display:grid;grid-template-columns:1fr 1fr;column-gap:5%;align-items:center}
   #breaks summary {grid-column:1/-1}
+  @supports selector(details::details-content) {
+    #breaks .tune[open] {display:block}
+    #breaks .tune::details-content {display:grid;grid-template-columns:1fr 1fr;column-gap:5%;align-items:center}
+    #breaks .settings {grid-column:2;grid-row:1/3}
+    #breaks .tune p {align-self:end}
+    #breaks .tune .link {align-self:start;justify-self:start}
+  }
 }
 @media(max-width:850px) {
   .film,.evening,.office-life,.garden {grid-template-columns:1fr;gap:2.5rem}

@@ -94,8 +94,34 @@ footer {margin-top:0}
 @media(prefers-reduced-motion:no-preference) {
   .topics a:hover svg {transform:rotate(-22deg)}
   .topics svg,.settings :is(b,.cup,progress) {transition:transform .5s ease}
-  .guide-body details[open] ul {animation:open-copy .32s ease-out}
-  @keyframes open-copy {from {opacity:0;transform:translateY(-.35rem)}}
+  /* Native anchor navigation preserves URL, focus, history and user interruption. */
+  html {scroll-behavior:smooth}
+  a[href^="#"],summary {
+    transition:color .24s ease,background-color .24s ease,border-color .24s ease,
+      text-decoration-color .24s ease,scale .24s cubic-bezier(.15,.83,.3,1.04);
+  }
+  a[href^="#"]:active {scale:.98}
+  .topics span:after,.button span,.cta span {transition:translate .32s cubic-bezier(.2,.8,.2,1)}
+  .topics a:is(:hover,:focus-visible) span:after,
+  :is(.button,.cta):is(:hover,:focus-visible) span {translate:0 .2rem}
+  .guide-body summary:after {transition:rotate .32s cubic-bezier(.2,.8,.2,1)}
+  .guide-body details[open] summary:after {rotate:180deg}
+
+  @supports (interpolate-size:allow-keywords) and selector(details::details-content) {
+    details::details-content {
+      interpolate-size:allow-keywords;
+      height:0;
+      opacity:0;
+      overflow:clip;
+      transition:height .42s cubic-bezier(.22,.8,.24,1),opacity .24s ease,
+        content-visibility .42s allow-discrete;
+    }
+    details[open]::details-content {height:auto;opacity:1}
+  }
+  @supports not (interpolate-size:allow-keywords) {
+    details[open] > :not(summary) {animation:open-copy .32s ease-out}
+    @keyframes open-copy {from {opacity:0;transform:translateY(-.35rem)}}
+  }
 }
 
 /* The timeline follows the selected sample time. */

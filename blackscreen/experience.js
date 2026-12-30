@@ -79,3 +79,25 @@
     }).observe(ring);
   }
 })();
+
+// A deep link into the guide should also reveal a previously closed answer.
+(() => {
+  function revealAnswer(hash) {
+    if (hash === '#sharing') document.getElementById('sharing').open = true;
+  }
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey ||
+        event.altKey || event.shiftKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || !link.hash) return;
+    revealAnswer(link.hash);
+    // Chromium can keep scrolling to the first anchor after a rapid second click.
+    requestAnimationFrame(() => {
+      if (location.hash === link.hash) {
+        document.getElementById(link.hash.slice(1))?.scrollIntoView();
+      }
+    });
+  });
+  window.addEventListener('hashchange', () => revealAnswer(location.hash));
+  revealAnswer(location.hash);
+})();
