@@ -10,8 +10,8 @@ for (const [, path] of (html + css).matchAll(/(?:src="|href="|url\()([^")]+)/g))
 assert.match(css, /@media\s*\(prefers-reduced-motion:\s*no-preference\)[^{]*\{[^@]*html\s*\{\s*scroll-behavior:\s*smooth/);
 assert.equal(html.match(/<details/g).length, 13);
 assert(!/pricing|subscription|student|[€$]|premium|plan\b/i.test(html));
-assert(readFileSync(new URL("../index.html", page), "utf8").includes('href="./blackscreen/index.html?v=film9"'));
-assert(html.includes('href="crt/intro.css?v=film9"') && html.indexOf('id="hero"') >= 0 && html.indexOf('id="hero"') < html.indexOf('id="sync"'));
+assert(readFileSync(new URL("../index.html", page), "utf8").includes('href="./blackscreen/index.html?v=day10"'));
+assert(html.includes('href="crt/intro.css?v=day10"') && html.indexOf('id="hero"') >= 0 && html.indexOf('id="hero"') < html.indexOf('id="sync"'));
 assert(html.includes("Take your time.") && !html.includes("Read before you scroll"));
 assert(html.indexOf('id="examples"') < html.indexOf('id="sync"'));
 assert(html.includes("iOS") && html.includes("macOS"));

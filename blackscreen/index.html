@@ -7,16 +7,16 @@
   <meta name="description" content="Set app limits around your work hours, location and goals. Share rules between iPhone and Mac with iCloud and take breaks after long stretches of screen time.">
   <meta name="theme-color" content="#0b181a">
   <link rel="icon" href="../assets/apps/blackscreen.webp">
-  <link rel="stylesheet" href="style.css?v=film9">
-  <link rel="stylesheet" href="crt/intro.css?v=film9">
-  <link rel="stylesheet" href="scenes.css?v=film9">
-  <link rel="stylesheet" href="presentation.css?v=film9">
-  <link rel="stylesheet" href="moments.css?v=film9">
-  <script defer src="moments.js?v=film9"></script>
-  <script defer src="scenes.js?v=film9"></script>
-  <script defer src="experience.js?v=film9"></script>
-  <link rel="stylesheet" href="story.css?v=film9">
-  <script defer src="story.js?v=film9"></script>
+  <link rel="stylesheet" href="style.css?v=day10">
+  <link rel="stylesheet" href="crt/intro.css?v=day10">
+  <link rel="stylesheet" href="scenes.css?v=day10">
+  <link rel="stylesheet" href="presentation.css?v=day10">
+  <link rel="stylesheet" href="moments.css?v=day10">
+  <script defer src="moments.js?v=day10"></script>
+  <script defer src="scenes.js?v=day10"></script>
+  <script defer src="experience.js?v=day10"></script>
+  <link rel="stylesheet" href="story.css?v=day10">
+  <script defer src="story.js?v=day10"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -61,29 +61,36 @@
 </nav>
 </div>
   <section class="wrap" id="timeline">
-    <small>Screen time · Daily timeline</small>
-    <h2>Your screen time, <em>app by app.</em></h2>
-    <p>Drag through a sample day on iPhone. Watch what happens at 2 PM.</p>
+    <div class="day-heading">
+      <h2>Your screen time, <em>app by app.</em></h2>
+      <span>Example</span>
+    </div>
+    <template id="day-icons">
+      <img data-app="Mail" src="assets/day-mail.svg" alt="">
+      <img data-app="Safari" src="assets/day-safari.svg" alt="">
+      <img data-app="Documents" src="assets/day-documents.svg" alt="">
+      <img data-app="YouTube" src="assets/day-youtube.svg" alt="">
+      <img data-app="Calendar" src="assets/day-calendar.svg" alt="">
+    </template>
     <div class="report">
-      <div class="day-scene vignette">
-        <div class="chart">
-          <div class="chart-title">Your day <span>Example</span></div>
-          <div class="track">
-            <div class="sky" aria-hidden="true"><i>☾</i><i>☀</i><i>☾</i></div>
-            <div class="events" aria-hidden="true">
-            </div>
-            <span class="now">16:00</span><output for="hour" hidden></output>
-            <input id="hour" aria-label="Explore the example day by minute" type="range" min="0" max="1439" value="960" aria-describedby="total">
+      <div class="day-scene">
+        <div class="day-track">
+          <div class="periods">
+            <div><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 1a11 11 0 1 0 13 14A10 10 0 0 1 10 1"/></svg>Sleep</strong>00:00 – 09:00</div>
+            <div><strong><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path stroke="currentColor" stroke-width="2" d="M12 0v4m0 16v4M0 12h4m16 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>Day</strong>09:00 – 23:30</div>
+            <div aria-label="Sleep 23:30 – 00:00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 1a11 11 0 1 0 13 14A10 10 0 0 1 10 1"/></svg></div>
           </div>
-          <div class="ticks" aria-hidden="true"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span></div>
+          <div class="session-lane" aria-hidden="true"></div>
+          <div class="day-ticks" aria-hidden="true">
+            <span>00:00</span><span>03:00</span><span>06:00</span><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span><span>00:00</span>
+          </div>
+          <span class="time-label">14:00</span>
+          <input id="hour" aria-label="Explore the example day by minute" type="range" min="0" max="1439" value="840" aria-describedby="day-hint">
         </div>
       </div>
-      <div class="usage">
-        <small>Total by this time</small>
-        <strong id="total"></strong>
-        <div id="by-app"></div>
-      </div>
+      <div class="usage" id="day-apps"></div>
     </div>
+    <p id="day-hint">Drag through a sample day on iPhone. Watch what happens at 2 PM.</p>
     <a class="button" id="rewind" href="#recover">Recover those 30 min <span aria-hidden="true">↶</span></a>
     <a class="link" href="assets/day.webp">See the timeline on Mac</a>
   </section>

@@ -6,41 +6,53 @@
   // A sample day. Rewinding changes only this demonstration.
   const hour = get('hour');
   const track = hour.parentElement;
+  // Session endpoints are minutes after midnight. Width encodes time spent.
   const sessions = [
-    ['Mail',490,528,'#a8c9ab','✉'],
-    ['Safari',600,625,'#aaa5ff','↗'],
-    ['Documents',645,705,'#efb861','▤'],
-    ['YouTube',840,870,'#ff5448','▶'],
-    ['Calendar',930,950,'#71c883','▦']
-  ].map(([name,start,end,color,icon]) => {
+    ['Mail', '#789681', [[484,503],[511,530]]],
+    ['Safari', '#a69bf4', [[612,631],[642,657]]],
+    ['Documents', '#e9a945', [[663,707]]],
+    ['YouTube', '#fa524a', [[840,870]]],
+    ['Calendar', '#69bf7a', [[930,950]]]
+  ].map(([name,color,intervals]) => {
     const row = document.createElement('div');
-    row.innerHTML = '<span>'+icon+'</span>'+name+'<b></b>';
-    row.style.setProperty('--tone',color);
-    get('by-app').append(row);
-    const bar = document.createElement('i');
-    bar.style.left = start/14.4+'%';
-    bar.style.width = (end-start)/14.4+'%';
-    bar.style.background = color;
-    track.querySelector('.events').append(bar);
-    return {start,end,name,row,bar};
+    const icon = get('day-icons').content.querySelector('[data-app="' + name + '"]').cloneNode();
+    const count = document.createElement('span');
+    row.append(icon,name,count);
+    get('day-apps').append(row);
+    const marker = icon.cloneNode();
+    const [start,end] = intervals[0];
+    marker.style.left = (start+end)/28.8+'%';
+    const lane = track.querySelector('.session-lane');
+    lane.append(marker);
+    const bars = intervals.map(([a,b]) => {
+      const bar = document.createElement('i');
+      bar.style.left = a/14.4+'%';
+      bar.style.width = (b-a)/14.4+'%';
+      bar.style.background = color;
+      lane.append(bar);
+      return {a,b,bar};
+    });
+    return {name,row,count,marker,bars};
   });
+  const label = track.querySelector('.time-label');
   function show(minute) {
     hour.value = minute;
     track.style.setProperty('--cursor',minute/14.4+'%');
-    track.querySelector('.now').textContent = time(minute);
+    label.textContent = time(minute);
     let total = 0, current = '';
-    for (const {start,end,row,bar,name} of sessions) {
-      const used = Math.max(0,Math.min(end,minute)-start);
+    for (const {name,row,count,marker,bars} of sessions) {
+      let used = 0;
+      for (const {a,b,bar} of bars) {
+        const elapsed = Math.max(0,Math.min(minute,b)-a);
+        if (elapsed && minute>=a && minute<b) current = name;
+        bar.style.transform = 'scaleX('+elapsed/(b-a)+')';
+        used += elapsed;
+      }
       total += used;
-      if (minute>=start && minute<end) current = name;
-      bar.style.opacity = used ? 1 : .13;
-      bar.style.height = 15+used+'%';
-      row.style.setProperty('--amount',used/60);
-      row.querySelector('b').textContent = used+' min';
-      row.classList.toggle('current',name===current);
+      marker.hidden = row.hidden = !used;
+      count.textContent = used+' min';
     }
-    get('total').textContent = (total>=60 ? Math.floor(total/60)+' h ' : '')+total%60+' min';
-    hour.setAttribute('aria-valuetext',time(minute)+' '+current+' '+get('total').textContent);
+    hour.setAttribute('aria-valuetext',time(minute)+' '+current+' · '+total+' min total');
   }
   let frame;
   function travel(from,to,ms,done) {
@@ -54,9 +66,9 @@
     }
     draw(start);
   }
-  show(960);
+  show(840);
   const observer = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) travel(470,960,3300);
+    if (entry.isIntersecting) travel(470,840,2500);
     else cancelAnimationFrame(frame);
   },{threshold:.5});
   const report = document.querySelector('.report');
@@ -88,10 +100,12 @@
     e.preventDefault();
     takeControl();
     seeking = true;
-    travel(Math.max(870,+hour.value),840,850,() => {
+    const rewind = () => travel(+hour.value,840,850,() => {
       seeking = false;
       location.hash='recover';
     });
+    if (+hour.value < 870) travel(+hour.value,870,950,rewind);
+    else rewind();
   };
 
   const phone = document.querySelector('.handset');
