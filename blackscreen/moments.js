@@ -282,7 +282,7 @@
     }
     if (motion.matches) return;
     all([
-      '#sync > div','.lead > h2','.lead > p','.rule-nav','.film',
+      '#recover > div','#rules-title','.choices','.cases','.signature','#sync > div','.lead > h2','.lead > p','.rule-nav','.film',
       '#moments > h2','#moments > p','#pick','.evening','.office-life',
       '#limits > h2','#limits > p','#limits .duo','.sharing-demo','.garden',
       '#focus','.companion > div','.companion .widget','#timeline h2',
