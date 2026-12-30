@@ -34,16 +34,6 @@ p {line-height:1.56;letter-spacing:-.018em}
 .link:hover {text-decoration-color:currentColor}
 #sync {background:none;padding-block:var(--space);gap:4%}
 #sync h2,.lake h2 {font-size:clamp(2.6rem,5.75vw,5.5rem)}
-.pair {position:relative;isolation:isolate;border-radius:var(--edge);overflow:hidden;
-  background:linear-gradient(transparent 8%,#090b0c88 33%,#100f1a 88%),url(assets/night.webp) 86% top/auto 55% no-repeat;
-  padding:clamp(7rem,11vw,10rem) 6% 1.6rem;box-shadow:inset 0 0 0 1px #ffffff18}
-.pair figcaption {position:absolute;left:6%;top:1.3rem;color:white;font-size:.86rem}
-.pair .shared,.pair .devices>div {background:#12141dcf;backdrop-filter:blur(16px);border:1px solid #ffffff16;border-radius:1.1rem}
-.shared .rule {display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;padding:1rem;background:#c4b8d611}
-.shared .rule:before {display:none}
-.shared .rule strong {font-size:1.14rem}
-.shared .rule span {margin:0}
-.pair .link {margin-top:.55rem;font-size:.88rem}
 #limits {padding:0 0 var(--space);text-align:center}
 #limits p {margin-inline:auto;max-width:52ch}
 #limits .duo {background:linear-gradient(100deg,#03080679,#080d0e25),url(assets/morning.webp) 84% center/cover;
@@ -156,3 +146,89 @@ footer {margin-top:0}
 #hero .art {pointer-events:none}
 .topics {position:relative;z-index:1}
 @media(max-width:46rem){#hero .art:after {inset:-9% 0}}
+
+/* The stage and signal share a 100 × 60 coordinate system. */
+@media(min-width:851px) {
+  #sync {grid-template-columns:40% 56%}
+  #sync h2 {font-size:min(5.35vw,4.7rem)}
+}
+@media(max-width:850px) {
+  #sync {row-gap:2.5rem}
+}
+.pair {width:100%;max-width:44rem;margin:auto}
+.pair figcaption {display:flex;align-items:center;justify-content:center;gap:.5rem;color:var(--accent)}
+.sync-stage {
+  container-type:inline-size;position:relative;isolation:isolate;aspect-ratio:5/3;
+  background:radial-gradient(ellipse at 56% 55%,#66659855,transparent 68%);
+}
+.sync-stage:before {
+  content:"";position:absolute;inset:83% 0 0;
+  background:radial-gradient(ellipse,#c1d9ff44,transparent 68%);filter:blur(6px)
+}
+.sync-mac,.sync-phone {
+  position:absolute;background:linear-gradient(115deg,#93999d,#282b30 18%,#797c7e 49%,#343739 80%,#bbb);
+  box-shadow:inset 0 .1cqw .15cqw #fff9,0 1cqw 2cqw #0009;
+}
+.sync-mac {width:76%;height:82%;left:17%;top:5%;border-radius:2.2cqw 2.2cqw .6cqw .6cqw;padding:.34cqw}
+.sync-mac:after {
+  content:"";position:absolute;top:99%;left:-8%;width:116%;height:5.7%;
+  background:linear-gradient(#fff6,transparent 14%,#0002 52%,#000c),
+    linear-gradient(90deg,#64676c,#d7dce0 2%,#93989e 7%,#676c71 42%,#c4c6ca 43%,#494b50 44% 56%,#bbc1c6 57%,#898f99 58%,#adb2bb 94%,#f0f3f6 98%,#686a70);
+  border-radius:.3cqw .3cqw 4cqw 4cqw / .3cqw .3cqw 2cqw 2cqw;
+}
+.sync-phone {left:3%;top:16%;width:24%;height:81%;padding:.55cqw;border-radius:4.7cqw;box-shadow:inset 0 0 .35cqw #fff9,1cqw 1cqw 3cqw #000b}
+.sync-screen {
+  height:100%;position:relative;overflow:hidden;border:1.15cqw solid #040507;
+  background:linear-gradient(125deg,#ffffff12,transparent 45%),url(assets/night.webp) 83% center/cover;
+  border-radius:1.95cqw 1.95cqw .4cqw .4cqw;
+}
+.sync-phone .sync-screen {border-width:.75cqw;border-radius:4.2cqw;background-position:74% center}
+.sync-screen:before,.sync-phone .sync-screen:after {
+  content:"";position:absolute;top:-.1cqw;left:50%;transform:translateX(-50%);
+  width:10cqw;height:1.65cqw;background:#040507;border-radius:0 0 .7cqw .7cqw
+}
+.sync-phone .sync-screen:before {top:.65cqw;width:6.8cqw;height:1.9cqw;border-radius:2cqw}
+.sync-phone .sync-screen:after {top:auto;bottom:.65cqw;width:8cqw;height:.35cqw;background:white;border-radius:1cqw}
+.sync-clock {display:block;margin-top:6cqw;font-size:8cqw;font-weight:550;letter-spacing:-.06em;line-height:1;text-shadow:0 .2cqw 2cqw #060717}
+.sync-phone .sync-clock {font-size:5.6cqw}
+.sync-rule {
+  position:absolute;top:49%;left:50%;translate:-50% 0;width:35cqw;padding:1.9cqw 3cqw;
+  border-radius:2.5cqw;background:linear-gradient(120deg,#292a41ed,#0d101bf0);
+  box-shadow:inset 0 0 0 1px #ffffff38,0 1cqw 3cqw #0006;
+  color:#e0e1ff;font-size:2.35cqw;text-align:left;line-height:1.4;
+}
+.sync-rule strong {display:block;color:white;font-size:3.3cqw;letter-spacing:-.03em}
+.sync-rule:after {content:"✓";position:absolute;right:2.6cqw;top:32%;background:var(--accent);color:#14261a;width:4.4cqw;line-height:4.4cqw;border-radius:50%;text-align:center;font-weight:700}
+.sync-phone .sync-rule {width:19.5cqw;top:45%;padding:1.8cqw 0;text-align:center}
+.sync-phone .sync-rule:after {display:none}
+.sync-signal {position:absolute;inset:0;width:100%;height:100%;stroke:white;stroke-width:.7;filter:drop-shadow(0 0 .8cqw #baffcb);pointer-events:none}
+.sync-signal path {stroke-dasharray:1 110;stroke-dashoffset:2;opacity:0}
+.sync-signal path:first-child {stroke:var(--accent);stroke-width:.32;stroke-dasharray:42 110;stroke-dashoffset:43}
+#sync-demo {margin:1rem 1rem 0 0;background:transparent;color:var(--accent);border:1px solid #bcd5be55;font-size:.95rem}
+#sync-demo:hover {background:#bcd5be18}
+.pair .link {display:inline-block;margin-top:1rem;font-size:.9rem}
+@media(prefers-reduced-motion:no-preference) {
+  .sync-playing .sync-mac,.sync-playing .sync-phone {animation:device-rise .85s cubic-bezier(.2,.8,.25,1) backwards}
+  .sync-playing .sync-phone {animation-delay:.1s}
+  .sync-playing .sync-rule {animation:rule-light .68s 1.52s cubic-bezier(.18,.8,.3,1) backwards}
+  .sync-playing .sync-phone .sync-rule {animation-delay:.35s}
+  .sync-playing .sync-signal path {animation:sync-flight .94s .8s ease-in-out}
+  .sync-playing .sync-signal path:first-child {animation-duration:1.12s}
+  @keyframes device-rise {from{opacity:.55;transform:translateY(4cqw) scale(.96)}}
+  @keyframes rule-light {
+    from {opacity:0;transform:translateY(1.5cqw) scale(.85)}
+    62% {opacity:1;transform:scale(1.03);box-shadow:0 0 4cqw #bcd5be88}
+  }
+  @keyframes sync-flight {15%,80%{opacity:1}to{stroke-dashoffset:-100;opacity:0}}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .sync-waiting :is(.sync-phone,.sync-mac) {opacity:.55;transform:translateY(4cqw) scale(.96)}
+  .sync-waiting .sync-rule {opacity:0}
+}
+@media(max-width:570px) {
+  .sync-stage {width:110%;margin-left:-5%}
+  .sync-rule {font-size:2.7cqw;padding-inline:2cqw;width:38cqw}
+  .sync-rule strong {font-size:3.75cqw}
+  #sync-demo {display:block;margin-inline:auto}
+  #sync-demo[hidden] {display:none}
+}

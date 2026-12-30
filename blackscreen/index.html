@@ -7,12 +7,12 @@
   <meta name="description" content="Set app limits around your work hours, location and goals. Share rules between iPhone and Mac with iCloud and take breaks after long stretches of screen time.">
   <meta name="theme-color" content="#0b181a">
   <link rel="icon" href="../assets/apps/blackscreen.webp">
-  <link rel="stylesheet" href="style.css?v=flow1">
-  <link rel="stylesheet" href="crt/intro.css?v=flow1">
-  <link rel="stylesheet" href="scenes.css?v=flow1">
-  <link rel="stylesheet" href="presentation.css?v=flow1">
-  <script defer src="scenes.js?v=flow1"></script>
-  <script defer src="experience.js?v=flow1"></script>
+  <link rel="stylesheet" href="style.css?v=sync2">
+  <link rel="stylesheet" href="crt/intro.css?v=sync2">
+  <link rel="stylesheet" href="scenes.css?v=sync2">
+  <link rel="stylesheet" href="presentation.css?v=sync2">
+  <script defer src="scenes.js?v=sync2"></script>
+  <script defer src="experience.js?v=sync2"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -59,17 +59,29 @@
       <a class="button" href="#examples">Explore the app <span aria-hidden="true">↓</span></a>
     </div>
     <figure class="pair">
-      <figcaption>iCloud sync preview</figcaption>
-      <div class="shared">
-        <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a4.5 4.5 0 0 1-1-8.9A7 7 0 0 1 18.5 9 5 5 0 0 1 18 19Z"/></svg>Shared configuration</b>
-        <div class="rule sleep"><strong>Bedtime</strong><span>10 PM – 7 AM</span></div>
+      <figcaption>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a4.5 4.5 0 0 1-1-8.9A7 7 0 0 1 18.5 9 5 5 0 0 1 18 19Z"/></svg>
+        iCloud sync preview
+      </figcaption>
+      <div class="sync-stage" role="img" aria-label="Bedtime, 10 PM – 7 AM, shared between iPhone (iOS) and Mac (macOS).">
+        <div class="sync-mac">
+          <div class="sync-screen">
+            <span class="sync-clock">22:00</span>
+            <div class="sync-rule"><strong>Bedtime</strong>10 PM – 7 AM</div>
+          </div>
+        </div>
+        <div class="sync-phone">
+          <div class="sync-screen">
+            <span class="sync-clock">22:00</span>
+            <div class="sync-rule"><strong>Bedtime</strong>10 PM – 7 AM</div>
+          </div>
+        </div>
+        <svg class="sync-signal" viewBox="0 0 100 60" aria-hidden="true">
+          <path pathLength="100" d="M24 42 Q42 55 59 38"/>
+          <path pathLength="100" d="M24 42 Q42 55 59 38"/>
+        </svg>
       </div>
-      <div class="branches" aria-hidden="true"></div>
-      <div class="devices">
-        <div><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 19h2"/></svg>iPhone</b>iOS</div>
-        <div><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>Mac</b>macOS</div>
-      </div>
-      <button class="try" id="sync-demo">Try syncing Bedtime</button><br>
+      <button class="try" id="sync-demo" hidden>↻ Replay sync</button>
       <a class="link" href="#sharing">What stays on each device? ↓</a>
     </figure>
   </section>

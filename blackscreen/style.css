@@ -56,9 +56,7 @@ small, figcaption { color: var(--accent); }
 figure { margin: 0; }
 .pair { text-align: center; }
 figcaption { font-size: .92rem; margin-bottom: 1rem; }
-.shared, .devices > div, .settings { background: var(--surface); padding: 1.25rem; border-radius: 1.45rem; text-align: left; }
-.shared, .devices > div { box-shadow: inset 0 0 0 1px #ffffff10; }
-.pair b { display: flex; align-items: center; gap: .55rem; font-size: 1.13rem; color: var(--paper); }
+.settings { background: var(--surface); padding: 1.25rem; border-radius: 1.45rem; text-align: left; }
 svg { width: 1.4em; height: 1.4em; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; }
 .rule { position: relative; isolation: isolate; overflow: hidden; padding: 1.6rem; border: 1px solid color-mix(in srgb,var(--tint) 48%,transparent); border-radius: 1.1rem; background: #101316; }
 .rule::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg,#090b0df2, #0d11168c 54%, transparent),var(--art) 85% center / cover; }
@@ -66,14 +64,9 @@ svg { width: 1.4em; height: 1.4em; fill: none; stroke: var(--accent); stroke-wid
 .rule strong { font-size: 1.5rem; letter-spacing: -.03em; }
 .rule span { display: flex; flex-wrap: wrap; column-gap: .8rem; color: var(--tint); font-weight: 500; margin-top: .55rem; text-shadow: 0 1px 5px #000; }
 .rule b { color: white; }
-.shared .rule { margin-top: 1rem; }
 .sleep { --art: url(assets/night.webp); --tint: #c4c6ff; }
 .office { --art: url(assets/work.webp); --tint: #ffd590; }
 .goals { --art: url(assets/morning.webp); --tint: var(--accent); }
-.branches { height: 1.4rem; width: 50%; border: solid var(--accent); border-width: 2px 2px 0; border-radius: 10px 10px 0 0; margin: 1.3rem auto 0; }
-.branches::before { content: ""; display: block; margin: -1.38rem auto 0; height: 1.38rem; width: 2px; background: var(--accent); }
-.devices { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; color: var(--muted); }
-.devices b { margin-bottom: .3rem; }
 fieldset article { display: none; grid-column: 1/-1; margin-top: 1rem; border-radius: 2rem; background: var(--surface); padding: 3rem 6%; min-height: 420px; }
 #pause:checked ~ .pause, #work:checked ~ .work, #night:checked ~ .night { display: grid; }
 fieldset .pause { background: radial-gradient(ellipse at 75% 55%,#26372f,#101918 44%,#101415); }
@@ -106,13 +99,8 @@ fieldset .pause { background: radial-gradient(ellipse at 75% 55%,#26372f,#101918
   h1, .intro p { margin: 0; }
   p, .pair b { font-size: 1rem; }
   label, footer { font-size: .88rem; }
-  .shared, .devices > div { padding: .9rem; border-radius: 1rem; }
-  .devices > div { font-size: .84rem; }
   .rule { padding: 1.05rem; }
   .rule strong { font-size: 1.25rem; }
-  .shared .rule, .pair .link { margin-top: .7rem; }
-  .branches { margin-top: 1rem; height: 1rem; }
-  .branches::before { margin-top: -1.1rem; height: 1.1rem; }
   fieldset article { padding: 2rem 1rem; border-radius: 1.2rem; }
 }
 @media (min-width: 571px) and (max-width: 850px) {
