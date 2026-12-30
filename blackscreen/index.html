@@ -7,16 +7,16 @@
   <meta name="description" content="Set app limits around your work hours, location and goals. Share rules between iPhone and Mac with iCloud and take breaks after long stretches of screen time.">
   <meta name="theme-color" content="#0b181a">
   <link rel="icon" href="../assets/apps/blackscreen.webp">
-  <link rel="stylesheet" href="style.css?v=motion11">
-  <link rel="stylesheet" href="crt/intro.css?v=motion11">
-  <link rel="stylesheet" href="scenes.css?v=motion11">
-  <link rel="stylesheet" href="presentation.css?v=motion11">
-  <link rel="stylesheet" href="moments.css?v=motion11">
-  <script defer src="moments.js?v=motion11"></script>
-  <script defer src="scenes.js?v=motion11"></script>
-  <script defer src="experience.js?v=motion11"></script>
-  <link rel="stylesheet" href="story.css?v=motion11">
-  <script defer src="story.js?v=motion11"></script>
+  <link rel="stylesheet" href="style.css?v=motion12">
+  <link rel="stylesheet" href="crt/intro.css?v=motion12">
+  <link rel="stylesheet" href="scenes.css?v=motion12">
+  <link rel="stylesheet" href="presentation.css?v=motion12">
+  <link rel="stylesheet" href="moments.css?v=motion12">
+  <script defer src="moments.js?v=motion12"></script>
+  <script defer src="scenes.js?v=motion12"></script>
+  <script defer src="experience.js?v=motion12"></script>
+  <link rel="stylesheet" href="story.css?v=motion12">
+  <script defer src="story.js?v=motion12"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -87,15 +87,14 @@
           <div class="day-ticks" aria-hidden="true">
             <span>00:00</span><span>03:00</span><span>06:00</span><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span><span>00:00</span>
           </div>
-          <span class="time-label">14:00</span>
-          <input id="hour" aria-label="Explore the example day by minute" type="range" min="0" max="1439" value="840" aria-describedby="day-hint">
+          <span class="time-label">14:30</span>
+          <input id="hour" aria-label="Explore the example day by minute" type="range" min="0" max="1439" value="870" aria-describedby="day-hint">
         </div>
       </div>
       <div class="usage" id="day-apps"></div>
     </div>
     <p id="day-hint"><span aria-hidden="true">↔</span> Drag the gold line to explore a day on iPhone.</p>
     <a class="button" id="rewind" href="#recover"><span aria-hidden="true">↶</span> Rewind a 30-minute YouTube session</a>
-    <a class="link" href="assets/day.webp">See the timeline on Mac</a>
   </section>
   <section class="wrap chapter" id="recover">
     <div>
@@ -116,9 +115,9 @@
         <span class="tap-hint" aria-hidden="true">↑ &nbsp; Tap YouTube</span>
       </div>
       <div class="shield" hidden>
-        <img src="../assets/apps/blackscreen.webp" alt="" width="42">
-        <strong>Keep your time.</strong>
-        <span>Protection active</span>
+        <img class="app-icon" src="../assets/apps/blackscreen.webp" alt="" width="42">
+        <strong>Keep those 30 min.</strong>
+        <span>YouTube blocked</span>
         <div>Breathe in</div>
         <button id="close-video">Close YouTube</button>
       </div>
@@ -136,7 +135,7 @@
         <div class="landscapes" aria-hidden="true"><i></i><i></i><i></i></div>
         <div id="period">
           <small>Work hours</small><strong>9 AM – 5 PM</strong>
-          <div class="scale"><span aria-hidden="true">↔</span><input type="range" min="420" max="1140" value="840" id="work-hour" aria-label="Time of day"></div>
+          <div class="scale"><span aria-hidden="true">↔</span><input type="range" min="420" max="1140" value="870" id="work-hour" aria-label="Time of day"></div>
           <div class="legend"><span>7 AM</span><span>1 PM</span><span>7 PM</span></div>
           <div class="status"><img src="crt/icons/instagram.svg" alt="Instagram"><img src="crt/icons/youtube.svg" alt="YouTube"><img src="crt/icons/tiktok.svg" alt="TikTok"><output for="work-hour">14:00 · Blocked</output></div>
           <a class="link" href="#moments">Try bedtime and work ↓</a>
