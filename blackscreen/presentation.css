@@ -1,8 +1,7 @@
 /* A continuous display surface, with interactive examples framed by the app's landscapes. */
 :root {--space:clamp(3rem,5.25vw,5rem);--edge:clamp(1rem,3vw,2.4rem)}
-body {font-family:system-ui,-apple-system,sans-serif}
 section[id],#sharing {scroll-margin-top:1.5rem}
-header .studio {font-size:clamp(1rem,1.5vw,1.25rem);letter-spacing:-.05em}
+header .studio {font-size:clamp(1rem,1.5vw,1.25rem);letter-spacing:-.035em}
 header nav {font-weight:550}
 #hero {position:relative}
 .crt {background:radial-gradient(ellipse at 74% 48%,#25433570,transparent 46%)}
@@ -25,7 +24,7 @@ small,.platform,legend {font-size:.77rem;letter-spacing:.15em;font-weight:650;co
 .topics a:hover {color:var(--accent);text-decoration:none}
 .topics span:after {content:"↓";font-size:.8em;color:var(--accent)}
 .topics span {font-size:clamp(1rem,1.42vw,1.4rem);font-weight:520}
-h2 {font-weight:620;letter-spacing:-.058em;line-height:1.05}
+h2 {font-weight:700;letter-spacing:-.035em;line-height:1.1}
 p {line-height:1.56;letter-spacing:-.018em}
 .link {text-decoration-color:#bcd5be66;text-underline-offset:.36em}
 .link:hover {text-decoration-color:currentColor}
@@ -178,7 +177,7 @@ footer {margin-top:0}
 }
 .sync-phone .sync-screen:before {top:.65cqw;width:6.8cqw;height:1.9cqw;border-radius:2cqw}
 .sync-phone .sync-screen:after {top:auto;bottom:.65cqw;width:8cqw;height:.35cqw;background:white;border-radius:1cqw}
-.sync-clock {display:block;margin-top:6cqw;font-size:8cqw;font-weight:550;letter-spacing:-.06em;line-height:1;text-shadow:0 .2cqw 2cqw #060717}
+.sync-clock {display:block;margin-top:6cqw;font-size:8cqw;font-weight:550;letter-spacing:-.035em;line-height:1;text-shadow:0 .2cqw 2cqw #060717}
 .sync-phone .sync-clock {font-size:5.6cqw}
 .sync-rule {
   position:absolute;top:49%;left:50%;translate:-50% 0;width:35cqw;padding:1.9cqw 3cqw;
@@ -234,7 +233,7 @@ footer {margin-top:0}
 .quota {justify-content:space-between;color:var(--muted);font-size:.875rem}
 #presets {flex-wrap:wrap;margin-top:1rem}
 #budget output {font-size:clamp(1.45rem,3vw,34px);margin:0;font-variant-numeric:tabular-nums}
-#budget button {border:none;background:#84a5f426;color:#adc5ff;border-radius:4rem;font:600 .94rem system-ui;min-height:36px;padding:0 .8rem;cursor:pointer}
+#budget button {border:none;background:#84a5f426;color:#adc5ff;border-radius:4rem;font:600 .94rem var(--rounded);min-height:36px;padding:0 .8rem;cursor:pointer}
 #budget .quota button {height:44px;width:44px;padding:0;border-radius:14px;font-size:1.55rem;background:#84a5f430}
 #budget button:disabled {opacity:.35;cursor:default}
 #budget [aria-pressed=true] {background:var(--usage);color:var(--night)}
@@ -304,7 +303,6 @@ footer {margin-top:0}
 .settings {display:flex;flex-direction:column;align-items:center;justify-content:center}
 #timing {width:100%}
 @media(prefers-reduced-motion:no-preference) {
-  #dial.loading-ring canvas {opacity:1;inset:auto auto 0 0;width:24%;height:24%;border-radius:1rem}
   #dial.loaded canvas {transition:opacity .15s}
 }
 @media(prefers-reduced-motion:reduce) {

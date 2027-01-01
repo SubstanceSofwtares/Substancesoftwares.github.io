@@ -3,7 +3,7 @@
   --bg: var(--night);
   --radius: 25%;
   overflow: clip;
-  font-family: system-ui, sans-serif;
+  font-family: var(--rounded);
 }
 .crt .cta {display:inline-flex;align-items:center;min-height:44px}
 .topics {display:flex;border-block:1px solid var(--line);padding:1.75rem 0}
@@ -11,10 +11,10 @@
 .topics span + span {border-left:1px solid var(--line)}
 .topics svg {width:1.4em;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linejoin:round}
 #sync h2 {margin-bottom:1.5rem}
-#hero h1 {margin:0}
+#hero h1 {margin:0;font-weight:730}
 #hero {display:grid;grid-template-columns:52% 48%;align-items:center;min-height:clamp(540px,calc(100svh - 200px),850px);padding:clamp(32px,4vw,70px) 0 clamp(56px,6vw,90px)}
 .copy {z-index:1}
-#hero h1 {font-size:clamp(2rem,7.35vw,7.1rem);letter-spacing:-.075em;line-height:1.08;overflow-wrap:anywhere}
+#hero h1 {font-size:clamp(2rem,7.1vw,6.85rem);letter-spacing:-.035em;line-height:1.08;overflow-wrap:anywhere}
 .copy p {font-size:clamp(1.18rem,2vw,1.9rem);line-height:1.4;max-width:23em;letter-spacing:-.028em;margin:1em 0 1.65em;text-wrap:pretty}
 .cta {border:2px solid var(--sage);border-radius:12px;padding:.68em 1.35em;font-size:clamp(1rem,1.4vw,1.32rem);font-weight:650}
 .cta:hover {background:var(--sage);color:var(--bg)}

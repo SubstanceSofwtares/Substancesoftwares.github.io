@@ -10,8 +10,8 @@ for (const [, path] of (html + css).matchAll(/(?:src="|href="|url\()([^")]+)/g))
 assert.match(css, /@media\s*\(prefers-reduced-motion:\s*no-preference\)[^{]*\{[^@]*html\s*\{\s*scroll-behavior:\s*smooth/);
 assert.equal(html.match(/<details/g).length, 13);
 assert(!/pricing|subscription|student|[€$]|premium|plan\b/i.test(html));
-assert(readFileSync(new URL("../index.html", page), "utf8").includes('href="./blackscreen/index.html?v=motion12"'));
-assert(html.includes('href="crt/intro.css?v=motion12"') && html.indexOf('id="hero"') >= 0 && html.indexOf('id="hero"') < html.indexOf('id="sync"'));
+assert(readFileSync(new URL("../index.html", page), "utf8").includes('href="./blackscreen/index.html?v=sage16"'));
+assert(html.includes('href="crt/intro.css?v=sage16"') && html.indexOf('id="hero"') >= 0 && html.indexOf('id="hero"') < html.indexOf('id="sync"'));
 assert(!html.includes("See the timeline on Mac"));
 assert.match(html, /id="hour"[^>]+value="870"/);
 assert.match(html, /id="rewind" href="#recover"/);
@@ -44,4 +44,6 @@ for (const surface of ['ios','mac','lock']) {
   assert(html.includes('<button data-surface="' + surface + '"'));
 }
 assert(html.includes('10.1371/journal.pone.0272460'));
-assert(html.includes('20 ft') && html.includes('≈ 6 m'));
+assert(html.includes('10.1016/j.clae.2022.101744'));
+assert(html.includes('w:be0e3489-ae5a-464f-a3be-052a9b10b2c9'));
+assert(html.includes('w:af575097-2083-45fd-bba9-bbeb25748e6f'));
