@@ -108,6 +108,8 @@
 
 .blackscreen { grid-column: 1 / -1; scroll-margin-top: 2rem; }
 .black-link {
+  --sans: Nunito, ui-rounded, sans-serif;
+  font-family: var(--sans);
   display: block;
   background: linear-gradient(90deg, #0b0e18 3%, #0b0e18dc 30%, transparent 72%),
     #0b0e18 url(../blackscreen/assets/night.webp) 80% center / cover;
@@ -115,7 +117,7 @@
   color: #fafafa;
   padding: clamp(1.35rem, 4vw, 3.2rem);
 }
-.black-link h3 { font: 650 clamp(2.2rem,4vw,3.35rem)/1.07 var(--sans); letter-spacing: -.05em; }
+.black-link h3 { font: 650 clamp(2.2rem,4vw,3.35rem)/1.1 var(--sans); letter-spacing: -.035em; }
 .black-link p { font-size: 1.05rem; color: #e0e0ec; }
 .black-link div > span {
   display: inline-flex;

@@ -4,7 +4,7 @@
 .lead {text-align:center;margin:0 auto clamp(2rem,4vw,4rem)}
 .lead h2 {font-size:clamp(2.4rem,5.25vw,5rem)}
 .lead p,#moments>p {max-width:56ch;margin-inline:auto}
-.story h3 {margin:.75rem 0 0;font-size:clamp(2.05rem,3.8vw,3.75rem);letter-spacing:-.06em;line-height:1.04;font-weight:600}
+.story h3 {margin:.75rem 0 0;font-size:clamp(2.05rem,3.8vw,3.75rem);letter-spacing:-.035em;line-height:1.04;font-weight:600}
 .story button {cursor:pointer;font:inherit;color:inherit}
 .film,.evening,.office-life,.garden {
   position:relative;isolation:isolate;display:grid;align-items:center;
@@ -37,7 +37,7 @@
 .player {background:linear-gradient(#040a1199,transparent 30% 60%,#030607d9),url(assets/summit.webp) center/cover}
 .player b {display:flex;align-items:center;gap:1cqw;margin:4cqw;font-size:3.5cqw;letter-spacing:-.04em}
 .player img {width:5cqw;background:cyan;filter:invert(1);padding:0 .4cqw;border-radius:1cqw}
-.player span {position:absolute;bottom:6cqw;left:4cqw;font:550 3cqw system-ui}
+.player span {position:absolute;bottom:6cqw;left:4cqw;font:550 3cqw var(--rounded)}
 .player i {position:absolute;inset:auto 4cqw 4cqw;height:.55cqw;background:#ffffff55}
 .player i:before {content:"";display:block;width:94%;height:100%;background:#ff4545;transform-origin:left}
 .doc {margin:0;background:linear-gradient(90deg,#1d2630 20%,#111820 20%);padding:9cqw 10cqw 0 29cqw;font-size:5cqw}
@@ -68,7 +68,7 @@
 .arc svg {width:100%;height:auto;stroke:#e1dcffad;stroke-width:1}
 .arc:after {content:"";position:absolute;top:6%;left:49%;width:2.4%;aspect-ratio:1;border-radius:50%;background:white;box-shadow:0 0 1rem .25rem #dcd5ff}
 .night-view span {font-size:clamp(.8rem,3.7cqw,1.1rem)}
-#wind {font-size:19cqw;line-height:1.05;letter-spacing:-.065em;font-weight:550;text-shadow:0 0 2rem #141732}
+#wind {font-size:19cqw;line-height:1.05;letter-spacing:-.035em;font-weight:550;text-shadow:0 0 2rem #141732}
 .ends {display:flex;justify-content:space-between;width:100%;margin:1rem 0 2rem}
 .selection {border-radius:3rem;padding:.65rem 1.1rem;background:#070a10c9;box-shadow:inset 0 0 0 1px #ffffff27;backdrop-filter:blur(16px);justify-content:center}
 .selection b {margin-left:.5rem;font-size:.95rem;color:#ffdca5}

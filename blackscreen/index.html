@@ -7,16 +7,18 @@
   <meta name="description" content="Set app limits around your work hours, location and goals. Share rules between iPhone and Mac with iCloud and take breaks after long stretches of screen time.">
   <meta name="theme-color" content="#0b181a">
   <link rel="icon" href="../assets/apps/blackscreen.webp">
-  <link rel="stylesheet" href="style.css?v=motion12">
-  <link rel="stylesheet" href="crt/intro.css?v=motion12">
-  <link rel="stylesheet" href="scenes.css?v=motion12">
-  <link rel="stylesheet" href="presentation.css?v=motion12">
-  <link rel="stylesheet" href="moments.css?v=motion12">
-  <script defer src="moments.js?v=motion12"></script>
-  <script defer src="scenes.js?v=motion12"></script>
-  <script defer src="experience.js?v=motion12"></script>
-  <link rel="stylesheet" href="story.css?v=motion12">
-  <script defer src="story.js?v=motion12"></script>
+  <link rel="preload" href="../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/nunito.css">
+  <link rel="stylesheet" href="style.css?v=sage16">
+  <link rel="stylesheet" href="crt/intro.css?v=sage16">
+  <link rel="stylesheet" href="scenes.css?v=sage16">
+  <link rel="stylesheet" href="presentation.css?v=sage16">
+  <link rel="stylesheet" href="moments.css?v=sage16">
+  <script defer src="moments.js?v=sage16"></script>
+  <script defer src="scenes.js?v=sage16"></script>
+  <script defer src="experience.js?v=sage16"></script>
+  <link rel="stylesheet" href="story.css?v=sage16">
+  <script defer src="story.js?v=sage16"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -206,7 +208,7 @@
         <div class="watch-copy"><h3>Where did those<br>30 minutes go?</h3>
         <p>After 30 minutes on YouTube, take 30 seconds to breathe. Do you want another video, or were you just scrolling?</p></div>
         <div class="desk-copy"><h3>Look up from<br>the screen.</h3>
-        <p>After 20 minutes in work apps, take a 30-second pause. Blink, relax your shoulders and look out the window before getting back to work.</p></div>
+        <p>In this example, BlackScreen pauses your work apps for 30 seconds after 20 minutes. Look into the distance, blink and relax your shoulders. You can adjust both timers below.</p></div>
         <div class="transport">
           <div class="steps" aria-label="Preview sequence"><span>30 min</span><span aria-current="step">Pause</span><span>Resume</span></div>
           <button id="play-film" aria-label="Pause preview" hidden></button>
@@ -231,17 +233,24 @@
     <aside class="eye-rest" aria-labelledby="eye-title">
       <div>
         <small>At your desk</small>
-        <h3 id="eye-title">The 20-20-20 rule</h3>
-        <p>Use part of your pause to shift your gaze from the screen to something far away.</p>
+        <h3 id="eye-title">Find your own rhythm.</h3>
+        <p>The 20-20-20 rule is a reminder to look 20 feet away for 20 seconds every 20 minutes. Research hasn’t established an ideal schedule.</p>
       </div>
-      <ol aria-label="How to take a visual break">
-        <li>Every <strong>20 min</strong></li>
-        <li>Look at least <strong>20 ft <span>away · ≈ 6 m</span></strong></li>
-        <li>Hold for <strong>20 sec</strong></li>
-      </ol>
+      <div>
+        <small>Visual comfort</small>
+        <h3>Look up and blink.</h3>
+        <p>Screen users reported less eye strain with reminders over two weeks. In a separate 40-minute reading test, 20-second breaks made no significant difference to symptoms.</p>
+        <a href="https://doi.org/10.1016/j.clae.2022.101744">[1] Talens-Estarelles et al.</a>
+        <a href="https://consensus.app/papers/details/w:be0e3489-ae5a-464f-a3be-052a9b10b2c9/">[2] Johnson &amp; Rosenfield</a>
+      </div>
+      <div>
+        <small>Physical comfort</small>
+        <h3>Get up and move.</h3>
+        <p>In a study of 42 data-entry workers, extra five-minute breaks eased eye strain and physical discomfort without reducing work output.</p>
+        <a href="https://consensus.app/papers/details/w:af575097-2083-45fd-bba9-bbeb25748e6f/">[3] Galinsky et al.</a>
+      </div>
     </aside>
-    <p class="study">Micro-breaks can slightly reduce fatigue. <a class="link" href="https://doi.org/10.1371/journal.pone.0272460">[1] Albulescu et al., <cite>PLOS ONE</cite> (2022)</a><br>
-      Evidence for this exact timing is limited. <a class="link" href="https://consensus.app/papers/details/w:be0e3489-ae5a-464f-a3be-052a9b10b2c9/">[2] Johnson &amp; Rosenfield, <cite>Optometry and Vision Science</cite> (2023)</a></p>
+    <p class="study">Across studies, people who took short breaks felt slightly less tired and more energetic on average. <a class="link" href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0272460">[4] Albulescu et al., <cite>PLOS ONE</cite> (2022)</a></p>
     <details class="tune"><summary>Try a full break or adjust the timing</summary>
       <p>Time adds up across apps. Music and excluded apps don’t count. These controls start with BlackScreen’s defaults.</p>
     <div class="settings">
